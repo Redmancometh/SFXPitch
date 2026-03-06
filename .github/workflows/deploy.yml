@@ -9,7 +9,9 @@ on:
 jobs:
   deploy:
     name: Build And Deploy
-    runs-on: self-hosted
+    runs-on:
+      - self-hosted
+      - sfxpitch
     env:
       BACKEND_HOST_BIND_IP: 127.0.0.1
       BACKEND_HOST_PORT: "8084"
@@ -183,14 +185,16 @@ jobs:
 
       - name: Validate nginx route locally on the server
         run: |
-          curl -skI \
+          HEADER_OUTPUT="$(curl -skI \
             --resolve sfxpitch.userinterfaces.shop:443:${SFXPITCH_VALIDATE_IP} \
-            https://sfxpitch.userinterfaces.shop/ | tee /tmp/sfxpitch-headers.txt
+            https://sfxpitch.userinterfaces.shop/)"
 
-          grep -q "200" /tmp/sfxpitch-headers.txt
+          printf '%s\n' "${HEADER_OUTPUT}"
+          grep -q "200" <<<"${HEADER_OUTPUT}"
 
-          curl -sk \
+          SESSION_OUTPUT="$(curl -sk \
             --resolve sfxpitch.userinterfaces.shop:443:${SFXPITCH_VALIDATE_IP} \
-            https://sfxpitch.userinterfaces.shop/api/auth/session | tee /tmp/sfxpitch-session.json
+            https://sfxpitch.userinterfaces.shop/api/auth/session)"
 
-          grep -q '"authenticated":false' /tmp/sfxpitch-session.json
+          printf '%s\n' "${SESSION_OUTPUT}"
+          grep -q '"authenticated":false' <<<"${SESSION_OUTPUT}"
