@@ -1,0 +1,30 @@
+services:
+  frontend:
+    build:
+      context: ./pitch-app
+      dockerfile: Dockerfile
+    container_name: sfxpitch-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_BIND_IP:-127.0.0.1}:${FRONTEND_HOST_PORT:-3005}:80"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.50"
+          pids: 128
+        reservations:
+          memory: 32M
+          cpus: "0.10"
+

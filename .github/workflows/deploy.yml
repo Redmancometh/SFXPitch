@@ -1,0 +1,122 @@
+name: Deploy SFX Pitch
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build And Deploy
+    runs-on: self-hosted
+    env:
+      FRONTEND_HOST_BIND_IP: 127.0.0.1
+      FRONTEND_HOST_PORT: "3005"
+      SFXPITCH_BIND_IP: ${{ vars.PLATFORM_BIND_IP }}
+      SFXPITCH_ADDITIONAL_BIND_IPS: ${{ vars.PLATFORM_ADDITIONAL_BIND_IPS }}
+      SFXPITCH_SERVER_NAMES: sfxpitch.userinterfaces.shop
+      SFXPITCH_VALIDATE_IP: 15.204.96.108
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: pitch-app/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: ./pitch-app
+        run: npm ci
+
+      - name: Run frontend lint
+        working-directory: ./pitch-app
+        run: npm run lint
+
+      - name: Run frontend production build
+        working-directory: ./pitch-app
+        run: npm run build
+
+      - name: Verify SSL certificates exist
+        run: |
+          if [ ! -f /etc/nginx/ssl/cloudflare-origin.pem ] || [ ! -f /etc/nginx/ssl/cloudflare-origin.key ]; then
+            echo "ERROR: origin certificates are missing from /etc/nginx/ssl"
+            exit 1
+          fi
+
+      - name: Sync code to deploy directory
+        run: |
+          sudo mkdir -p /opt/sfxpitch
+          sudo chown "$(id -u):$(id -g)" /opt/sfxpitch
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude 'pitch-app/node_modules' \
+            --exclude 'pitch-app/dist' \
+            ./ /opt/sfxpitch/
+
+      - name: Build and start frontend container
+        working-directory: /opt/sfxpitch
+        run: |
+          FRONTEND_HOST_BIND_IP="${FRONTEND_HOST_BIND_IP}" \
+          FRONTEND_HOST_PORT="${FRONTEND_HOST_PORT}" \
+          docker compose down --remove-orphans || true
+
+          FRONTEND_HOST_BIND_IP="${FRONTEND_HOST_BIND_IP}" \
+          FRONTEND_HOST_PORT="${FRONTEND_HOST_PORT}" \
+          docker compose up -d --build
+
+          docker image prune -f
+
+      - name: Wait for frontend container to be healthy
+        run: |
+          TIMEOUT=300
+          ELAPSED=0
+          INTERVAL=10
+
+          while [ $ELAPSED -lt $TIMEOUT ]; do
+            FRONTEND_HEALTH=$(docker inspect --format='{{.State.Health.Status}}' sfxpitch-frontend 2>/dev/null || echo "starting")
+
+            echo "[${ELAPSED}s] Frontend=$FRONTEND_HEALTH"
+
+            if [ "$FRONTEND_HEALTH" = "healthy" ]; then
+              echo "Frontend is healthy."
+              exit 0
+            fi
+
+            if [ "$FRONTEND_HEALTH" = "unhealthy" ]; then
+              echo "Frontend became unhealthy:"
+              docker logs --tail=50 sfxpitch-frontend
+              exit 1
+            fi
+
+            sleep $INTERVAL
+            ELAPSED=$((ELAPSED + INTERVAL))
+          done
+
+          echo "Timeout waiting for frontend container"
+          docker logs --tail=50 sfxpitch-frontend
+          exit 1
+
+      - name: Configure host nginx
+        working-directory: /opt/sfxpitch
+        run: |
+          sudo \
+          SFXPITCH_BIND_IP="${SFXPITCH_BIND_IP:-15.204.20.248}" \
+          SFXPITCH_ADDITIONAL_BIND_IPS="${SFXPITCH_ADDITIONAL_BIND_IPS:-15.204.96.108}" \
+          SFXPITCH_SERVER_NAMES="${SFXPITCH_SERVER_NAMES:-sfxpitch.userinterfaces.shop}" \
+          SFXPITCH_CERT_PATH='/etc/nginx/ssl/cloudflare-origin.pem' \
+          SFXPITCH_CERT_KEY_PATH='/etc/nginx/ssl/cloudflare-origin.key' \
+          SFXPITCH_FRONTEND_UPSTREAM="127.0.0.1:${FRONTEND_HOST_PORT}" \
+          bash scripts/configure-host-nginx.sh
+
+      - name: Validate nginx route locally on the server
+        run: |
+          curl -skI \
+            --resolve sfxpitch.userinterfaces.shop:443:${SFXPITCH_VALIDATE_IP} \
+            https://sfxpitch.userinterfaces.shop/ | tee /tmp/sfxpitch-headers.txt
+
+          grep -q "200" /tmp/sfxpitch-headers.txt
