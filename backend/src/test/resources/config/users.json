@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "username": "reviewer",
+      "displayName": "Review User",
+      "role": "admin",
+      "enabled": true,
+      "passwordHash": "pbkdf2$sha256$1000$c2Z4cGl0Y2gtdGVzdC1zYQ==$49z0R7mgAuyYvFpvGz06qTTNMaMC0MtSuH/psp2H6YY="
+    }
+  ]
+}

@@ -3,7 +3,7 @@ name: Deploy SFX Pitch
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
 
 jobs:
@@ -11,34 +11,52 @@ jobs:
     name: Build And Deploy
     runs-on: self-hosted
     env:
+      BACKEND_HOST_BIND_IP: 127.0.0.1
+      BACKEND_HOST_PORT: "8084"
       FRONTEND_HOST_BIND_IP: 127.0.0.1
       FRONTEND_HOST_PORT: "3005"
       SFXPITCH_BIND_IP: ${{ vars.PLATFORM_BIND_IP }}
       SFXPITCH_ADDITIONAL_BIND_IPS: ${{ vars.PLATFORM_ADDITIONAL_BIND_IPS }}
       SFXPITCH_SERVER_NAMES: sfxpitch.userinterfaces.shop
       SFXPITCH_VALIDATE_IP: 15.204.96.108
+      SESSION_COOKIE_SECURE: "true"
+      CORS_ALLOWED_ORIGINS: https://sfxpitch.userinterfaces.shop
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: maven
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: pitch-app/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Export protected presentation content
+        run: node backend/scripts/export-presentation-content.mjs
+
+      - name: Run backend tests
+        working-directory: ./backend
+        run: mvn test
 
       - name: Install frontend dependencies
-        working-directory: ./pitch-app
+        working-directory: ./frontend
         run: npm ci
 
       - name: Run frontend lint
-        working-directory: ./pitch-app
+        working-directory: ./frontend
         run: npm run lint
 
       - name: Run frontend production build
-        working-directory: ./pitch-app
+        working-directory: ./frontend
         run: npm run build
 
       - name: Verify SSL certificates exist
@@ -54,37 +72,85 @@ jobs:
           sudo chown "$(id -u):$(id -g)" /opt/sfxpitch
           rsync -a --delete \
             --exclude '.git' \
-            --exclude 'pitch-app/node_modules' \
-            --exclude 'pitch-app/dist' \
+            --exclude 'frontend/node_modules' \
+            --exclude 'frontend/dist' \
+            --exclude 'backend/target' \
+            --exclude 'backend/config/users.json' \
             ./ /opt/sfxpitch/
 
-      - name: Build and start frontend container
+      - name: Seed backend user catalog if missing
+        run: |
+          mkdir -p /opt/sfxpitch/backend/config
+          if [ ! -f /opt/sfxpitch/backend/config/users.json ]; then
+            cp backend/config/users.json /opt/sfxpitch/backend/config/users.json
+          fi
+
+      - name: Bootstrap backend user catalog if requested
+        env:
+          SFXPITCH_BOOTSTRAP_USERNAME: ${{ secrets.SFXPITCH_BOOTSTRAP_USERNAME }}
+          SFXPITCH_BOOTSTRAP_PASSWORD: ${{ secrets.SFXPITCH_BOOTSTRAP_PASSWORD }}
+          SFXPITCH_BOOTSTRAP_DISPLAY_NAME: ${{ vars.SFXPITCH_BOOTSTRAP_DISPLAY_NAME }}
+          SFXPITCH_BOOTSTRAP_ROLE: ${{ vars.SFXPITCH_BOOTSTRAP_ROLE }}
+        run: |
+          if [ -n "${SFXPITCH_BOOTSTRAP_USERNAME}" ] || [ -n "${SFXPITCH_BOOTSTRAP_PASSWORD}" ]; then
+            if [ -z "${SFXPITCH_BOOTSTRAP_USERNAME}" ] || [ -z "${SFXPITCH_BOOTSTRAP_PASSWORD}" ]; then
+              echo "ERROR: both SFXPITCH_BOOTSTRAP_USERNAME and SFXPITCH_BOOTSTRAP_PASSWORD must be set together."
+              exit 1
+            fi
+
+            node backend/scripts/add-user.mjs \
+              --file /opt/sfxpitch/backend/config/users.json \
+              --username "${SFXPITCH_BOOTSTRAP_USERNAME}" \
+              --password "${SFXPITCH_BOOTSTRAP_PASSWORD}" \
+              --display-name "${SFXPITCH_BOOTSTRAP_DISPLAY_NAME:-${SFXPITCH_BOOTSTRAP_USERNAME}}" \
+              --role "${SFXPITCH_BOOTSTRAP_ROLE:-admin}"
+          fi
+
+      - name: Assert backend user catalog is provisioned
+        run: node backend/scripts/assert-user-catalog.mjs --file /opt/sfxpitch/backend/config/users.json
+
+      - name: Build and start application containers
         working-directory: /opt/sfxpitch
         run: |
+          BACKEND_HOST_BIND_IP="${BACKEND_HOST_BIND_IP}" \
+          BACKEND_HOST_PORT="${BACKEND_HOST_PORT}" \
           FRONTEND_HOST_BIND_IP="${FRONTEND_HOST_BIND_IP}" \
           FRONTEND_HOST_PORT="${FRONTEND_HOST_PORT}" \
+          SESSION_COOKIE_SECURE="${SESSION_COOKIE_SECURE}" \
+          CORS_ALLOWED_ORIGINS="${CORS_ALLOWED_ORIGINS}" \
           docker compose down --remove-orphans || true
 
+          BACKEND_HOST_BIND_IP="${BACKEND_HOST_BIND_IP}" \
+          BACKEND_HOST_PORT="${BACKEND_HOST_PORT}" \
           FRONTEND_HOST_BIND_IP="${FRONTEND_HOST_BIND_IP}" \
           FRONTEND_HOST_PORT="${FRONTEND_HOST_PORT}" \
+          SESSION_COOKIE_SECURE="${SESSION_COOKIE_SECURE}" \
+          CORS_ALLOWED_ORIGINS="${CORS_ALLOWED_ORIGINS}" \
           docker compose up -d --build
 
           docker image prune -f
 
-      - name: Wait for frontend container to be healthy
+      - name: Wait for application containers to be healthy
         run: |
           TIMEOUT=300
           ELAPSED=0
           INTERVAL=10
 
           while [ $ELAPSED -lt $TIMEOUT ]; do
+            BACKEND_HEALTH=$(docker inspect --format='{{.State.Health.Status}}' sfxpitch-backend 2>/dev/null || echo "starting")
             FRONTEND_HEALTH=$(docker inspect --format='{{.State.Health.Status}}' sfxpitch-frontend 2>/dev/null || echo "starting")
 
-            echo "[${ELAPSED}s] Frontend=$FRONTEND_HEALTH"
+            echo "[${ELAPSED}s] Backend=$BACKEND_HEALTH Frontend=$FRONTEND_HEALTH"
 
-            if [ "$FRONTEND_HEALTH" = "healthy" ]; then
-              echo "Frontend is healthy."
+            if [ "$BACKEND_HEALTH" = "healthy" ] && [ "$FRONTEND_HEALTH" = "healthy" ]; then
+              echo "Backend and frontend are healthy."
               exit 0
+            fi
+
+            if [ "$BACKEND_HEALTH" = "unhealthy" ]; then
+              echo "Backend became unhealthy:"
+              docker logs --tail=80 sfxpitch-backend
+              exit 1
             fi
 
             if [ "$FRONTEND_HEALTH" = "unhealthy" ]; then
@@ -97,7 +163,8 @@ jobs:
             ELAPSED=$((ELAPSED + INTERVAL))
           done
 
-          echo "Timeout waiting for frontend container"
+          echo "Timeout waiting for application containers"
+          docker logs --tail=80 sfxpitch-backend
           docker logs --tail=50 sfxpitch-frontend
           exit 1
 
@@ -111,6 +178,7 @@ jobs:
           SFXPITCH_CERT_PATH='/etc/nginx/ssl/cloudflare-origin.pem' \
           SFXPITCH_CERT_KEY_PATH='/etc/nginx/ssl/cloudflare-origin.key' \
           SFXPITCH_FRONTEND_UPSTREAM="127.0.0.1:${FRONTEND_HOST_PORT}" \
+          SFXPITCH_BACKEND_UPSTREAM="127.0.0.1:${BACKEND_HOST_PORT}" \
           bash scripts/configure-host-nginx.sh
 
       - name: Validate nginx route locally on the server
@@ -120,3 +188,9 @@ jobs:
             https://sfxpitch.userinterfaces.shop/ | tee /tmp/sfxpitch-headers.txt
 
           grep -q "200" /tmp/sfxpitch-headers.txt
+
+          curl -sk \
+            --resolve sfxpitch.userinterfaces.shop:443:${SFXPITCH_VALIDATE_IP} \
+            https://sfxpitch.userinterfaces.shop/api/auth/session | tee /tmp/sfxpitch-session.json
+
+          grep -q '"authenticated":false' /tmp/sfxpitch-session.json

@@ -12,6 +12,7 @@ SFXPITCH_SERVER_NAMES="${SFXPITCH_SERVER_NAMES//,/ }"
 SFXPITCH_CERT_PATH="${SFXPITCH_CERT_PATH:-/etc/nginx/ssl/cloudflare-origin.pem}"
 SFXPITCH_CERT_KEY_PATH="${SFXPITCH_CERT_KEY_PATH:-/etc/nginx/ssl/cloudflare-origin.key}"
 SFXPITCH_FRONTEND_UPSTREAM="${SFXPITCH_FRONTEND_UPSTREAM:-127.0.0.1:3005}"
+SFXPITCH_BACKEND_UPSTREAM="${SFXPITCH_BACKEND_UPSTREAM:-127.0.0.1:8084}"
 
 if [ ! -f "$SFXPITCH_CERT_PATH" ]; then
     echo "ERROR: SSL cert not found at $SFXPITCH_CERT_PATH"
@@ -47,6 +48,11 @@ fi
 cat > "/etc/nginx/sites-available/${SFXPITCH_SITE_NAME}" <<EOF
 upstream sfxpitch_frontend {
     server ${SFXPITCH_FRONTEND_UPSTREAM};
+    keepalive 16;
+}
+
+upstream sfxpitch_backend {
+    server ${SFXPITCH_BACKEND_UPSTREAM};
     keepalive 16;
 }
 
@@ -90,6 +96,16 @@ ${LISTEN_HTTPS_LINES}
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_cache_bypass \$http_upgrade;
     }
+
+    location /api/ {
+        proxy_pass http://sfxpitch_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+    }
 }
 EOF
 
@@ -100,3 +116,4 @@ systemctl reload nginx
 
 echo "Configured nginx site '${SFXPITCH_SITE_NAME}' for: ${SFXPITCH_SERVER_NAMES}"
 echo "Frontend upstream: ${SFXPITCH_FRONTEND_UPSTREAM}"
+echo "Backend upstream: ${SFXPITCH_BACKEND_UPSTREAM}"
