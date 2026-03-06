@@ -1,0 +1,53 @@
+Hello, everyone. Thank you for taking time to visit with us today. My name is Paul Wilson, CEO and founder of SFX Tactical Corporation.
+
+Today, I'm going to ask you to take a journey with us through a few use cases focused on three unique pillars: Department of Defense (DoD), law enforcement, and manufacturing. These use cases will highlight specific activity points such as shot count, preventive maintenance, location tracking, weather statistics, sentiments, and alerting. These activity points will be used collectively and simultaneously to instantly solve problems based on prescription and prediction.
+
+Let's all agree that the primary tool of our armed forces operators is their weapon. SFX Tactical's secret sauce is called HILDA, Hyperledger Digital AI. HILDA is the heartbeat of SFX Tactical's market strategy. It brings data to the forefront from and through the weapon using statistical calculus. For demonstration purposes today, I will walk you through the HILDA application on an Android device so you can get a glimpse of the endless possibilities of how powerful and efficient HILDA is for you.
+
+Let's break each demonstration into three individual scenes or storyboards. Number one: the Military DoD Special Operator. A few of the highlights are lack of supplies, faulty equipment, and even life-saving techniques based on the criteria that follow. Law enforcement: what's important to them? Notification, accountability, etc. Manufacturing: how can they mitigate risk? Tracking inventory, loss, theft, etc. Then we'll throw in one additional bonus: operative surveillance and exposure threat.
+
+Let's start with our first scene, called the Military DoD Special Operator. We start by introducing the team commander, Arnold Beamer, who is part of Alpha Team, or the leader of Team Alpha 4. The first thing is to log in based on our credentials so we can get a bird's-eye view of the application in front of us.
+
+Now we notice this is a fully personalized page for Arnold Beamer. Very intuitive and very easy. It's something Arnold can customize himself, or that his leaders or authority can customize for him through process controls.
+
+Arnold's number one concern is the welfare of his team. So Arnold looks at the application and wants to see where his team is located. While Arnold is drilling down into the grid to find out where his team is located, he receives an alert about a recent firearm discharge. So let's drill into that alert to see what's going on.
+
+Why does this matter? This is very critical, because it can let Arnold know that his team may be under duress. We see movement, we see checkouts, and other things. As Arnold begins to identify his team's statistics, he drills in further to see where everyone is. As you can see within this map, it also allows him to check weather conditions and elevation, whether they're approaching high altitude or down in a valley or draw. All of these facts are needed for Arnold to understand the climate and effects his team is going through.
+
+Arnold now checks some health information. He returns to the initial screen to understand how they're doing health-wise. If things are abnormal, this helps Arnold identify whether he needs to call in backup, another team, more support, and so on. As he drills through, he also notices that shock was detected with a couple of the weapons his deployed team leader has gone through. There may be shock damage. So Arnold drills in further and notices the temperature. He starts to see that things are very critical. He sees what type of communication is being used. Again, this is all automated. He drills down into areas where urgency is highlighted in yellow. There's 60% wear based on piston information, or pin information, within the firearm. This is very important information for Arnold to stay on top of.
+
+Now Arnold also finds out, based on what's going on and firearm movement, that there may be a need for additional ammunition, or potentially a medevac, or critical healthcare needs within his team. So he drills into the nearest location for aid and supplies. He sees the distance between his team and the aid or supplies they need, which also allows him to better identify what his AAR, or after-action report, should be.
+
+HILDA takes the data and ties all of this information together as it flows through the weapon and the activity points to draw a statistical conclusion that is not a hypothesis, but ultimately a non-biased statistical outcome.
+
+Think about the time saved. Think about the lives being saved, and think about mission efficiency. Fair enough?
+
+Now I'd like to move into our second use case, which is law enforcement. We're going to do the same thing and drill in a little bit, but this time we'll go in as someone different. We'll go in as Officer Jerry Smith.
+
+Jerry logs into the HILDA application. The things of importance highlighted for Jerry are inventory and weapons assessment. The first thing Jerry wants to do is understand and identify all the weapons that have been checked out of the armory, where those weapons are, and who has obtained them. As he goes further and drills into more of the monitoring perspective, he can see what type of ammunition is remaining, how many rounds have been fired for each weapon, and so on.
+
+Another thing Jerry wants to do is look at live tracking and monitoring as those weapons are being moved. He can see here, based on the weapon being monitored, the travel path or orientation of that weapon from point A to point B.
+
+Now, we have to think about this. We understand that a lot of weapons disappear from inventory, right? Evidence lockers. We understand that a lot of weapons may be misplaced. But think of it this way: the power and capabilities we have at our fingertips with HILDA to give us an actual step-by-step view of where every asset is, and the life expectancy of those assets, is very powerful.
+
+Now we can look at this from the aspect of: what if those weapons are stolen? What if those weapons have been misplaced? We're not going to talk about the secret sauce, but we have something for you, as discussions go further, that can address how we can remove the threat from weapons that have been misplaced or taken away from law enforcement.
+
+Jerry completes his assessment and returns to the app to look at maintenance. He also goes further to identify things he needs to do based on the history of events and all the components within his weapons.
+
+All in all, this brings efficiency, control, safety, and ease of management to anyone in law enforcement pertaining to weapons or firearms within their agencies.
+
+Now the next use case we'd like to touch on is scene three: manufacturing. We talked about tracking and location identification earlier. Here, it's the same Android application, but personalized for the user or leadership within a firearm manufacturer.
+
+What key factors are they interested in? How can they sell weapons more safely? How can they reduce the loss of stolen weapons? How can they mitigate the risk in transporting weapons?
+
+We have to understand what goes through the mind of firearm manufacturer owners. Think about it: from the time a weapon or device is created, to when it's packaged, to when it's shipped, through transport, to the receiving location, that has to be a nerve-racking situation for those leaders.
+
+Here, we can see right now that we understand every step of the way, and we understand the type of vehicle actually transporting the weapon from Manufacturer A or Manufacturer B. We can drill down further and see more logs, whether it's leaving by air, another mobile method, or even ship. We have the ability to see everything that takes place to remove the nightmare and headaches of managing weapons manufacturing.
+
+I'm going to pause there. I think it's critical and very important to point out that all of these factors, even though we covered them one by one in an itemized way, would come to the forefront by streamlining each of those steps into one outcome solution.
+
+If you think of the statistical calculus that HILDA performs, it's able to tie all of these pertinent facts together as an aggregate, then determine the best outcome for you to understand and identify. That is the power of what SFX Tactical brings to the market.
+
+Thank you for taking time with us today. We're glad you were able to spend time with us and go through each of the use cases. The final use case we're going to reserve for requests only.
+
+Again, enjoy your day, and we look forward to speaking with you further.

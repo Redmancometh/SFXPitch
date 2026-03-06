@@ -1,0 +1,546 @@
+[
+  {
+    "id": "T01",
+    "title": "Primary Backend Composition Root",
+    "milestoneId": "PH1",
+    "phase": "Runtime Foundation",
+    "buildWindow": "Weeks 1-2",
+    "owner": "Dev A",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "composition root + exception translator",
+    "moduleIds": [
+      "M01"
+    ],
+    "modules": [
+      {
+        "id": "M01",
+        "title": "Primary Backend (Spring Boot)"
+      }
+    ],
+    "objective": "Stand up the primary Spring runtime and composition root so every later backend module plugs into one stable process.",
+    "checklist": [
+      "Stand up the Spring Boot composition root and profile-aware configuration.",
+      "Create the global exception translator and actuator-backed health surface.",
+      "Register the internal service ports that later modules will plug into."
+    ],
+    "definitionOfDone": [
+      "The backend boots in local, demo, and pilot profiles.",
+      "Every downstream module can register through one composition root.",
+      "Health and readiness endpoints expose runtime state without leaking secrets."
+    ]
+  },
+  {
+    "id": "T02",
+    "title": "Persistence Substrate + Migration Flywheel",
+    "milestoneId": "PH1",
+    "phase": "Runtime Foundation",
+    "buildWindow": "Weeks 1-2",
+    "owner": "Dev B",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "repository + schema migration flywheel",
+    "moduleIds": [
+      "M03"
+    ],
+    "modules": [
+      {
+        "id": "M03",
+        "title": "Relational Long-Term Storage"
+      }
+    ],
+    "objective": "Lock the relational substrate early so ingest, workflow, and reporting code all target one canonical storage model.",
+    "checklist": [
+      "Create the initial PostgreSQL schema for assets, events, policies, and audit rows.",
+      "Install the Flyway migration flywheel and seed-data path.",
+      "Publish repository contracts for canonical identifiers and read-model access."
+    ],
+    "definitionOfDone": [
+      "Schema migrations are deterministic and replayable across environments.",
+      "Canonical identifiers are stable across assets, incidents, and shipment records.",
+      "Repository boundaries exist before workflow modules begin writing data."
+    ]
+  },
+  {
+    "id": "T03",
+    "title": "Identity / Tenant Security Gateway",
+    "milestoneId": "PH1",
+    "phase": "Runtime Foundation",
+    "buildWindow": "Weeks 1-2",
+    "owner": "Dev A",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "security gateway + tenant boundary + policy enforcement point",
+    "moduleIds": [
+      "M02"
+    ],
+    "modules": [
+      {
+        "id": "M02",
+        "title": "Identity and Tenant Boundary Module"
+      }
+    ],
+    "objective": "Enforce authentication, tenant scoping, and RBAC only after the persistence substrate exists so policy and audit boundaries are durable from day one.",
+    "checklist": [
+      "Install the OIDC-backed security gateway and refresh flow.",
+      "Apply organization-aware RBAC checks and authorization annotations.",
+      "Persist actor and tenant identifiers for privileged audit paths."
+    ],
+    "definitionOfDone": [
+      "Unauthorized routes fail before business handlers execute.",
+      "Every persona resolves to one tenant-scoped access envelope.",
+      "Audit records show actor, tenant, and policy version for sensitive actions."
+    ]
+  },
+  {
+    "id": "T04",
+    "title": "Edge Shell Bootstrap + Realtime Gateway",
+    "milestoneId": "PH1",
+    "phase": "Runtime Foundation",
+    "buildWindow": "Weeks 1-2",
+    "owner": "Dev B",
+    "durationDays": 4,
+    "plannedHours": 32,
+    "priority": "P1",
+    "architecturalPattern": "shell app + realtime gateway + offline queue",
+    "moduleIds": [
+      "M04"
+    ],
+    "modules": [
+      {
+        "id": "M04",
+        "title": "Operator Experience Shell + Realtime Gateway"
+      }
+    ],
+    "objective": "Create the Android and web shell surfaces that later workflow modules can snap into without rebuilding session bootstrap or realtime wiring.",
+    "checklist": [
+      "Build the Android shell with global navigation and session bootstrap.",
+      "Stand up the web console shell for admin and reporting views.",
+      "Wire the reconnect-safe SSE client and local command bus placeholders."
+    ],
+    "definitionOfDone": [
+      "A user can authenticate and land in the shell without dead ends.",
+      "Realtime reconnect works after transient network loss.",
+      "Field and web shells consume the same authenticated session contract."
+    ]
+  },
+  {
+    "id": "T05",
+    "title": "Bluetooth Receiver Adapter + Store-and-Forward Inbox",
+    "milestoneId": "PH2",
+    "phase": "Intake + State Propagation",
+    "buildWindow": "Weeks 3-5",
+    "owner": "Dev B",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "adapter + store-and-forward",
+    "moduleIds": [
+      "M05"
+    ],
+    "modules": [
+      {
+        "id": "M05",
+        "title": "Bluetooth Processing / Receiving Module"
+      }
+    ],
+    "objective": "Turn Bluetooth device traffic into decoded, uplink-ready packets while preserving a clean edge-session boundary.",
+    "checklist": [
+      "Implement the BLE session manager and reconnect policy.",
+      "Decode telemetry, shock, and status packets into normalized edge frames.",
+      "Persist staged uplinks for later server delivery when the network is unavailable."
+    ],
+    "definitionOfDone": [
+      "Known devices reconnect without manual repair steps.",
+      "Supported frame types decode into deterministic edge payloads.",
+      "Offline packets survive process restarts until delivered upstream."
+    ]
+  },
+  {
+    "id": "T06",
+    "title": "Telemetry Ingress Gateway + Anti-Corruption Layer",
+    "milestoneId": "PH2",
+    "phase": "Intake + State Propagation",
+    "buildWindow": "Weeks 3-5",
+    "owner": "Dev A",
+    "durationDays": 6,
+    "plannedHours": 48,
+    "priority": "P0",
+    "architecturalPattern": "gateway + anti-corruption layer + contract validator",
+    "moduleIds": [
+      "M06"
+    ],
+    "modules": [
+      {
+        "id": "M06",
+        "title": "Telemetry Ingress Gateway"
+      }
+    ],
+    "objective": "Normalize edge and partner feeds into one signed ingress command model before domain state is touched.",
+    "checklist": [
+      "Create telemetry, check-in, and shipment ingress endpoints.",
+      "Add source verification and signature validation filters.",
+      "Quarantine malformed payloads before they hit domain workflows."
+    ],
+    "definitionOfDone": [
+      "Every admitted ingress command has a verified source.",
+      "Malformed or unsupported payloads fail before domain handlers execute.",
+      "Edge and partner feeds resolve into one canonical ingress shape."
+    ]
+  },
+  {
+    "id": "T07",
+    "title": "Event Mediator + Transactional Outbox Relay",
+    "milestoneId": "PH2",
+    "phase": "Intake + State Propagation",
+    "buildWindow": "Weeks 3-5",
+    "owner": "Dev A",
+    "durationDays": 6,
+    "plannedHours": 48,
+    "priority": "P0",
+    "architecturalPattern": "mediator + transactional outbox",
+    "moduleIds": [
+      "M07"
+    ],
+    "modules": [
+      {
+        "id": "M07",
+        "title": "Event Mediator / Outbox"
+      }
+    ],
+    "objective": "Move validated ingress commands through one durable mediation spine so downstream logic never consumes raw edge traffic directly.",
+    "checklist": [
+      "Install the transactional outbox schema and relay worker.",
+      "Add retry, dead-letter, and replay controls for mediated events.",
+      "Attach raw archive references for later audit and rebuild paths."
+    ],
+    "definitionOfDone": [
+      "Mediated events can be replayed without duplication.",
+      "Failed relay attempts are visible and recoverable.",
+      "Downstream modules subscribe to mediated events rather than raw ingress commands."
+    ]
+  },
+  {
+    "id": "T08",
+    "title": "Forward Cache + Read-Model Projector",
+    "milestoneId": "PH2",
+    "phase": "Intake + State Propagation",
+    "buildWindow": "Weeks 3-5",
+    "owner": "Dev B",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P1",
+    "architecturalPattern": "forward cache + read-model projector + cache invalidator",
+    "moduleIds": [
+      "M08"
+    ],
+    "modules": [
+      {
+        "id": "M08",
+        "title": "Forward Cache"
+      }
+    ],
+    "objective": "Protect operator read paths with a Redis-backed forward cache that is warmed and invalidated from mediated events.",
+    "checklist": [
+      "Create Redis namespaces for active incidents, assets, and route snapshots.",
+      "Build the projection warmer that feeds hot read models from mediated events.",
+      "Define TTL and invalidation rules for stale-state protection."
+    ],
+    "definitionOfDone": [
+      "Hot-path reads resolve from cache with freshness indicators.",
+      "The cache can be rebuilt from durable state after loss.",
+      "Invalidation prevents stale incident and asset data from surviving silently."
+    ]
+  },
+  {
+    "id": "T09",
+    "title": "Context Resolver ACL + Provider Fallback",
+    "milestoneId": "PH2",
+    "phase": "Intake + State Propagation",
+    "buildWindow": "Weeks 3-5",
+    "owner": "Dev A + Dev B",
+    "durationDays": 3,
+    "plannedHours": 48,
+    "priority": "P1",
+    "architecturalPattern": "anti-corruption layer + context enricher + provider fallback",
+    "moduleIds": [
+      "M09"
+    ],
+    "modules": [
+      {
+        "id": "M09",
+        "title": "Context Resolver Anti-Corruption Layer"
+      }
+    ],
+    "objective": "Normalize geo, route, elevation, and weather providers into one reusable context envelope for later policy and scoring logic.",
+    "checklist": [
+      "Build provider adapters for Mapbox and weather services.",
+      "Define the normalized context envelope shared with decision modules.",
+      "Install provider fallback and rate-limit handling for degraded conditions."
+    ],
+    "definitionOfDone": [
+      "Context outputs are normalized before entering policy evaluation.",
+      "Provider failures degrade cleanly without blocking the core data plane.",
+      "Context results are reproducible in fixed integration tests."
+    ]
+  },
+  {
+    "id": "T10",
+    "title": "Alert Policy Flywheel",
+    "milestoneId": "PH3",
+    "phase": "Decision Core",
+    "buildWindow": "Weeks 6-7",
+    "owner": "Dev A + Dev B",
+    "durationDays": 3,
+    "plannedHours": 48,
+    "priority": "P0",
+    "architecturalPattern": "flywheel + policy engine",
+    "moduleIds": [
+      "M10"
+    ],
+    "modules": [
+      {
+        "id": "M10",
+        "title": "Alert Policy Flywheel"
+      }
+    ],
+    "objective": "Convert hot state and mediated events into deterministic alerts through a continuously running policy flywheel.",
+    "checklist": [
+      "Implement threshold, cadence, wear, and anomaly rule evaluation.",
+      "Attach policy-version metadata and execution traces to each alert.",
+      "Publish alert events into the mediated runtime for later case correlation."
+    ],
+    "definitionOfDone": [
+      "The same inputs under the same policy version always emit the same alert.",
+      "Every alert includes the facts and rule path that produced it.",
+      "Policy edits do not require a backend redeploy."
+    ]
+  },
+  {
+    "id": "T11",
+    "title": "Incident Mediator + Timeline Projector",
+    "milestoneId": "PH3",
+    "phase": "Decision Core",
+    "buildWindow": "Weeks 6-7",
+    "owner": "Dev A",
+    "durationDays": 7,
+    "plannedHours": 56,
+    "priority": "P0",
+    "architecturalPattern": "mediator + timeline projector + case state machine",
+    "moduleIds": [
+      "M11"
+    ],
+    "modules": [
+      {
+        "id": "M11",
+        "title": "Incident Mediator / Timeline Projector"
+      }
+    ],
+    "objective": "Fuse alerts, notes, sentiment check-ins, and custody updates into one auditable case timeline with lifecycle transitions.",
+    "checklist": [
+      "Implement correlation and merge rules for case creation.",
+      "Project ordered incident timelines from mediated events.",
+      "Install audited case status transitions and note handling."
+    ],
+    "definitionOfDone": [
+      "Operators can reconstruct one incident from one timeline without external tooling.",
+      "Case merges and splits remain deterministic and auditable.",
+      "Timeline projections can be rebuilt from mediated events."
+    ]
+  },
+  {
+    "id": "T12",
+    "title": "Scoring Engine + Explanation Builder",
+    "milestoneId": "PH3",
+    "phase": "Decision Core",
+    "buildWindow": "Weeks 6-7",
+    "owner": "Dev B",
+    "durationDays": 5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "scoring engine + explanation builder",
+    "moduleIds": [
+      "M12"
+    ],
+    "modules": [
+      {
+        "id": "M12",
+        "title": "Recommendation and Scoring Engine"
+      }
+    ],
+    "objective": "Generate next-action recommendations that are deterministic, weighted, and reviewable rather than opaque.",
+    "checklist": [
+      "Implement weighted scoring and factor normalization.",
+      "Build the explanation payload that cites contributing signals and weights.",
+      "Add override journaling so human decisions remain traceable."
+    ],
+    "definitionOfDone": [
+      "Recommendations expose factors and weights, not just a verdict.",
+      "Human overrides preserve both the original score and the rationale.",
+      "A fixed policy version always produces the same recommendation output."
+    ]
+  },
+  {
+    "id": "T13",
+    "title": "Custody Ledger + Useful-Life Heuristic",
+    "milestoneId": "PH4",
+    "phase": "Operational Vertical Slices",
+    "buildWindow": "Weeks 8-11",
+    "owner": "Dev A",
+    "durationDays": 7,
+    "plannedHours": 56,
+    "priority": "P0",
+    "architecturalPattern": "ledger + heuristic calculator",
+    "moduleIds": [
+      "M13"
+    ],
+    "modules": [
+      {
+        "id": "M13",
+        "title": "Armory Custody Ledger"
+      }
+    ],
+    "objective": "Implement the durable law-enforcement custody ledger and the deterministic useful-life input path it depends on.",
+    "checklist": [
+      "Create checkout and return command handlers for custody actions.",
+      "Persist movement orientation, ammo state, and maintenance entries in one ledger.",
+      "Attach the useful-life heuristic inputs and audit trail to the ledger state."
+    ],
+    "definitionOfDone": [
+      "Each weapon exposes current holder, last known position, and round-count state.",
+      "Custody writes are auditable and replayable into read models.",
+      "Useful-life estimates cite the underlying telemetry and maintenance inputs."
+    ]
+  },
+  {
+    "id": "T14",
+    "title": "Cargo Transit Reconciler + Exception Queue",
+    "milestoneId": "PH4",
+    "phase": "Operational Vertical Slices",
+    "buildWindow": "Weeks 8-11",
+    "owner": "Dev B",
+    "durationDays": 7,
+    "plannedHours": 56,
+    "priority": "P0",
+    "architecturalPattern": "reconciler + poller + exception queue",
+    "moduleIds": [
+      "M14"
+    ],
+    "modules": [
+      {
+        "id": "M14",
+        "title": "Cargo Transit Updater"
+      }
+    ],
+    "objective": "Turn partner shipment updates into a reliable cargo state machine with explicit exception handling for loss, theft, and delay.",
+    "checklist": [
+      "Build the shipment poller and partner feed parsers.",
+      "Reconcile partner updates into transport-mode and checkpoint state changes.",
+      "Install the exception queue used for delay, theft, and discrepancy handling."
+    ],
+    "definitionOfDone": [
+      "Shipment timelines can be rebuilt from partner updates end to end.",
+      "Transport-mode changes and missing checkpoints become explicit state transitions.",
+      "Exception cases can be assigned, tracked, and resolved without editing raw event history."
+    ]
+  },
+  {
+    "id": "T15",
+    "title": "Mission Facade + Read-Model Assembler",
+    "milestoneId": "PH4",
+    "phase": "Operational Vertical Slices",
+    "buildWindow": "Weeks 8-11",
+    "owner": "Dev A",
+    "durationDays": 9,
+    "plannedHours": 72,
+    "priority": "P0",
+    "architecturalPattern": "facade + API composition + read model assembler",
+    "moduleIds": [
+      "M15"
+    ],
+    "modules": [
+      {
+        "id": "M15",
+        "title": "Mission Operations Facade / API Composition"
+      }
+    ],
+    "objective": "Assemble field-facing and commander-facing read models from the core runtime instead of letting clients stitch raw tables together.",
+    "checklist": [
+      "Compose dashboard DTOs for command, readiness, and support views.",
+      "Expose fresh-read markers and missing-context indicators in the composed contracts.",
+      "Publish the read-model facade used by Android and web clients."
+    ],
+    "definitionOfDone": [
+      "Mission surfaces are driven by one composed contract per view.",
+      "Read models expose freshness metadata and error-state fallbacks.",
+      "Clients do not perform direct cross-table composition on their own."
+    ]
+  },
+  {
+    "id": "T16",
+    "title": "AAR Compiler + KPI Rollup Pipeline",
+    "milestoneId": "PH4",
+    "phase": "Operational Vertical Slices",
+    "buildWindow": "Weeks 8-11",
+    "owner": "Dev B",
+    "durationDays": 8,
+    "plannedHours": 64,
+    "priority": "P0",
+    "architecturalPattern": "compiler + batch projector + template renderer",
+    "moduleIds": [
+      "M16"
+    ],
+    "modules": [
+      {
+        "id": "M16",
+        "title": "AAR / KPI Reporting Compiler"
+      }
+    ],
+    "objective": "Compile workflow outputs into AAR drafts, KPI rollups, and executive exports with reproducible batch-style logic.",
+    "checklist": [
+      "Build the AAR compiler fed by incident timelines and approvals.",
+      "Install KPI rollup jobs for custody, cargo, and mission outcome metrics.",
+      "Render PDF and CSV exports from stored compiler inputs."
+    ],
+    "definitionOfDone": [
+      "A closed incident can be compiled into an AAR draft without manual copy-and-paste.",
+      "Headline KPIs reconcile back to custody, cargo, and incident source data.",
+      "Approved exports are reproducible from persisted compiler inputs."
+    ]
+  },
+  {
+    "id": "T17",
+    "title": "Control Plane + Observability Hub",
+    "milestoneId": "PH5",
+    "phase": "Control Plane",
+    "buildWindow": "Weeks 12-12",
+    "owner": "Dev A + Dev B",
+    "durationDays": 2.5,
+    "plannedHours": 40,
+    "priority": "P0",
+    "architecturalPattern": "control plane + observability hub + approval workflow",
+    "moduleIds": [
+      "M17"
+    ],
+    "modules": [
+      {
+        "id": "M17",
+        "title": "Admin Control Plane + Observability"
+      }
+    ],
+    "objective": "Finish the pilot with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
+    "checklist": [
+      "Install policy approval, versioning, and rollback controls.",
+      "Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.",
+      "Expose sandbox-load and sandbox-reset actions that do not mutate pilot data."
+    ],
+    "definitionOfDone": [
+      "No policy mutation bypasses approval and audit capture.",
+      "Operational health can be inspected before a demo or pilot run.",
+      "Sandbox resets do not touch pilot data or historical audit records."
+    ]
+  }
+]
