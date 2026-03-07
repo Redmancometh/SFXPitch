@@ -280,9 +280,9 @@ export const executivePitchSlides = [
     kind: 'decision',
     step: '09',
     kicker: 'Decision',
-    title: 'Approve the MVP. Use the detail site for the deep dive.',
+    title: 'Approve the MVP. Use the interactive site for the deep dive.',
     summary:
-      'The main pitch should stay simple. The supplemental detail site carries the module, milestone, schedule, and architecture depth when the room wants to go deeper.'
+      'The main pitch stays focused. The interactive site carries the module, milestone, schedule, architecture, and summary depth when the room wants to go deeper.'
   }
 ]
 

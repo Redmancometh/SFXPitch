@@ -100,7 +100,7 @@ function ExecutivePitchPage() {
 
         <div className="pitch-toolbar-actions">
           <Link className="pitch-toolbar-link" to="/overview">
-            Open Detail Site
+            Open Interactive Site
           </Link>
           <button type="button" className="pitch-toolbar-button" onClick={logout}>
             Logout
@@ -169,7 +169,7 @@ function ExecutivePitchPage() {
                           <p className="pitch-summary">{slide.summary}</p>
                           <div className="pitch-action-row">
                             <Link className="pitch-primary-link" to="/overview">
-                              Open Detail Site
+                              Open Interactive Site
                             </Link>
                             <Link className="pitch-secondary-link" to="/architecture">
                               View Architecture
@@ -269,11 +269,11 @@ function ExecutivePitchPage() {
                           <p>Next Step</p>
                           <strong>Keep the room in the pitch until they ask for proof.</strong>
                           <span>
-                            The detail site covers modules, milestones, schedule, architecture, and the written summary without crowding the main story.
+                            The interactive site covers modules, milestones, schedule, architecture, and the written summary without crowding the main story.
                           </span>
                           <div className="pitch-action-stack">
                             <Link className="pitch-primary-link" to="/overview">
-                              Open Detail Site
+                              Open Interactive Site
                             </Link>
                             <Link className="pitch-secondary-link" to="/modules">
                               Open Modules

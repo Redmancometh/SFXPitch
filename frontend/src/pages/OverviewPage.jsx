@@ -9,15 +9,24 @@ function OverviewPage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">Supplemental Site</p>
+        <p className="eyebrow">Interactive Pitch Site</p>
         <h1>
-          HLDA Detail Site
-          <span>Use this after the main pitch when the room wants specifics</span>
+          HLDA Interactive Site
+          <span>The pitch deck and the exploratory pages are meant to work together</span>
         </h1>
         <p className="hero-copy">
-          This detail site lets you inspect the modules, milestones, schedule, readiness,
-          architecture, and summary behind the HLDA MVP.
+          Use the pitch deck for the main presentation, then move through the modules, milestones,
+          schedule, readiness, architecture, and summary pages when the room wants to drill into
+          specifics.
         </p>
+        <div className="hero-actions">
+          <Link className="auth-button" to="/pitch">
+            Open Pitch Deck
+          </Link>
+          <Link className="logout-button" to="/modules">
+            Open Modules
+          </Link>
+        </div>
       </section>
 
       <section className="metric-grid" aria-label="HLDA build overview metrics">

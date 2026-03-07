@@ -53,7 +53,7 @@ function SecureShell({ previewMode = false }) {
   const { pitch } = usePresentationData()
   const { navItems } = pitch
   const location = useLocation()
-  const hideTopNav = location.pathname === '/' || location.pathname === '/pitch'
+  const hideTopNav = location.pathname === '/pitch'
 
   return (
     <div className={previewMode ? 'app-shell shell-preview-mode' : 'app-shell'}>
@@ -61,7 +61,7 @@ function SecureShell({ previewMode = false }) {
         <header className="top-nav">
           <div className="brand-block">
             <p>SFx Tactical</p>
-            <span>Supplemental Site</span>
+            <span>Interactive Pitch Site</span>
           </div>
           <nav>
             {navItems.map((item) => (
@@ -88,7 +88,7 @@ function SecureShell({ previewMode = false }) {
 
       <main className="app-main">
         <Routes>
-          <Route path="/" element={<Navigate replace to="/pitch" />} />
+          <Route path="/" element={<OverviewPage />} />
           <Route path="/pitch" element={<ExecutivePitchPage />} />
           <Route path="/overview" element={<OverviewPage />} />
           <Route path="/modules" element={<ModulesPage />} />
@@ -97,7 +97,7 @@ function SecureShell({ previewMode = false }) {
           <Route path="/release-gates" element={<ReleaseGatesPage />} />
           <Route path="/architecture" element={<ArchitecturePage />} />
           <Route path="/pitch-pack" element={<PitchPackPage />} />
-          <Route path="*" element={<Navigate replace to="/pitch" />} />
+          <Route path="*" element={<Navigate replace to="/" />} />
         </Routes>
       </main>
     </div>
