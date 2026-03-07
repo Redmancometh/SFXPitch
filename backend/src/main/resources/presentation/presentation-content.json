@@ -2507,13 +2507,68 @@
       "The backend persists durable records to the relational storage service and publishes hot reads into the forward cache.",
       "Reporting, web, and mobile surfaces consume the same backend-owned workflow state instead of inventing side paths."
     ],
+    "architectureMapZones": [
+      {
+        "id": "field",
+        "label": "Field Collection",
+        "caption": "Wearables, trackers, and handheld devices emitting Bluetooth data",
+        "x": 3,
+        "y": 12,
+        "width": 22,
+        "height": 76,
+        "tone": "cool"
+      },
+      {
+        "id": "runtime",
+        "label": "HLDA Runtime",
+        "caption": "Ingress, Spring Boot workflows, decisioning, and operator traffic",
+        "x": 24,
+        "y": 8,
+        "width": 49,
+        "height": 80,
+        "tone": "hot"
+      },
+      {
+        "id": "services",
+        "label": "Supporting Services",
+        "caption": "Context, reporting, durable storage, and operational controls",
+        "x": 71,
+        "y": 8,
+        "width": 26,
+        "height": 80,
+        "tone": "neutral"
+      }
+    ],
+    "architectureFieldSources": [
+      {
+        "id": "device-alpha",
+        "title": "Field Device",
+        "subtitle": "Wearable Sensor",
+        "x": 8,
+        "y": 24
+      },
+      {
+        "id": "device-bravo",
+        "title": "Field Device",
+        "subtitle": "Handheld Scanner",
+        "x": 10,
+        "y": 46
+      },
+      {
+        "id": "device-charlie",
+        "title": "Field Device",
+        "subtitle": "Vehicle Beacon",
+        "x": 8,
+        "y": 68
+      }
+    ],
     "architectureDiagramNodes": [
       {
         "id": "experience",
         "title": "Operator Surfaces",
         "subtitle": "Web Console + Field App",
-        "x": 12,
-        "y": 20,
+        "x": 55,
+        "y": 14,
         "accent": "#0088cb",
         "description": "The two user-facing entry points: the field mobile app for collection and action, and the web console for command, oversight, and reporting.",
         "responsibilities": [
@@ -2532,8 +2587,8 @@
         "id": "edge",
         "title": "Bluetooth Processing Service",
         "subtitle": "Pairing + Packet Decode",
-        "x": 12,
-        "y": 55,
+        "x": 28,
+        "y": 46,
         "accent": "#6ec3ee",
         "description": "Receives Bluetooth device traffic, manages pairing/session state, and stages decoded payloads for uplink.",
         "responsibilities": [
@@ -2552,8 +2607,8 @@
         "id": "ingestion",
         "title": "Telemetry Ingress Service",
         "subtitle": "Normalize + Validate External Input",
-        "x": 34,
-        "y": 55,
+        "x": 44,
+        "y": 46,
         "accent": "#ed1c24",
         "description": "Accepts device and partner traffic, validates contracts, and turns external payloads into backend-safe ingress commands.",
         "responsibilities": [
@@ -2572,8 +2627,8 @@
         "id": "domain",
         "title": "Primary Backend Service",
         "subtitle": "Spring Boot API + Auth + Workflows",
-        "x": 56,
-        "y": 34,
+        "x": 58,
+        "y": 39,
         "accent": "#c7181f",
         "description": "The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the MVP.",
         "responsibilities": [
@@ -2593,8 +2648,8 @@
         "id": "decision",
         "title": "Decision Service",
         "subtitle": "Alerting + Scoring",
-        "x": 78,
-        "y": 18,
+        "x": 79,
+        "y": 20,
         "accent": "#ffcb05",
         "description": "Evaluates alert policy, recommendation scoring, and deterministic decision logic against backend-owned workflow state.",
         "responsibilities": [
@@ -2613,8 +2668,8 @@
         "id": "integration",
         "title": "Context Resolver Service",
         "subtitle": "Route + Weather + Support Context",
-        "x": 78,
-        "y": 52,
+        "x": 79,
+        "y": 48,
         "accent": "#879da9",
         "description": "Wraps third-party route, weather, and support-context providers behind one normalized service boundary.",
         "responsibilities": [
@@ -2633,8 +2688,8 @@
         "id": "cache",
         "title": "Forward Cache Service",
         "subtitle": "Hot Operational Reads",
-        "x": 52,
-        "y": 78,
+        "x": 60,
+        "y": 74,
         "accent": "#a5a9a6",
         "description": "Maintains short-lived hot state for active incidents, assets, and mission reads so operators are not blocked on durable lookups.",
         "responsibilities": [
@@ -2653,8 +2708,8 @@
         "id": "data",
         "title": "Relational Storage Service",
         "subtitle": "Canonical Durable Records",
-        "x": 74,
-        "y": 78,
+        "x": 79,
+        "y": 74,
         "accent": "#d1d4d1",
         "description": "Stores the durable operational record for assets, incidents, custody events, shipment state, policy history, and audit evidence.",
         "responsibilities": [
@@ -2673,8 +2728,8 @@
         "id": "reporting",
         "title": "Reporting Compiler Service",
         "subtitle": "AAR + KPI Exports",
-        "x": 92,
-        "y": 34,
+        "x": 93,
+        "y": 35,
         "accent": "#6ec3ee",
         "description": "Compiles backend workflow history into after-action reports, KPI summaries, and export-ready artifacts.",
         "responsibilities": [
@@ -2693,8 +2748,8 @@
         "id": "observability",
         "title": "Operations / Admin Service",
         "subtitle": "Approvals + Health + Rollback",
-        "x": 30,
-        "y": 78,
+        "x": 38,
+        "y": 74,
         "accent": "#ffcb05",
         "description": "Owns approval flows, release-safe controls, health checks, and observability for the rest of the runtime.",
         "responsibilities": [

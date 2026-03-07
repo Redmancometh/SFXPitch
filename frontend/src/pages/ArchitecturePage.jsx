@@ -8,14 +8,18 @@ function ArchitecturePage() {
       architectureControls,
       architectureDecisions,
       architectureDiagramEdges,
+      architectureFieldSources,
       architectureDiagramNodes,
+      architectureMapZones,
       architectureStats,
       runtimeFlowStages,
       workstreamMatrix
     },
     modules: { moduleBlueprint }
   } = usePresentationData()
-  const [selectedNodeId, setSelectedNodeId] = useState(architectureDiagramNodes[0]?.id ?? '')
+  const [selectedNodeId, setSelectedNodeId] = useState(
+    architectureDiagramNodes.find((node) => node.id === 'domain')?.id ?? architectureDiagramNodes[0]?.id ?? ''
+  )
   const [selectedFlowId, setSelectedFlowId] = useState(runtimeFlowStages[0]?.id ?? '')
   const [hoveredEdgeKey, setHoveredEdgeKey] = useState('')
 
@@ -69,8 +73,9 @@ function ArchitecturePage() {
           <span>Actual running services, client surfaces, and how traffic moves between them</span>
         </h1>
         <p className="hero-copy">
-          This page is the runtime view of HLDA. Each block is a running service or client surface,
-          with the Spring Boot backend shown as the primary application instead of hiding it behind abstract planes.
+          This is the runtime view of HLDA from the field inward: Bluetooth device traffic enters through processing and
+          ingress services, flows through the primary Spring Boot backend, and then fans out to decisioning, storage,
+          reporting, and operator surfaces.
         </p>
       </section>
 
@@ -112,11 +117,27 @@ function ArchitecturePage() {
         <div className="board-header">
           <h2>Running Services</h2>
           <p>
-            Select any service to inspect what it runs, what it talks to, and why it exists.
+            Select any service to inspect what it runs, what it talks to, and where it sits in the runtime path.
           </p>
         </div>
         <div className="arch-diagram-shell">
           <div className="arch-diagram-canvas" role="list" aria-label="HLDA architecture nodes">
+            {architectureMapZones.map((zone) => (
+              <div
+                key={zone.id}
+                className={`arch-map-zone arch-map-zone-${zone.tone}`}
+                style={{
+                  left: `${zone.x}%`,
+                  top: `${zone.y}%`,
+                  width: `${zone.width}%`,
+                  height: `${zone.height}%`
+                }}
+              >
+                <p>{zone.label}</p>
+                <span>{zone.caption}</span>
+              </div>
+            ))}
+
             <svg className="arch-diagram-links" viewBox="0 0 100 100" preserveAspectRatio="none">
               <defs>
                 <marker
@@ -130,6 +151,38 @@ function ArchitecturePage() {
                   <path d="M0,0 L8,4 L0,8 z" fill="rgba(0, 136, 203, 0.78)" />
                 </marker>
               </defs>
+              {nodeLookup.edge
+                ? architectureFieldSources.map((source, index) => {
+                    const midX = (source.x + nodeLookup.edge.x) / 2
+                    const midY = (source.y + nodeLookup.edge.y) / 2 - 2
+
+                    return (
+                      <g key={source.id}>
+                        <line
+                          className="arch-link-field"
+                          x1={source.x + 3}
+                          y1={source.y}
+                          x2={nodeLookup.edge.x - 8}
+                          y2={nodeLookup.edge.y}
+                          markerEnd="url(#arch-arrow)"
+                        />
+                        <circle className="arch-link-dot arch-link-dot-field" r="0.95">
+                          <animateMotion
+                            dur={`${2.8 + index * 0.3}s`}
+                            repeatCount="indefinite"
+                            begin={`${index * 0.35}s`}
+                            path={`M ${source.x + 3} ${source.y} L ${nodeLookup.edge.x - 8} ${nodeLookup.edge.y}`}
+                          />
+                        </circle>
+                        {index === 1 ? (
+                          <text x={midX} y={midY} className="arch-link-field-label">
+                            Bluetooth data from devices
+                          </text>
+                        ) : null}
+                      </g>
+                    )
+                  })
+                : null}
               {architectureDiagramEdges.map((edge, index) => {
                 const fromNode = nodeLookup[edge.from]
                 const toNode = nodeLookup[edge.to]
@@ -194,6 +247,21 @@ function ArchitecturePage() {
               })}
             </svg>
 
+            {architectureFieldSources.map((source) => (
+              <div
+                key={source.id}
+                className="arch-device-source"
+                style={{
+                  left: `${source.x}%`,
+                  top: `${source.y}%`
+                }}
+              >
+                <p>{source.title}</p>
+                <h3>{source.subtitle}</h3>
+                <span>Bluetooth</span>
+              </div>
+            ))}
+
             {architectureDiagramNodes.map((node) => (
               <button
                 type="button"
@@ -235,7 +303,7 @@ function ArchitecturePage() {
             <p className="arch-detail-label">Target</p>
             <p className="arch-kpi">{selectedNode.kpi}</p>
 
-            <p className="arch-detail-label">Connected Components</p>
+            <p className="arch-detail-label">Connected Services</p>
             <ul className="arch-path-list">
               {connectedEdges.map((edge, index) => (
                 <li key={`${edge.from}-${edge.to}-${index}`}>
