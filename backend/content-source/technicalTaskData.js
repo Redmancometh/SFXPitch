@@ -653,7 +653,7 @@ export const releaseGates = [
     label: 'Pilot Foundation',
     checkpoint: 'End of Week 2',
     readiness: 63,
-    accent: '#b17042',
+    accent: '#5ba0b7',
     objective:
       'Prove secure access, durable data, and working product shells before live integrations begin.',
     entryCriteria: [
@@ -679,7 +679,7 @@ export const releaseGates = [
     label: 'Live Data Picture',
     checkpoint: 'End of Week 5',
     readiness: 71,
-    accent: '#d49341',
+    accent: '#72c4bc',
     objective:
       'Validate that field and partner inputs become one timely, trusted operational picture.',
     entryCriteria: [
@@ -705,7 +705,7 @@ export const releaseGates = [
     label: 'Decision Support',
     checkpoint: 'End of Week 7',
     readiness: 74,
-    accent: '#e55c5e',
+    accent: '#ddb064',
     objective:
       'Confirm that HLDA can surface timely alerts, coherent incidents, and explainable recommendations before frontline workflows depend on them.',
     entryCriteria: [
@@ -732,7 +732,7 @@ export const releaseGates = [
     label: 'Operational Workflows',
     checkpoint: 'End of Week 11',
     readiness: 86,
-    accent: '#ca0303',
+    accent: '#cc5f6c',
     objective:
       'Demonstrate that custody, cargo, mission, and reporting workflows all run as one product experience on the shared platform.',
     entryCriteria: [
@@ -759,7 +759,7 @@ export const releaseGates = [
     label: 'Launch Control',
     checkpoint: 'End of Week 12',
     readiness: 94,
-    accent: '#4b916d',
+    accent: '#7aa06a',
     objective:
       'Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.',
     entryCriteria: [

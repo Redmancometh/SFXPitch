@@ -130,7 +130,7 @@ function ArchitecturePage() {
                   refY="4"
                   orient="auto"
                 >
-                  <path d="M0,0 L8,4 L0,8 z" fill="rgba(229, 92, 94, 0.7)" />
+                  <path d="M0,0 L8,4 L0,8 z" fill="rgba(139, 214, 205, 0.78)" />
                 </marker>
               </defs>
               {architectureDiagramEdges.map((edge, index) => {

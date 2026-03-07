@@ -54,42 +54,42 @@
         "title": "Capability Blueprint",
         "summary": "See how HLDA turns field telemetry, cargo visibility, incident response, and reporting into one product story.",
         "to": "/modules",
-        "accent": "#e55c5e"
+        "accent": "#72c4bc"
       },
       {
         "id": "OP2",
         "title": "Delivery Plan",
         "summary": "See the rollout path that takes HLDA from platform foundation to pilot launch.",
         "to": "/milestones",
-        "accent": "#ca0303"
+        "accent": "#5ba0b7"
       },
       {
         "id": "OP3",
         "title": "Pilot Timeline",
         "summary": "Track what ships each week and how the plan stays inside the 12-week pilot window.",
         "to": "/gantt",
-        "accent": "#d49341"
+        "accent": "#ddb064"
       },
       {
         "id": "OP4",
         "title": "Launch Readiness",
         "summary": "See the proof points required before each wave advances to demo or pilot use.",
         "to": "/release-gates",
-        "accent": "#4b916d"
+        "accent": "#cc5f6c"
       },
       {
         "id": "OP5",
         "title": "Platform View",
         "summary": "Inspect the platform design that keeps field devices, command workflows, and reporting aligned.",
         "to": "/architecture",
-        "accent": "#97c693"
+        "accent": "#7aa06a"
       },
       {
         "id": "OP6",
         "title": "Business Case",
         "summary": "Review the outcome targets, delivery risks, and decisions required to move forward.",
         "to": "/pitch-pack",
-        "accent": "#7ec9c1"
+        "accent": "#c89a4d"
       }
     ],
     "buildMilestones": [
@@ -820,7 +820,7 @@
         "label": "Pilot Foundation",
         "checkpoint": "End of Week 2",
         "readiness": 63,
-        "accent": "#b17042",
+        "accent": "#5ba0b7",
         "objective": "Prove secure access, durable data, and working product shells before live integrations begin.",
         "entryCriteria": [
           {
@@ -875,7 +875,7 @@
         "label": "Live Data Picture",
         "checkpoint": "End of Week 5",
         "readiness": 71,
-        "accent": "#d49341",
+        "accent": "#72c4bc",
         "objective": "Validate that field and partner inputs become one timely, trusted operational picture.",
         "entryCriteria": [
           {
@@ -930,7 +930,7 @@
         "label": "Decision Support",
         "checkpoint": "End of Week 7",
         "readiness": 74,
-        "accent": "#e55c5e",
+        "accent": "#ddb064",
         "objective": "Confirm that HLDA can surface timely alerts, coherent incidents, and explainable recommendations before frontline workflows depend on them.",
         "entryCriteria": [
           {
@@ -989,7 +989,7 @@
         "label": "Operational Workflows",
         "checkpoint": "End of Week 11",
         "readiness": 86,
-        "accent": "#ca0303",
+        "accent": "#cc5f6c",
         "objective": "Demonstrate that custody, cargo, mission, and reporting workflows all run as one product experience on the shared platform.",
         "entryCriteria": [
           {
@@ -1048,7 +1048,7 @@
         "label": "Launch Control",
         "checkpoint": "End of Week 12",
         "readiness": 94,
-        "accent": "#4b916d",
+        "accent": "#7aa06a",
         "objective": "Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.",
         "entryCriteria": [
           {
@@ -2266,7 +2266,7 @@
         "subtitle": "BLE + Ingress ACL",
         "x": 10,
         "y": 22,
-        "accent": "#e55c5e",
+        "accent": "#72c4bc",
         "description": "Captures Bluetooth telemetry and partner feed traffic before it crosses into the backend runtime.",
         "responsibilities": [
           "Bluetooth packet reception and decode staging",
@@ -2286,7 +2286,7 @@
         "subtitle": "Outbox + Replay",
         "x": 30,
         "y": 22,
-        "accent": "#f06a6d",
+        "accent": "#5ba0b7",
         "description": "Normalizes ingress commands, relays domain events through the outbox, and keeps replay controls explicit.",
         "responsibilities": [
           "Ingress anti-corruption and validation",
@@ -2306,7 +2306,7 @@
         "subtitle": "Context + Flywheel + Scoring",
         "x": 50,
         "y": 22,
-        "accent": "#d94648",
+        "accent": "#ddb064",
         "description": "Enriches hot state, evaluates policy, and scores recommendations with deterministic logic.",
         "responsibilities": [
           "Geo, route, and weather context enrichment",
@@ -2326,7 +2326,7 @@
         "subtitle": "Incident + Custody + Cargo",
         "x": 70,
         "y": 22,
-        "accent": "#ca0303",
+        "accent": "#cc5f6c",
         "description": "Materializes the incident, custody, cargo, and reporting workflows that sit on top of the shared decision core.",
         "responsibilities": [
           "Incident mediation and timeline projection",
@@ -2346,7 +2346,7 @@
         "subtitle": "Mission APIs + Shells",
         "x": 90,
         "y": 22,
-        "accent": "#ff8486",
+        "accent": "#8bd6cd",
         "description": "Exposes composed mission, support, and reporting workflows to Android and web clients.",
         "responsibilities": [
           "Mission API composition and read models",
@@ -2366,7 +2366,7 @@
         "subtitle": "PostgreSQL + Redis + Object",
         "x": 62,
         "y": 62,
-        "accent": "#4b916d",
+        "accent": "#7aa06a",
         "description": "Stores durable truth, hot read state, and export artifacts with explicit rebuild and replay paths.",
         "responsibilities": [
           "PostgreSQL transactional state",
@@ -2386,7 +2386,7 @@
         "subtitle": "OIDC + RBAC",
         "x": 24,
         "y": 62,
-        "accent": "#d49341",
+        "accent": "#c89a4d",
         "description": "Applies tenant-aware authentication, RBAC, and actor auditing across ingress, workflow, and control-plane operations.",
         "responsibilities": [
           "OIDC identity and role claims",
@@ -2405,7 +2405,7 @@
         "subtitle": "OTel + Approvals",
         "x": 84,
         "y": 62,
-        "accent": "#b5db9c",
+        "accent": "#b7d89d",
         "description": "Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe pilot execution.",
         "responsibilities": [
           "Distributed traces and health checks",

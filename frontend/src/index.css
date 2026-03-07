@@ -15,8 +15,8 @@ body,
 body {
   min-height: 100vh;
   font-family: 'Barlow', sans-serif;
-  background: #050505;
-  color: #f1f0ef;
+  background: #071217;
+  color: #eee8db;
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

@@ -21,42 +21,42 @@ export const overviewPillars = [
     title: 'Capability Blueprint',
     summary: 'See how HLDA turns field telemetry, cargo visibility, incident response, and reporting into one product story.',
     to: '/modules',
-    accent: '#e55c5e'
+    accent: '#72c4bc'
   },
   {
     id: 'OP2',
     title: 'Delivery Plan',
     summary: 'See the rollout path that takes HLDA from platform foundation to pilot launch.',
     to: '/milestones',
-    accent: '#ca0303'
+    accent: '#5ba0b7'
   },
   {
     id: 'OP3',
     title: 'Pilot Timeline',
     summary: 'Track what ships each week and how the plan stays inside the 12-week pilot window.',
     to: '/gantt',
-    accent: '#d49341'
+    accent: '#ddb064'
   },
   {
     id: 'OP4',
     title: 'Launch Readiness',
     summary: 'See the proof points required before each wave advances to demo or pilot use.',
     to: '/release-gates',
-    accent: '#4b916d'
+    accent: '#cc5f6c'
   },
   {
     id: 'OP5',
     title: 'Platform View',
     summary: 'Inspect the platform design that keeps field devices, command workflows, and reporting aligned.',
     to: '/architecture',
-    accent: '#97c693'
+    accent: '#7aa06a'
   },
   {
     id: 'OP6',
     title: 'Business Case',
     summary: 'Review the outcome targets, delivery risks, and decisions required to move forward.',
     to: '/pitch-pack',
-    accent: '#7ec9c1'
+    accent: '#c89a4d'
   }
 ]
 
