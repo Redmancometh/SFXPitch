@@ -6,7 +6,7 @@ export const buildMilestones = [
     title: 'Foundation',
     window: 'Weeks 1-2',
     focus:
-      'Put secure access, core data, and the product shells in place so the MVP has a real foundation.',
+      'Put secure access, core data, and the product shells in place so the platform has a real foundation.',
     gate: 'Foundation Complete'
   },
   {
@@ -35,10 +35,10 @@ export const buildMilestones = [
   },
   {
     id: 'PH5',
-    title: 'MVP Readiness',
+    title: 'Release Readiness',
     window: 'Weeks 12-12',
     focus:
-      'Finish with the controls, observability, and rollback paths that make the MVP safe to run.',
+      'Finish with the controls, observability, and rollback paths that make the platform safe to operate.',
     gate: 'Final Readiness Review'
   }
 ]
@@ -48,14 +48,14 @@ export const phaseSystems = [
     id: 'SYS01',
     milestoneId: 'PH1',
     name: 'Platform Runtime',
-    summary: 'Provides the shared backend foundation that every MVP workflow relies on.',
+    summary: 'Provides the shared backend foundation that every platform workflow relies on.',
     owner: 'Dev A'
   },
   {
     id: 'SYS02',
     milestoneId: 'PH1',
     name: 'Secure Access Boundary',
-    summary: 'Defines secure login, role control, and audit identity across the MVP.',
+    summary: 'Defines secure login, role control, and audit identity across the platform.',
     owner: 'Dev A'
   },
   {
@@ -153,7 +153,7 @@ export const phaseSystems = [
     id: 'SYS16',
     milestoneId: 'PH5',
     name: 'Controls + Observability',
-    summary: 'Provides the controls and operational visibility required for safe MVP use.',
+    summary: 'Provides the controls and operational visibility required for safe platform use.',
     owner: 'Dev A + Dev B'
   }
 ]
@@ -178,7 +178,7 @@ const milestoneCardDefinitions = [
       'Register the internal service ports that later modules will plug into.'
     ],
     definitionOfDone: [
-      'The backend boots in local, demo, and MVP profiles.',
+      'The backend boots in local, staging, and production profiles.',
       'Every downstream module can register through one composition root.',
       'Health and readiness endpoints expose runtime state without leaking secrets.'
     ]
@@ -523,16 +523,16 @@ const milestoneCardDefinitions = [
     pattern: 'control plane + observability hub + approval workflow',
     moduleIds: ['M17'],
     objective:
-      'Finish the MVP with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.',
+      'Finish the core build with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.',
     checklist: [
       'Install policy approval, versioning, and rollback controls.',
       'Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.',
-      'Expose sandbox-load and sandbox-reset actions that do not mutate MVP data.'
+      'Expose sandbox-load and sandbox-reset actions that do not mutate production data.'
     ],
     definitionOfDone: [
       'No policy mutation bypasses approval and audit capture.',
-      'Operational health can be inspected before a demo or MVP run.',
-      'Sandbox resets do not touch MVP data or historical audit records.'
+      'Operational health can be inspected before a demo or production run.',
+      'Sandbox resets do not touch production data or historical audit records.'
     ]
   }
 ]
@@ -756,12 +756,12 @@ export const releaseGates = [
   {
     id: 'control-plane',
     milestoneId: 'PH5',
-    label: 'MVP Readiness',
+    label: 'Release Readiness',
     checkpoint: 'End of Week 12',
     readiness: 94,
     accent: '#a5a9a6',
     objective:
-      'Finish with the controls, visibility, and sandbox protections required for a safe MVP.',
+      'Finish with the controls, visibility, and sandbox protections required for a safe first release.',
     entryCriteria: [
       { name: 'Vertical-slice exit criteria met', done: false },
       { name: 'OpenTelemetry instrumentation baseline complete', done: true },

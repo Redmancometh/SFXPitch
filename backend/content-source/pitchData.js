@@ -10,7 +10,7 @@ export const navItems = [
 ]
 
 export const overviewStats = [
-  { label: 'MVP Window', value: '12 Weeks' },
+  { label: 'Core Build Window', value: '12 Weeks' },
   { label: 'Full Release Window', value: '6 Months' },
   { label: 'Core Workflows', value: '4' },
   { label: 'Asset Traceability Goal', value: '95%' }
@@ -137,7 +137,7 @@ export const executivePitchSlides = [
     summary:
       'HILDA brings intelligence from and through the weapon. Our build makes that intelligence reliable, secure, and auditable. HLDA serves at least three markets with one platform: military operators tracking team welfare and weapon status in the field, law enforcement agencies managing armory accountability and tamper response, and manufacturers needing chain-of-custody visibility from production floor to receiving dock. The 12-week core build delivers the shared foundation all of them depend on, with first market release following in six months.',
     stats: [
-      { label: 'MVP Window', value: '12 Weeks' },
+      { label: 'Core Build Window', value: '12 Weeks' },
       { label: 'Full Release Window', value: '6 Months' },
       { label: 'Market Segments', value: 'DoD + Law Enforcement + Manufacturing' }
     ],
@@ -650,7 +650,7 @@ export const topRisks = [
 ]
 
 export const decisionAsks = [
-  'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.',
+  'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week core build.',
   'Lock the kickoff date and define the weekly review cadence.',
   "The system that followed Deputy Reyes' transport from armory to alert to leadership brief \u2014 that is what week 12 delivers.",
   'The interactive site behind this pitch is itself a demonstration of how PSG builds \u2014 clear structure, working software, and nothing that requires apology.'

@@ -146,7 +146,7 @@
         "summary": "HILDA brings intelligence from and through the weapon. Our build makes that intelligence reliable, secure, and auditable. HLDA serves at least three markets with one platform: military operators tracking team welfare and weapon status in the field, law enforcement agencies managing armory accountability and tamper response, and manufacturers needing chain-of-custody visibility from production floor to receiving dock. The 12-week core build delivers the shared foundation all of them depend on, with first market release following in six months.",
         "stats": [
           {
-            "label": "MVP Window",
+            "label": "Core Build Window",
             "value": "12 Weeks"
           },
           {
@@ -566,7 +566,7 @@
     ],
     "overviewStats": [
       {
-        "label": "MVP Window",
+        "label": "Core Build Window",
         "value": "12 Weeks"
       },
       {
@@ -631,7 +631,7 @@
         "id": "PH1",
         "title": "Foundation",
         "window": "Weeks 1-2",
-        "focus": "Put secure access, core data, and the product shells in place so the MVP has a real foundation.",
+        "focus": "Put secure access, core data, and the product shells in place so the platform has a real foundation.",
         "gate": "Foundation Complete"
       },
       {
@@ -657,9 +657,9 @@
       },
       {
         "id": "PH5",
-        "title": "MVP Readiness",
+        "title": "Release Readiness",
         "window": "Weeks 12-12",
-        "focus": "Finish with the controls, observability, and rollback paths that make the MVP safe to run.",
+        "focus": "Finish with the controls, observability, and rollback paths that make the platform safe to operate.",
         "gate": "Final Readiness Review"
       }
     ],
@@ -668,14 +668,14 @@
         "id": "SYS01",
         "milestoneId": "PH1",
         "name": "Platform Runtime",
-        "summary": "Provides the shared backend foundation that every MVP workflow relies on.",
+        "summary": "Provides the shared backend foundation that every platform workflow relies on.",
         "owner": "Dev A"
       },
       {
         "id": "SYS02",
         "milestoneId": "PH1",
         "name": "Secure Access Boundary",
-        "summary": "Defines secure login, role control, and audit identity across the MVP.",
+        "summary": "Defines secure login, role control, and audit identity across the platform.",
         "owner": "Dev A"
       },
       {
@@ -773,7 +773,7 @@
         "id": "SYS16",
         "milestoneId": "PH5",
         "name": "Controls + Observability",
-        "summary": "Provides the controls and operational visibility required for safe MVP use.",
+        "summary": "Provides the controls and operational visibility required for safe platform use.",
         "owner": "Dev A + Dev B"
       }
     ],
@@ -796,7 +796,7 @@
           "Register the internal service ports that later modules will plug into."
         ],
         "definitionOfDone": [
-          "The backend boots in local, demo, and MVP profiles.",
+          "The backend boots in local, staging, and production profiles.",
           "Every downstream module can register through one composition root.",
           "Health and readiness endpoints expose runtime state without leaking secrets."
         ],
@@ -1173,16 +1173,16 @@
         "moduleIds": [
           "M17"
         ],
-        "objective": "Finish the MVP with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
+        "objective": "Finish the core build with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
         "checklist": [
           "Install policy approval, versioning, and rollback controls.",
           "Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.",
-          "Expose sandbox-load and sandbox-reset actions that do not mutate MVP data."
+          "Expose sandbox-load and sandbox-reset actions that do not mutate production data."
         ],
         "definitionOfDone": [
           "No policy mutation bypasses approval and audit capture.",
-          "Operational health can be inspected before a demo or MVP run.",
-          "Sandbox resets do not touch MVP data or historical audit records."
+          "Operational health can be inspected before a demo or production run.",
+          "Sandbox resets do not touch production data or historical audit records."
         ],
         "plannedHours": 40
       }
@@ -1579,11 +1579,11 @@
       {
         "id": "control-plane",
         "milestoneId": "PH5",
-        "label": "MVP Readiness",
+        "label": "Release Readiness",
         "checkpoint": "End of Week 12",
         "readiness": 94,
         "accent": "#a5a9a6",
-        "objective": "Finish with the controls, visibility, and sandbox protections required for a safe MVP.",
+        "objective": "Finish with the controls, visibility, and sandbox protections required for a safe first release.",
         "entryCriteria": [
           {
             "name": "Vertical-slice exit criteria met",
@@ -1727,7 +1727,7 @@
       }
     ],
     "decisionAsks": [
-      "Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.",
+      "Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week core build.",
       "Lock the kickoff date and define the weekly review cadence.",
       "The system that followed Deputy Reyes' transport from armory to alert to leadership brief — that is what week 12 delivers.",
       "The interactive site behind this pitch is itself a demonstration of how PSG builds — clear structure, working software, and nothing that requires apology."
@@ -1748,7 +1748,7 @@
         "value": "4"
       },
       {
-        "label": "MVP Delivery Waves",
+        "label": "Delivery Waves",
         "value": "5"
       }
     ],
@@ -1767,7 +1767,7 @@
       {
         "id": "PB2",
         "title": "Primary Runtime",
-        "summary": "A single backend keeps the MVP coherent, faster to ship, and easier to govern during demonstrations and rollout.",
+        "summary": "A single backend keeps the platform coherent, faster to ship, and easier to govern during demonstrations and rollout.",
         "stack": [
           "Spring Boot 3",
           "Java 21",
@@ -1811,7 +1811,7 @@
       {
         "id": "PB6",
         "title": "Control Plane",
-        "summary": "Approval, audit, and observability keep the MVP safe to demo, safe to govern, and ready to expand.",
+        "summary": "Approval, audit, and observability keep the platform safe to operate, safe to govern, and ready to expand.",
         "stack": [
           "OpenTelemetry",
           "Feature flags",
@@ -1825,7 +1825,7 @@
         "id": "W1",
         "title": "Foundation",
         "window": "Weeks 1-2",
-        "summary": "Establish the secure platform foundation and entry points needed for the MVP."
+        "summary": "Establish the secure platform foundation and entry points needed for the core build."
       },
       {
         "id": "W2",
@@ -1847,9 +1847,9 @@
       },
       {
         "id": "W5",
-        "title": "MVP Readiness",
+        "title": "Release Readiness",
         "window": "Weeks 12-12",
-        "summary": "Finish with controls, observability, and safe-demo protections so the platform can be released with confidence."
+        "summary": "Finish with controls, observability, and operational protections so the platform can be released with confidence."
       }
     ],
     "moduleBlueprint": [
@@ -1881,7 +1881,7 @@
           "exception translator"
         ],
         "proofPoints": [
-          "One shared backend keeps the MVP coherent instead of stitching together isolated demos.",
+          "One shared backend keeps the platform coherent instead of stitching together isolated demos.",
           "Operational health and configuration discipline make the platform reliable in front of customers."
         ],
         "outputs": [
@@ -1897,7 +1897,7 @@
           "global exception mapping and actuator exposure"
         ],
         "definitionOfDone": [
-          "The backend boots cleanly in local, demo, and MVP profiles.",
+          "The backend boots cleanly in local, staging, and production profiles.",
           "Every downstream module can register through one composition root.",
           "Health and readiness endpoints expose runtime status without leaking secrets."
         ]
@@ -2062,7 +2062,7 @@
         "hours": 40,
         "implementationLane": "BLE Intake",
         "architectureNodeId": "edge",
-        "function": "Receive device packets over BLE, manage pairing and session state, decode packet frames, and stage uplinks when the network is unavailable.",
+        "function": "Receive device packets over BLE, manage pairing and session state, decode packet frames (shot count, shock events, piston wear, location, orientation), and stage uplinks when the network is unavailable.",
         "techStack": [
           "Android BLE APIs",
           "Kotlin coroutines",
@@ -2080,8 +2080,8 @@
           "store-and-forward"
         ],
         "proofPoints": [
-          "Field devices can feed HLDA directly instead of waiting on manual transcription.",
-          "The edge experience remains useful even when connectivity is degraded."
+          "Field devices feed HLDA live activity points — shot count, shock events, piston wear percentage, and orientation — instead of waiting on manual transcription.",
+          "The edge experience remains useful even when connectivity is degraded in austere field conditions."
         ],
         "outputs": [
           "decoded device packets",
@@ -2262,7 +2262,7 @@
         "hours": 48,
         "implementationLane": "Context ACL",
         "architectureNodeId": "integration",
-        "function": "Resolve coordinates, weather, elevation, route previews, and nearest-support lookups into normalized context envelopes for later decision modules.",
+        "function": "Resolve coordinates, weather, elevation, route previews, nearest-aid-station lookups, and nearest-supply-point distances into normalized context envelopes for later decision modules.",
         "techStack": [
           "Mapbox APIs",
           "Weather API adapter",
@@ -2312,7 +2312,7 @@
         "hours": 48,
         "implementationLane": "Policy Flywheel",
         "architectureNodeId": "decision",
-        "function": "Continuously evaluate threshold, geofence, cadence, wear, and anomaly rules against hot state and mediated events to emit deterministic alerts.",
+        "function": "Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic alerts — including shock detection, 60% piston wear warnings, and abnormal round-count spikes.",
         "techStack": [
           "Spring rules service",
           "policy tables",
@@ -2364,7 +2364,7 @@
         "hours": 56,
         "implementationLane": "Incident Mediator",
         "architectureNodeId": "domain",
-        "function": "Fuse alerts, operator notes, custody updates, and sentiment check-ins into a single correlated case timeline with lifecycle transitions.",
+        "function": "Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions — covering scenarios from medevac requests to stolen-weapon reports.",
         "techStack": [
           "Spring Boot service module",
           "timeline projection tables",
@@ -2466,7 +2466,7 @@
         "hours": 56,
         "implementationLane": "Custody Ledger",
         "architectureNodeId": "domain",
-        "function": "Track checkout, return, ammunition state, movement orientation, maintenance history, and remaining-useful-life inputs in one durable custody ledger.",
+        "function": "Track checkout, return, ammunition state (rounds remaining and discharge history), movement orientation, preventative maintenance schedule, and remaining-useful-life inputs in one durable custody ledger.",
         "techStack": [
           "Spring Boot workflow module",
           "relational ledger tables",
@@ -2485,8 +2485,8 @@
           "heuristic calculator"
         ],
         "proofPoints": [
-          "Leadership can see who has what, where it moved, and what condition it is in.",
-          "Readiness and maintenance decisions are grounded in live operational history."
+          "Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility an armorer like Jerry Smith needs for inventory accountability.",
+          "Readiness and preventative maintenance decisions are grounded in live operational history, not manual logbook entries."
         ],
         "outputs": [
           "custody ledger entries",
@@ -2519,7 +2519,7 @@
         "hours": 56,
         "implementationLane": "Transit Reconciler",
         "architectureNodeId": "domain",
-        "function": "Poll or receive manufacturer and shipment partner updates, reconcile them into shipment state changes, and raise exception cases for loss, theft, or delay.",
+        "function": "Poll or receive manufacturer and shipment partner updates, reconcile them into shipment state changes across air, ground, and sea transport modes, and raise exception cases for loss, theft, or delay.",
         "techStack": [
           "scheduled pollers",
           "CSV/API feed parsers",
@@ -2538,7 +2538,7 @@
           "exception queue"
         ],
         "proofPoints": [
-          "Shipment visibility extends beyond the armory so loss, delay, and diversion surface early.",
+          "Chain-of-custody visibility extends from creation through packaging, shipping, and receiving dock — across air, ground, and sea — so loss, delay, and diversion surface early.",
           "Cargo exceptions become managed cases instead of email-chain surprises."
         ],
         "outputs": [
@@ -2572,7 +2572,7 @@
         "hours": 72,
         "implementationLane": "Read Model Composition",
         "architectureNodeId": "domain",
-        "function": "Assemble commander-facing and operator-facing read models that combine incident, context, readiness, and support-option data into mobile-ready contracts.",
+        "function": "Assemble commander-facing and operator-facing read models that combine incident context, team welfare status, readiness, nearest-aid and nearest-supply options, and weather/elevation data into mobile-ready contracts.",
         "techStack": [
           "Spring MVC DTO assemblers",
           "query services",
@@ -2590,8 +2590,8 @@
           "facade"
         ],
         "proofPoints": [
-          "Command staff get a live operational picture they can act on from one screen.",
-          "Support options and readiness data are composed before the moment of decision."
+          "A team leader like Arnold Beamer gets one screen showing team welfare, location, elevation, weather, and nearest aid/supply — instead of juggling five disconnected tools.",
+          "Support options and readiness data are composed before the moment of decision, not assembled under pressure."
         ],
         "outputs": [
           "dashboard DTOs",
@@ -2680,7 +2680,7 @@
         "hours": 40,
         "implementationLane": "Ops Control Plane",
         "architectureNodeId": "observability",
-        "function": "Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe MVP operations.",
+        "function": "Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe platform operations.",
         "techStack": [
           "OpenTelemetry",
           "feature flags",
@@ -2699,8 +2699,8 @@
           "approval workflow"
         ],
         "proofPoints": [
-          "The MVP can be demonstrated and operated safely under explicit approval and rollback controls.",
-          "Visibility into health, audit, and sandbox state makes HLDA governable as it scales."
+          "The platform can be demonstrated and operated safely under explicit approval and rollback controls.",
+          "Visibility into health, audit, and sandbox state makes HLDA governable as it scales into DoD, law enforcement, and manufacturing."
         ],
         "outputs": [
           "approved policy versions",
@@ -2722,8 +2722,8 @@
         ],
         "definitionOfDone": [
           "No policy mutation bypasses approval and audit capture.",
-          "Operational health can be inspected before a stakeholder demo or MVP run.",
-          "Demo resets do not mutate MVP data or persistent audit history."
+          "Operational health can be inspected before a stakeholder demo or production run.",
+          "Demo resets do not mutate production data or persistent audit history."
         ]
       }
     ],
@@ -2810,7 +2810,7 @@
       {
         "id": "L5",
         "layer": "Admin + Delivery Services",
-        "purpose": "Reporting, approvals, health checks, and rollback tooling keep the MVP governable.",
+        "purpose": "Reporting, approvals, health checks, and rollback tooling keep the platform governable.",
         "components": [
           "Reporting compiler service",
           "Operations / admin service",
@@ -2830,7 +2830,7 @@
       {
         "id": "field",
         "label": "Field Collection",
-        "caption": "Wearables, trackers, and handheld devices emitting Bluetooth data",
+        "caption": "Weapon sensors, personnel trackers, and cargo tags emitting Bluetooth telemetry",
         "x": 3,
         "y": 12,
         "width": 22,
@@ -2861,22 +2861,22 @@
     "architectureFieldSources": [
       {
         "id": "device-alpha",
-        "title": "Field Device",
-        "subtitle": "Wearable Sensor",
+        "title": "Weapon Sensor",
+        "subtitle": "Shot Count + Shock + Orientation",
         "x": 8,
         "y": 24
       },
       {
         "id": "device-bravo",
-        "title": "Field Device",
-        "subtitle": "Handheld Scanner",
+        "title": "Personnel Tracker",
+        "subtitle": "Location + Elevation + Welfare",
         "x": 10,
         "y": 46
       },
       {
         "id": "device-charlie",
-        "title": "Field Device",
-        "subtitle": "Vehicle Beacon",
+        "title": "Cargo Tag",
+        "subtitle": "Chain-of-Custody + Transit Mode",
         "x": 8,
         "y": 68
       }
@@ -2909,11 +2909,11 @@
         "x": 28,
         "y": 46,
         "accent": "#6ec3ee",
-        "description": "Receives Bluetooth device traffic, manages pairing/session state, and stages decoded payloads for uplink.",
+        "description": "Receives Bluetooth device traffic (shot count, shock events, piston wear, orientation, location), manages pairing/session state, and stages decoded payloads for uplink.",
         "responsibilities": [
-          "BLE pairing and reconnect handling",
-          "Packet decode and local validation",
-          "Offline queueing when network paths are unavailable"
+          "BLE pairing and reconnect handling for weapon sensors and personnel trackers",
+          "Packet decode for activity points: discharge count, shock, wear percentage, GPS, elevation",
+          "Offline queueing when network paths are unavailable in austere field conditions"
         ],
         "interfaces": [
           "BLE session manager",
@@ -2949,7 +2949,7 @@
         "x": 58,
         "y": 39,
         "accent": "#c7181f",
-        "description": "The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the MVP.",
+        "description": "The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the platform.",
         "responsibilities": [
           "Authenticate users and enforce role-scoped access",
           "Run incident, custody, mission, and cargo workflows",
@@ -2970,11 +2970,11 @@
         "x": 79,
         "y": 20,
         "accent": "#ffcb05",
-        "description": "Evaluates alert policy, recommendation scoring, and deterministic decision logic against backend-owned workflow state.",
+        "description": "Evaluates alert policy, recommendation scoring, and deterministic decision logic — covering discharge alerts, shock detection, piston wear thresholds, welfare check deadlines, and stolen-weapon flags.",
         "responsibilities": [
-          "Evaluate alert rules and thresholds",
-          "Score recommendations and build explanations",
-          "Return deterministic decision outputs to the backend"
+          "Evaluate alert rules: discharge spikes, 60% piston wear, shock events, missed welfare checks",
+          "Score recommendations and build explanations for medevac, maintenance, and escalation",
+          "Return deterministic decision outputs to the backend with full audit trace"
         ],
         "interfaces": [
           "alert publication stream",
@@ -2990,11 +2990,11 @@
         "x": 79,
         "y": 48,
         "accent": "#879da9",
-        "description": "Wraps third-party route, weather, and support-context providers behind one normalized service boundary.",
+        "description": "Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary — resolving the same lookups HILDA uses to display nearest aid station and supply point distances.",
         "responsibilities": [
-          "Resolve route previews and location context",
-          "Fetch environmental context with provider fallback",
-          "Return normalized context envelopes to the decision path"
+          "Resolve route previews, location, elevation, and nearest-support distances",
+          "Fetch weather conditions and environmental context with provider fallback",
+          "Return normalized context envelopes to the decision path for field and command views"
         ],
         "interfaces": [
           "GET /context/geo",
@@ -3081,7 +3081,7 @@
           "approval console",
           "sandbox controls"
         ],
-        "kpi": "99.5% MVP availability"
+        "kpi": "99.5% platform availability"
       }
     ],
     "architectureDiagramEdges": [
@@ -3171,9 +3171,9 @@
         "id": "rf1",
         "step": "01",
         "title": "Bluetooth / Partner Capture",
-        "summary": "The field app and partner feeds capture external events before the backend sees them.",
+        "summary": "Weapon sensors, personnel trackers, and cargo tags stream activity points (shot count, shock, orientation, location) through the field app before the backend sees them.",
         "input": "Device packets + partner feeds",
-        "output": "Decoded uplinks + feed messages",
+        "output": "Decoded activity points + feed messages",
         "sla": "p95 < 300ms",
         "controls": [
           "Pairing rules",
@@ -3213,7 +3213,7 @@
         "id": "rf4",
         "step": "04",
         "title": "Context + Decision Services",
-        "summary": "Context lookups and deterministic alert/scoring logic enrich the operational picture.",
+        "summary": "Context lookups (weather, elevation, nearest aid/supply) and deterministic alert/scoring logic enrich the operational picture with actionable intelligence.",
         "input": "Workflow state + external context lookups",
         "output": "Alerts + recommendations + enriched context",
         "sla": "Alert p95 < 2s",
@@ -3350,7 +3350,7 @@
         "exit": "End-to-end user workflows are available across the pitch and the interactive site."
       },
       {
-        "phase": "MVP Readiness",
+        "phase": "Release Readiness",
         "milestoneId": "PH5",
         "window": "Weeks 12-12",
         "ownerSplit": "Dev A 20h | Dev B 20h",
@@ -3371,7 +3371,7 @@
           "Privileged changes cannot bypass approval and audit capture.",
           "Operations can inspect backend, intake, cache, and reporting health before release."
         ],
-        "exit": "The MVP is understandable, governable, and ready to run."
+        "exit": "The platform is understandable, governable, and ready to operate."
       }
     ],
     "architectureControls": [
@@ -3402,7 +3402,7 @@
     ],
     "architectureDecisions": [
       "The primary backend is one Spring Boot application and it owns authentication, authorization, and workflow orchestration.",
-      "Durable records live in a relational storage service; no document database is part of the MVP plan.",
+      "Durable records live in a relational storage service; no document database is part of the core build plan.",
       "The forward cache stays read-optimized only and can always be rebuilt from durable records and event history."
     ]
   }

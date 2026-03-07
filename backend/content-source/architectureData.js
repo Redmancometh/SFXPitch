@@ -123,7 +123,7 @@ export const architectureLayers = [
   {
     id: 'L5',
     layer: 'Admin + Delivery Services',
-    purpose: 'Reporting, approvals, health checks, and rollback tooling keep the MVP governable.',
+    purpose: 'Reporting, approvals, health checks, and rollback tooling keep the platform governable.',
     components: ['Reporting compiler service', 'Operations / admin service', 'Observability views']
   }
 ]
@@ -141,7 +141,7 @@ export const architectureMapZones = [
   {
     id: 'field',
     label: 'Field Collection',
-    caption: 'Wearables, trackers, and handheld devices emitting Bluetooth data',
+    caption: 'Weapon sensors, personnel trackers, and cargo tags emitting Bluetooth telemetry',
     x: 3,
     y: 12,
     width: 22,
@@ -173,22 +173,22 @@ export const architectureMapZones = [
 export const architectureFieldSources = [
   {
     id: 'device-alpha',
-    title: 'Field Device',
-    subtitle: 'Wearable Sensor',
+    title: 'Weapon Sensor',
+    subtitle: 'Shot Count + Shock + Orientation',
     x: 8,
     y: 24
   },
   {
     id: 'device-bravo',
-    title: 'Field Device',
-    subtitle: 'Handheld Scanner',
+    title: 'Personnel Tracker',
+    subtitle: 'Location + Elevation + Welfare',
     x: 10,
     y: 46
   },
   {
     id: 'device-charlie',
-    title: 'Field Device',
-    subtitle: 'Vehicle Beacon',
+    title: 'Cargo Tag',
+    subtitle: 'Chain-of-Custody + Transit Mode',
     x: 8,
     y: 68
   }
@@ -220,11 +220,11 @@ export const architectureDiagramNodes = [
     y: 46,
     accent: '#6ec3ee',
     description:
-      'Receives Bluetooth device traffic, manages pairing/session state, and stages decoded payloads for uplink.',
+      'Receives Bluetooth device traffic (shot count, shock events, piston wear, orientation, location), manages pairing/session state, and stages decoded payloads for uplink.',
     responsibilities: [
-      'BLE pairing and reconnect handling',
-      'Packet decode and local validation',
-      'Offline queueing when network paths are unavailable'
+      'BLE pairing and reconnect handling for weapon sensors and personnel trackers',
+      'Packet decode for activity points: discharge count, shock, wear percentage, GPS, elevation',
+      'Offline queueing when network paths are unavailable in austere field conditions'
     ],
     interfaces: ['BLE session manager', 'decoded device packets', 'offline uplink queue'],
     kpi: 'Edge intake p95 < 300ms'
@@ -254,7 +254,7 @@ export const architectureDiagramNodes = [
     y: 39,
     accent: '#c7181f',
     description:
-      'The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the MVP.',
+      'The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the platform.',
     responsibilities: [
       'Authenticate users and enforce role-scoped access',
       'Run incident, custody, mission, and cargo workflows',
@@ -271,11 +271,11 @@ export const architectureDiagramNodes = [
     y: 20,
     accent: '#ffcb05',
     description:
-      'Evaluates alert policy, recommendation scoring, and deterministic decision logic against backend-owned workflow state.',
+      'Evaluates alert policy, recommendation scoring, and deterministic decision logic — covering discharge alerts, shock detection, piston wear thresholds, welfare check deadlines, and stolen-weapon flags.',
     responsibilities: [
-      'Evaluate alert rules and thresholds',
-      'Score recommendations and build explanations',
-      'Return deterministic decision outputs to the backend'
+      'Evaluate alert rules: discharge spikes, 60% piston wear, shock events, missed welfare checks',
+      'Score recommendations and build explanations for medevac, maintenance, and escalation',
+      'Return deterministic decision outputs to the backend with full audit trace'
     ],
     interfaces: ['alert publication stream', 'recommendation API', 'policy evaluation worker'],
     kpi: 'Alert visibility p95 < 2s'
@@ -288,11 +288,11 @@ export const architectureDiagramNodes = [
     y: 48,
     accent: '#879da9',
     description:
-      'Wraps third-party route, weather, and support-context providers behind one normalized service boundary.',
+      'Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary — resolving the same lookups HILDA uses to display nearest aid station and supply point distances.',
     responsibilities: [
-      'Resolve route previews and location context',
-      'Fetch environmental context with provider fallback',
-      'Return normalized context envelopes to the decision path'
+      'Resolve route previews, location, elevation, and nearest-support distances',
+      'Fetch weather conditions and environmental context with provider fallback',
+      'Return normalized context envelopes to the decision path for field and command views'
     ],
     interfaces: ['GET /context/geo', 'GET /context/route-preview', 'context enrichment worker'],
     kpi: 'Context lookup p95 < 800ms'
@@ -363,7 +363,7 @@ export const architectureDiagramNodes = [
       'Support rollback, sandbox reset, and release checks'
     ],
     interfaces: ['health dashboards', 'approval console', 'sandbox controls'],
-    kpi: '99.5% MVP availability'
+    kpi: '99.5% platform availability'
   }
 ]
 
@@ -391,9 +391,9 @@ export const runtimeFlowStages = [
     id: 'rf1',
     step: '01',
     title: 'Bluetooth / Partner Capture',
-    summary: 'The field app and partner feeds capture external events before the backend sees them.',
+    summary: 'Weapon sensors, personnel trackers, and cargo tags stream activity points (shot count, shock, orientation, location) through the field app before the backend sees them.',
     input: 'Device packets + partner feeds',
-    output: 'Decoded uplinks + feed messages',
+    output: 'Decoded activity points + feed messages',
     sla: 'p95 < 300ms',
     controls: ['Pairing rules', 'Source verification', 'Offline queueing']
   },
@@ -421,7 +421,7 @@ export const runtimeFlowStages = [
     id: 'rf4',
     step: '04',
     title: 'Context + Decision Services',
-    summary: 'Context lookups and deterministic alert/scoring logic enrich the operational picture.',
+    summary: 'Context lookups (weather, elevation, nearest aid/supply) and deterministic alert/scoring logic enrich the operational picture with actionable intelligence.',
     input: 'Workflow state + external context lookups',
     output: 'Alerts + recommendations + enriched context',
     sla: 'Alert p95 < 2s',
@@ -531,7 +531,7 @@ export const workstreamMatrix = [
     exit: 'End-to-end user workflows are available across the pitch and the interactive site.'
   },
   {
-    phase: 'MVP Readiness',
+    phase: 'Release Readiness',
     milestoneId: 'PH5',
     window: 'Weeks 12-12',
     ownerSplit: ownerSplitFor('PH5'),
@@ -548,7 +548,7 @@ export const workstreamMatrix = [
       'Privileged changes cannot bypass approval and audit capture.',
       'Operations can inspect backend, intake, cache, and reporting health before release.'
     ],
-    exit: 'The MVP is understandable, governable, and ready to run.'
+    exit: 'The platform is understandable, governable, and ready to operate.'
   }
 ]
 
@@ -581,6 +581,6 @@ export const architectureControls = [
 
 export const architectureDecisions = [
   'The primary backend is one Spring Boot application and it owns authentication, authorization, and workflow orchestration.',
-  'Durable records live in a relational storage service; no document database is part of the MVP plan.',
+  'Durable records live in a relational storage service; no document database is part of the core build plan.',
   'The forward cache stays read-optimized only and can always be rebuilt from durable records and event history.'
 ]

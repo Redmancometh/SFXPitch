@@ -2,7 +2,7 @@ export const moduleBlueprintStats = [
   { label: 'Platform Capabilities', value: '17' },
   { label: 'Shared Platform Modules', value: '11' },
   { label: 'Operational Workflow Modules', value: '4' },
-  { label: 'MVP Delivery Waves', value: '5' }
+  { label: 'Delivery Waves', value: '5' }
 ]
 
 export const platformBaseline = [
@@ -17,7 +17,7 @@ export const platformBaseline = [
     id: 'PB2',
     title: 'Primary Runtime',
     summary:
-      'A single backend keeps the MVP coherent, faster to ship, and easier to govern during demonstrations and rollout.',
+      'A single backend keeps the platform coherent, faster to ship, and easier to govern during demonstrations and rollout.',
     stack: ['Spring Boot 3', 'Java 21', 'Gradle', 'Spring MVC + SSE']
   },
   {
@@ -45,7 +45,7 @@ export const platformBaseline = [
     id: 'PB6',
     title: 'Control Plane',
     summary:
-      'Approval, audit, and observability keep the MVP safe to demo, safe to govern, and ready to expand.',
+      'Approval, audit, and observability keep the platform safe to operate, safe to govern, and ready to expand.',
     stack: ['OpenTelemetry', 'Feature flags', 'Audit tables', 'Sandbox data loader']
   }
 ]
@@ -55,7 +55,7 @@ export const moduleWaves = [
     id: 'W1',
     title: 'Foundation',
     window: 'Weeks 1-2',
-    summary: 'Establish the secure platform foundation and entry points needed for the MVP.'
+    summary: 'Establish the secure platform foundation and entry points needed for the core build.'
   },
   {
     id: 'W2',
@@ -77,9 +77,9 @@ export const moduleWaves = [
   },
   {
     id: 'W5',
-    title: 'MVP Readiness',
+    title: 'Release Readiness',
     window: 'Weeks 12-12',
-    summary: 'Finish with controls, observability, and safe-demo protections so the platform can be released with confidence.'
+    summary: 'Finish with controls, observability, and operational protections so the platform can be released with confidence.'
   }
 ]
 
@@ -99,7 +99,7 @@ export const moduleBlueprint = [
     interfaces: ['REST composition root', 'SSE /stream/events', 'GET /actuator/health', 'internal service ports'],
     patterns: ['composition root', 'hexagonal boundary', 'exception translator'],
     proofPoints: [
-      'One shared backend keeps the MVP coherent instead of stitching together isolated demos.',
+      'One shared backend keeps the platform coherent instead of stitching together isolated demos.',
       'Operational health and configuration discipline make the platform reliable in front of customers.'
     ],
     outputs: ['bootable backend runtime', 'service registry', 'health surface', 'profile-aware configuration'],
@@ -110,7 +110,7 @@ export const moduleBlueprint = [
       'global exception mapping and actuator exposure'
     ],
     definitionOfDone: [
-      'The backend boots cleanly in local, demo, and MVP profiles.',
+      'The backend boots cleanly in local, staging, and production profiles.',
       'Every downstream module can register through one composition root.',
       'Health and readiness endpoints expose runtime status without leaking secrets.'
     ]
@@ -218,13 +218,13 @@ export const moduleBlueprint = [
     implementationLane: 'BLE Intake',
     architectureNodeId: 'edge',
     function:
-      'Receive device packets over BLE, manage pairing and session state, decode packet frames, and stage uplinks when the network is unavailable.',
+      'Receive device packets over BLE, manage pairing and session state, decode packet frames (shot count, shock events, piston wear, location, orientation), and stage uplinks when the network is unavailable.',
     techStack: ['Android BLE APIs', 'Kotlin coroutines', 'WorkManager', 'protobuf/JSON codec'],
     interfaces: ['BLE session manager', 'device packet decoder', 'local uplink queue'],
     patterns: ['adapter', 'session manager', 'store-and-forward'],
     proofPoints: [
-      'Field devices can feed HLDA directly instead of waiting on manual transcription.',
-      'The edge experience remains useful even when connectivity is degraded.'
+      'Field devices feed HLDA live activity points — shot count, shock events, piston wear percentage, and orientation — instead of waiting on manual transcription.',
+      'The edge experience remains useful even when connectivity is degraded in austere field conditions.'
     ],
     outputs: ['decoded device packets', 'pairing state', 'offline uplink queue', 'device health flags'],
     dependsOn: ['M04'],
@@ -342,7 +342,7 @@ export const moduleBlueprint = [
     implementationLane: 'Context ACL',
     architectureNodeId: 'integration',
     function:
-      'Resolve coordinates, weather, elevation, route previews, and nearest-support lookups into normalized context envelopes for later decision modules.',
+      'Resolve coordinates, weather, elevation, route previews, nearest-aid-station lookups, and nearest-supply-point distances into normalized context envelopes for later decision modules.',
     techStack: ['Mapbox APIs', 'Weather API adapter', 'geospatial indexing layer', 'rate-limited integration clients'],
     interfaces: ['GET /context/geo', 'GET /context/route-preview', 'context enrichment worker'],
     patterns: ['anti-corruption layer', 'context enricher', 'provider fallback'],
@@ -373,7 +373,7 @@ export const moduleBlueprint = [
     implementationLane: 'Policy Flywheel',
     architectureNodeId: 'decision',
     function:
-      'Continuously evaluate threshold, geofence, cadence, wear, and anomaly rules against hot state and mediated events to emit deterministic alerts.',
+      'Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic alerts — including shock detection, 60% piston wear warnings, and abnormal round-count spikes.',
     techStack: ['Spring rules service', 'policy tables', 'feature flags', 'scheduled evaluators'],
     interfaces: ['alert evaluation worker', 'GET /policies', 'alert publication stream'],
     patterns: ['flywheel', 'policy engine', 'threshold evaluator'],
@@ -404,7 +404,7 @@ export const moduleBlueprint = [
     implementationLane: 'Incident Mediator',
     architectureNodeId: 'domain',
     function:
-      'Fuse alerts, operator notes, custody updates, and sentiment check-ins into a single correlated case timeline with lifecycle transitions.',
+      'Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions — covering scenarios from medevac requests to stolen-weapon reports.',
     techStack: ['Spring Boot service module', 'timeline projection tables', 'SSE broadcaster', 'audit trail'],
     interfaces: ['GET /incidents', 'POST /incidents/:id/status', 'POST /incidents/:id/notes'],
     patterns: ['mediator', 'timeline projector', 'case state machine'],
@@ -466,13 +466,13 @@ export const moduleBlueprint = [
     implementationLane: 'Custody Ledger',
     architectureNodeId: 'domain',
     function:
-      'Track checkout, return, ammunition state, movement orientation, maintenance history, and remaining-useful-life inputs in one durable custody ledger.',
+      'Track checkout, return, ammunition state (rounds remaining and discharge history), movement orientation, preventative maintenance schedule, and remaining-useful-life inputs in one durable custody ledger.',
     techStack: ['Spring Boot workflow module', 'relational ledger tables', 'SSE updates', 'heuristic calculators'],
     interfaces: ['POST /armory/checkouts', 'POST /armory/returns', 'GET /custody/:assetId', 'POST /evidence/:assetId/maintenance'],
     patterns: ['ledger', 'command handler', 'heuristic calculator'],
     proofPoints: [
-      'Leadership can see who has what, where it moved, and what condition it is in.',
-      'Readiness and maintenance decisions are grounded in live operational history.'
+      'Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility an armorer like Jerry Smith needs for inventory accountability.',
+      'Readiness and preventative maintenance decisions are grounded in live operational history, not manual logbook entries.'
     ],
     outputs: ['custody ledger entries', 'ammo state', 'maintenance events', 'useful-life inputs'],
     dependsOn: ['M03', 'M11', 'M12'],
@@ -497,12 +497,12 @@ export const moduleBlueprint = [
     implementationLane: 'Transit Reconciler',
     architectureNodeId: 'domain',
     function:
-      'Poll or receive manufacturer and shipment partner updates, reconcile them into shipment state changes, and raise exception cases for loss, theft, or delay.',
+      'Poll or receive manufacturer and shipment partner updates, reconcile them into shipment state changes across air, ground, and sea transport modes, and raise exception cases for loss, theft, or delay.',
     techStack: ['scheduled pollers', 'CSV/API feed parsers', 'relational shipment tables', 'exception queue'],
     interfaces: ['POST /shipments/import', 'GET /shipments/:id/events', 'GET /inventory/exceptions', 'POST /inventory/reconcile'],
     patterns: ['reconciler', 'poller', 'exception queue'],
     proofPoints: [
-      'Shipment visibility extends beyond the armory so loss, delay, and diversion surface early.',
+      'Chain-of-custody visibility extends from creation through packaging, shipping, and receiving dock — across air, ground, and sea — so loss, delay, and diversion surface early.',
       'Cargo exceptions become managed cases instead of email-chain surprises.'
     ],
     outputs: ['shipment state changes', 'transport-mode updates', 'inventory exception cases', 'delay or theft flags'],
@@ -528,13 +528,13 @@ export const moduleBlueprint = [
     implementationLane: 'Read Model Composition',
     architectureNodeId: 'domain',
     function:
-      'Assemble commander-facing and operator-facing read models that combine incident, context, readiness, and support-option data into mobile-ready contracts.',
+      'Assemble commander-facing and operator-facing read models that combine incident context, team welfare status, readiness, nearest-aid and nearest-supply options, and weather/elevation data into mobile-ready contracts.',
     techStack: ['Spring MVC DTO assemblers', 'query services', 'Android client DTOs', 'SSE subscriptions'],
     interfaces: ['GET /dod/dashboard', 'GET /teams/:id/live-status', 'GET /support/options'],
     patterns: ['API composition', 'read model assembler', 'facade'],
     proofPoints: [
-      'Command staff get a live operational picture they can act on from one screen.',
-      'Support options and readiness data are composed before the moment of decision.'
+      'A team leader like Arnold Beamer gets one screen showing team welfare, location, elevation, weather, and nearest aid/supply — instead of juggling five disconnected tools.',
+      'Support options and readiness data are composed before the moment of decision, not assembled under pressure.'
     ],
     outputs: ['dashboard DTOs', 'support-option read models', 'readiness summaries', 'operator drill-down contracts'],
     dependsOn: ['M08', 'M10', 'M11', 'M12', 'M13'],
@@ -590,13 +590,13 @@ export const moduleBlueprint = [
     implementationLane: 'Ops Control Plane',
     architectureNodeId: 'observability',
     function:
-      'Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe MVP operations.',
+      'Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe platform operations.',
     techStack: ['OpenTelemetry', 'feature flags', 'audit tables', 'sandbox dataset loader'],
     interfaces: ['POST /admin/policies/:id/approve', 'POST /admin/policies/:id/rollback', 'POST /admin/scenarios/load-sandbox', 'GET /admin/health'],
     patterns: ['control plane', 'observability hub', 'approval workflow'],
     proofPoints: [
-      'The MVP can be demonstrated and operated safely under explicit approval and rollback controls.',
-      'Visibility into health, audit, and sandbox state makes HLDA governable as it scales.'
+      'The platform can be demonstrated and operated safely under explicit approval and rollback controls.',
+      'Visibility into health, audit, and sandbox state makes HLDA governable as it scales into DoD, law enforcement, and manufacturing.'
     ],
     outputs: ['approved policy versions', 'trace dashboards', 'sandbox reset operations', 'ops health signals'],
     dependsOn: ['M01', 'M02', 'M03', 'M07', 'M16'],
@@ -607,8 +607,8 @@ export const moduleBlueprint = [
     ],
     definitionOfDone: [
       'No policy mutation bypasses approval and audit capture.',
-      'Operational health can be inspected before a stakeholder demo or MVP run.',
-      'Demo resets do not mutate MVP data or persistent audit history.'
+      'Operational health can be inspected before a stakeholder demo or production run.',
+      'Demo resets do not mutate production data or persistent audit history.'
     ]
   }
 ]
