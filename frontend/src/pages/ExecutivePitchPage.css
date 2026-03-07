@@ -1538,11 +1538,18 @@
 }
 
 /* Agenda / Roadmap slide */
+.pitch-slide-roadmap .pitch-slide-panel {
+  align-items: center;
+  justify-content: center;
+}
+
 .pitch-agenda-layout {
   display: grid;
   gap: 2.5rem;
   max-width: 1300px;
   width: 100%;
+  justify-items: center;
+  text-align: center;
 }
 
 .pitch-agenda-list {
@@ -1560,6 +1567,7 @@
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: border-color 180ms ease, background 180ms ease;
+  text-align: left;
 }
 
 .pitch-agenda-item:hover {
