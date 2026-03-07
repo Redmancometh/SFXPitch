@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAppState, usePresentationData } from '../context/AppContext'
 import './ExecutivePitchPage.css'
@@ -346,12 +346,6 @@ function ExecutivePitchPage() {
   } = usePresentationData()
   const [activeIndex, setActiveIndex] = useState(0)
   const totalSlides = executivePitchSlides.length
-  const activeSlide = executivePitchSlides[activeIndex]
-  const progressPercent = useMemo(
-    () => `${((activeIndex + 1) / totalSlides) * 100}%`,
-    [activeIndex, totalSlides],
-  )
-
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
@@ -412,34 +406,6 @@ function ExecutivePitchPage() {
       </header>
 
       <div className="pitch-stage">
-        <aside className="pitch-side-rail">
-          <p className="pitch-side-label">Executive Pitch</p>
-          <div className="pitch-side-counter">
-            <strong>{String(activeIndex + 1).padStart(2, '0')}</strong>
-            <span>/ {String(totalSlides).padStart(2, '0')}</span>
-          </div>
-          <div className="pitch-side-progress" aria-hidden="true">
-            <span style={{ width: progressPercent }} />
-          </div>
-          <div className="pitch-side-summary">
-            <p>{activeSlide.kicker}</p>
-            <strong>{activeSlide.title}</strong>
-          </div>
-          <div className="pitch-side-list" aria-label="Pitch slide map">
-            {executivePitchSlides.map((slide, index) => (
-              <button
-                key={slide.id}
-                type="button"
-                className={`pitch-side-button ${index === activeIndex ? 'pitch-side-button-active' : ''}`}
-                onClick={() => setActiveIndex(index)}
-              >
-                <span>{slide.step}</span>
-                <p>{slide.title}</p>
-              </button>
-            ))}
-          </div>
-        </aside>
-
         <div className="pitch-viewport">
           <div
             className="pitch-track"
@@ -629,16 +595,6 @@ function ExecutivePitchPage() {
       </div>
 
       <footer className="pitch-controls">
-        <button
-          type="button"
-          className="pitch-arrow"
-          onClick={() => setActiveIndex((current) => Math.max(current - 1, 0))}
-          disabled={activeIndex === 0}
-          aria-label="Previous slide"
-        >
-          <span aria-hidden="true">{'<'}</span>
-        </button>
-
         <div className="pitch-dots" aria-label="Slide navigation">
           {executivePitchSlides.map((slide, index) => (
             <button
@@ -655,16 +611,6 @@ function ExecutivePitchPage() {
           <span>{String(activeIndex + 1).padStart(2, '0')}</span>
           <p>/ {String(totalSlides).padStart(2, '0')}</p>
         </div>
-
-        <button
-          type="button"
-          className="pitch-arrow"
-          onClick={() => setActiveIndex((current) => Math.min(current + 1, totalSlides - 1))}
-          disabled={activeIndex === totalSlides - 1}
-          aria-label="Next slide"
-        >
-          <span aria-hidden="true">{'>'}</span>
-        </button>
       </footer>
     </div>
   )
