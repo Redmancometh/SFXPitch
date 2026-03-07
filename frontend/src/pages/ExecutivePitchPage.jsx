@@ -92,6 +92,167 @@ function renderCards(cards, tone, className = 'pitch-card-grid') {
   )
 }
 
+function renderOperationalPictureSlide(slide) {
+  const [fieldInputs, sharedRecord, commandView, leadershipView] = slide.cards
+
+  return (
+    <div className="pitch-map-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-op-map">
+        <div className="pitch-op-node-cluster">
+          <div className="pitch-op-chip-row">
+            <span>Bluetooth</span>
+            <span>Mobile</span>
+            <span>Partner Feed</span>
+          </div>
+          <article className="pitch-op-node pitch-op-node-input">
+            <p>Field Edge</p>
+            <strong>{fieldInputs.title}</strong>
+            <span>{fieldInputs.text}</span>
+          </article>
+        </div>
+
+        <div className="pitch-op-line pitch-op-line-left" aria-hidden="true" />
+
+        <div className="pitch-op-hub">
+          <div className="pitch-op-hub-ring" aria-hidden="true" />
+          <article className="pitch-op-node pitch-op-node-hub">
+            <p>Core Record</p>
+            <strong>{sharedRecord.title}</strong>
+            <span>{sharedRecord.text}</span>
+          </article>
+        </div>
+
+        <div className="pitch-op-line pitch-op-line-right" aria-hidden="true" />
+
+        <div className="pitch-op-right-rail">
+          <article className="pitch-op-node pitch-op-node-output">
+            <p>Command</p>
+            <strong>{commandView.title}</strong>
+            <span>{commandView.text}</span>
+          </article>
+          <article className="pitch-op-node pitch-op-node-output pitch-op-node-output-alt">
+            <p>Leadership</p>
+            <strong>{leadershipView.title}</strong>
+            <span>{leadershipView.text}</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function renderAssetJourneySlide(slide) {
+  return (
+    <div className="pitch-journey-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-journey-board">
+        <div className="pitch-journey-track" aria-hidden="true" />
+        {slide.cards.map((card, index) => (
+          <article key={card.title} className="pitch-journey-step">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{card.title}</strong>
+            <p>{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function renderExecutiveReportingSlide(slide) {
+  const [currentStatus, exceptions, incidentTimeline, afterActionRollup] = slide.cards
+
+  return (
+    <div className="pitch-report-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-report-board">
+        <header className="pitch-report-header">
+          <div>
+            <p>Executive Brief Surface</p>
+            <strong>Live Operating Brief</strong>
+          </div>
+          <div className="pitch-report-status-row">
+            <span className="pitch-report-status pitch-report-status-good">Current Status Live</span>
+            <span className="pitch-report-status pitch-report-status-alert">Exceptions Visible</span>
+          </div>
+        </header>
+
+        <div className="pitch-report-grid">
+          <article className="pitch-report-card pitch-report-card-primary">
+            <p>{currentStatus.title}</p>
+            <strong>One briefable view</strong>
+            <span>{currentStatus.text}</span>
+          </article>
+
+          <article className="pitch-report-card">
+            <p>{exceptions.title}</p>
+            <strong>Priority exceptions</strong>
+            <span>{exceptions.text}</span>
+          </article>
+
+          <article className="pitch-report-card">
+            <p>{incidentTimeline.title}</p>
+            <strong>Traceable sequence</strong>
+            <span>{incidentTimeline.text}</span>
+          </article>
+
+          <article className="pitch-report-card pitch-report-card-wide">
+            <p>{afterActionRollup.title}</p>
+            <strong>No reconstruction pass</strong>
+            <span>{afterActionRollup.text}</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function renderReleasePathSlide(slide) {
+  return (
+    <div className="pitch-roadmap-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-roadmap-board">
+        <div className="pitch-roadmap-rail" aria-hidden="true" />
+        <div className="pitch-roadmap-grid">
+          {slide.milestones.map((milestone, milestoneIndex) => (
+            <article key={milestone.title} className="pitch-roadmap-step">
+              <span>{String(milestoneIndex + 1).padStart(2, '0')}</span>
+              <strong>{milestone.title}</strong>
+              <p>{milestone.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <aside className="pitch-roadmap-aside">
+        <p>{slide.aside.title}</p>
+        <ul>
+          {slide.aside.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  )
+}
+
 function ExecutivePitchPage() {
   const { logout } = useAppState()
   const {
@@ -265,7 +426,17 @@ function ExecutivePitchPage() {
                       </div>
                     ) : null}
 
-                    {slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow' ? (
+                    {slide.id === 'operational-picture' ? renderOperationalPictureSlide(slide) : null}
+
+                    {slide.id === 'asset-journey' ? renderAssetJourneySlide(slide) : null}
+
+                    {slide.id === 'executive-reporting' ? renderExecutiveReportingSlide(slide) : null}
+
+                    {slide.id === 'scope' ? renderReleasePathSlide(slide) : null}
+
+                    {(slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow') &&
+                    slide.id !== 'operational-picture' &&
+                    slide.id !== 'asset-journey' ? (
                       <div className={contentLayoutClass}>
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>
@@ -275,7 +446,7 @@ function ExecutivePitchPage() {
                       </div>
                     ) : null}
 
-                    {slide.kind === 'timeline' ? (
+                    {slide.kind === 'timeline' && slide.id !== 'scope' ? (
                       <div className="pitch-timeline-layout">
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>
@@ -304,7 +475,8 @@ function ExecutivePitchPage() {
                       </div>
                     ) : null}
 
-                    {slide.kind === 'trust' || slide.kind === 'proof' || slide.kind === 'value' ? (
+                    {(slide.kind === 'trust' || slide.kind === 'proof' || slide.kind === 'value') &&
+                    slide.id !== 'executive-reporting' ? (
                       <div className="pitch-content-layout">
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>

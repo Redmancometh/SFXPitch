@@ -527,6 +527,383 @@
   align-items: start;
 }
 
+.pitch-map-layout,
+.pitch-journey-layout,
+.pitch-report-layout,
+.pitch-roadmap-layout {
+  display: grid;
+  gap: 1.35rem;
+  align-content: start;
+}
+
+.pitch-op-map,
+.pitch-journey-board,
+.pitch-report-board,
+.pitch-roadmap-board,
+.pitch-roadmap-aside {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, rgba(17, 17, 17, 0.94), rgba(8, 8, 8, 0.9));
+  clip-path: polygon(0 18px, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.pitch-op-map::before,
+.pitch-journey-board::before,
+.pitch-report-board::before,
+.pitch-roadmap-board::before,
+.pitch-roadmap-aside::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 48%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(237, 28, 36, 0.9), rgba(0, 136, 203, 0.72), transparent);
+  opacity: 0.9;
+}
+
+.pitch-op-map {
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) 72px minmax(260px, 1fr) 72px minmax(280px, 1fr);
+  align-items: center;
+  padding: 1.2rem;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(0, 136, 203, 0.14), transparent 26%),
+    radial-gradient(circle at 82% 72%, rgba(237, 28, 36, 0.14), transparent 24%),
+    linear-gradient(145deg, rgba(10, 16, 20, 0.96), rgba(8, 8, 8, 0.92));
+}
+
+.pitch-op-node-cluster,
+.pitch-op-right-rail {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pitch-op-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pitch-op-chip-row span,
+.pitch-op-node p,
+.pitch-report-header p,
+.pitch-report-card p,
+.pitch-roadmap-aside p,
+.pitch-roadmap-step span,
+.pitch-journey-step span {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pitch-op-chip-row span {
+  padding: 0.38rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.66rem;
+  color: var(--accent-cool-soft);
+}
+
+.pitch-op-line {
+  position: relative;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 136, 203, 0.2), rgba(0, 136, 203, 0.85), rgba(237, 28, 36, 0.4));
+}
+
+.pitch-op-line::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid rgba(255, 203, 5, 0.9);
+  border-right: 2px solid rgba(255, 203, 5, 0.9);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.pitch-op-hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.pitch-op-hub-ring {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 136, 203, 0.18);
+  background: radial-gradient(circle, rgba(0, 136, 203, 0.12), transparent 65%);
+  box-shadow: 0 0 80px rgba(0, 136, 203, 0.12);
+}
+
+.pitch-op-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(6, 10, 14, 0.88);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.pitch-op-node p,
+.pitch-report-header p,
+.pitch-report-card p,
+.pitch-roadmap-aside p {
+  margin: 0;
+  color: var(--accent-cool-soft);
+  font-size: 0.68rem;
+}
+
+.pitch-op-node strong,
+.pitch-journey-step strong,
+.pitch-report-header strong,
+.pitch-report-card strong,
+.pitch-roadmap-step strong {
+  font-family: 'Rajdhani', 'Barlow', sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+
+.pitch-op-node span,
+.pitch-journey-step p,
+.pitch-report-card span,
+.pitch-roadmap-step p,
+.pitch-roadmap-aside li {
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.pitch-op-node-input {
+  min-height: 170px;
+}
+
+.pitch-op-node-hub {
+  min-height: 196px;
+  max-width: 320px;
+  background: linear-gradient(145deg, rgba(10, 18, 25, 0.96), rgba(8, 12, 16, 0.92));
+  box-shadow: 0 0 34px rgba(0, 136, 203, 0.14);
+}
+
+.pitch-op-right-rail {
+  align-content: center;
+}
+
+.pitch-op-node-output {
+  min-height: 150px;
+}
+
+.pitch-op-node-output-alt {
+  background: linear-gradient(145deg, rgba(20, 12, 14, 0.96), rgba(10, 10, 12, 0.92));
+}
+
+.pitch-journey-board {
+  padding: 1.35rem 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  background:
+    linear-gradient(90deg, rgba(0, 136, 203, 0.08), transparent 22%, transparent 78%, rgba(237, 28, 36, 0.08)),
+    linear-gradient(145deg, rgba(8, 10, 12, 0.97), rgba(13, 17, 19, 0.94));
+}
+
+.pitch-journey-track {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 92px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 136, 203, 0.85), rgba(255, 203, 5, 0.72), rgba(237, 28, 36, 0.82));
+}
+
+.pitch-journey-step {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  min-height: 240px;
+  padding: 1rem 0.95rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 11, 12, 0.92);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.pitch-journey-step::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-warm);
+  box-shadow: 0 0 0 6px rgba(255, 203, 5, 0.12);
+}
+
+.pitch-journey-step span {
+  color: var(--accent-cool-soft);
+  font-size: 0.68rem;
+}
+
+.pitch-report-board {
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(0, 136, 203, 0.12), transparent 22%),
+    linear-gradient(145deg, rgba(9, 12, 16, 0.97), rgba(13, 16, 20, 0.95));
+}
+
+.pitch-report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pitch-report-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pitch-report-status {
+  padding: 0.4rem 0.68rem;
+  border-radius: 999px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+}
+
+.pitch-report-status-good {
+  color: #9de0ff;
+  background: rgba(0, 136, 203, 0.14);
+  border: 1px solid rgba(0, 136, 203, 0.28);
+}
+
+.pitch-report-status-alert {
+  color: #ffd876;
+  background: rgba(255, 203, 5, 0.12);
+  border: 1px solid rgba(255, 203, 5, 0.24);
+}
+
+.pitch-report-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pitch-report-card {
+  grid-column: span 4;
+  display: grid;
+  gap: 0.45rem;
+  min-height: 180px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.pitch-report-card-primary {
+  grid-column: span 8;
+  min-height: 208px;
+}
+
+.pitch-report-card-wide {
+  grid-column: span 12;
+  min-height: 148px;
+}
+
+.pitch-roadmap-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.5fr);
+  align-items: start;
+}
+
+.pitch-roadmap-layout .pitch-copy-block {
+  grid-column: 1 / -1;
+}
+
+.pitch-roadmap-board {
+  min-height: 360px;
+  padding: 1.2rem;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(255, 203, 5, 0.14), transparent 24%),
+    linear-gradient(145deg, rgba(12, 11, 8, 0.97), rgba(18, 15, 10, 0.95));
+}
+
+.pitch-roadmap-rail {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 112px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 136, 203, 0.86), rgba(255, 203, 5, 0.84), rgba(237, 28, 36, 0.82));
+}
+
+.pitch-roadmap-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.pitch-roadmap-step {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  min-height: 240px;
+  padding: 1rem;
+  padding-top: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(17, 14, 9, 0.9);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.pitch-roadmap-step::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 1rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-warm);
+  box-shadow: 0 0 0 6px rgba(255, 203, 5, 0.14);
+}
+
+.pitch-roadmap-step span {
+  margin-left: 1.7rem;
+  color: var(--accent-cool-soft);
+  font-size: 0.68rem;
+}
+
+.pitch-roadmap-aside {
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-height: 360px;
+}
+
+.pitch-roadmap-aside ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
 .pitch-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -953,6 +1330,7 @@
   .pitch-hero-layout,
   .pitch-timeline-layout,
   .pitch-close-layout,
+  .pitch-roadmap-layout,
   .pitch-content-layout-workflow,
   .pitch-card-grid,
   .pitch-card-grid-wide,
@@ -964,6 +1342,30 @@
   .pitch-card-grid-value,
   .pitch-stat-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pitch-op-map,
+  .pitch-report-grid,
+  .pitch-journey-board,
+  .pitch-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pitch-op-line,
+  .pitch-journey-track,
+  .pitch-roadmap-rail {
+    display: none;
+  }
+
+  .pitch-op-hub-ring {
+    width: 220px;
+    height: 220px;
+  }
+
+  .pitch-report-card,
+  .pitch-report-card-primary,
+  .pitch-report-card-wide {
+    grid-column: span 1;
   }
 
   .pitch-card-grid-platform .pitch-detail-card,
@@ -1044,5 +1446,30 @@
   .pitch-panel-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .pitch-op-map,
+  .pitch-journey-board,
+  .pitch-report-board,
+  .pitch-roadmap-board,
+  .pitch-roadmap-aside {
+    padding: 0.95rem;
+  }
+
+  .pitch-op-map {
+    min-height: auto;
+    gap: 0.85rem;
+  }
+
+  .pitch-journey-step,
+  .pitch-roadmap-step,
+  .pitch-report-card,
+  .pitch-report-card-primary,
+  .pitch-report-card-wide {
+    min-height: auto;
+  }
+
+  .pitch-report-header {
+    flex-direction: column;
   }
 }
