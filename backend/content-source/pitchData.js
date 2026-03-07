@@ -70,7 +70,7 @@ export const executivePitchSlides = [
     title: 'HLDA Platform',
     headline: 'A high-availability HLDA MVP built by a team that already knows how to scale and protect critical records.',
     summary:
-      'PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability by the same two developers who have already delivered secure regulated systems and large-scale live platforms.',
+      'PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability by a team that has already delivered secure regulated systems and large-scale live platforms.',
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
       { label: 'Delivery Team', value: '2 PSG operators' },
@@ -123,8 +123,8 @@ export const executivePitchSlides = [
         text: 'Custody, cargo, incidents, and reporting all resolve to the same governed record instead of separate systems arguing with each other.'
       },
       {
-        title: 'Clear Runtime Design',
-        text: 'The platform is already mapped as an understandable service architecture so stakeholders can see how the MVP would actually run.'
+        title: 'Disciplined Runtime Design',
+        text: 'The MVP is structured as a real platform with clean service boundaries, governed data paths, and an operating model that can be extended without rebuilding the core.'
       }
     ]
   },
@@ -190,7 +190,7 @@ export const executivePitchSlides = [
       items: [
         'It proves the hardest reliability and data-path seams first.',
         'It keeps the first release small enough to deliver cleanly.',
-        'It gives SFX Tactical a platform they can understand without reading a technical thesis.'
+        'It reduces the risk of wasting time on a first build that has to be reworked later.'
       ]
     }
   },
@@ -201,7 +201,7 @@ export const executivePitchSlides = [
     kicker: 'Security And Control',
     title: 'Security is part of the build, not a clean-up phase.',
     summary:
-      'PSG approaches HLDA the same way Brendan and Colin handled Labrat: secure access, durable records, auditable changes, and runtime controls built in from the start.',
+      'PSG approaches HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and runtime controls built in from the start.',
     cards: [
       {
         title: 'Access Boundaries',
@@ -226,9 +226,9 @@ export const executivePitchSlides = [
     kind: 'proof',
     step: '07',
     kicker: 'Why PSG',
-    title: 'PSG operates like a long-term software partner, not a slide-deck vendor.',
+    title: 'PSG is built for reliable software operations over time.',
     summary:
-      'PSG is structured around delivery, support, and operational accountability. The same team that builds the platform is the team that understands how it has to run over time.',
+      'PSG is structured around delivery, support, and operational accountability. The build approach is practical, steady, and designed to avoid rework, instability, and preventable misses in the first release.',
     cards: [
       {
         title: 'Regulated Systems Record',
@@ -236,7 +236,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Pragmatic Delivery',
-        text: 'PSG has already built from scratch, carried both frontend and backend responsibility, and supported production systems without hiding behind theory or handoffs.'
+        text: 'PSG has already built from scratch, carried both frontend and backend responsibility, and supported production systems with direct accountability for whether the software actually works.'
       },
       {
         title: 'Scale Experience',
@@ -244,7 +244,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Partner Model',
-        text: 'PSG is positioned to build the MVP cleanly now and remain the software partner behind the platform as HLDA grows.'
+        text: 'PSG is positioned to build the MVP cleanly now and remain the software partner behind the platform as HLDA grows, without forcing SFX Tactical into a messy reset after the first release.'
       }
     ]
   },
@@ -255,7 +255,7 @@ export const executivePitchSlides = [
     kicker: 'What SFX Tactical Gets',
     title: 'What SFX Tactical gets by having PSG build the MVP.',
     summary:
-      'The result is not just an MVP. It is a platform foundation built by a team that already knows how to ship cleanly, keep systems up, and protect the record.',
+      'The result is not just an MVP. It is a platform foundation built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting cycles on a weak first build.',
     cards: [
       {
         title: 'High Availability',
@@ -271,7 +271,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'A Real Platform Foundation',
-        text: 'A modular base SFX Tactical can grow from after the MVP without starting over or untangling a rushed first build.'
+        text: 'A modular base SFX Tactical can grow from after the MVP without starting over, untangling a rushed first build, or carrying avoidable platform debt into the next phase.'
       }
     ]
   },
@@ -327,7 +327,7 @@ export const executiveSummarySections = [
     id: 'psg',
     title: 'Why PSG Is Credible',
     items: [
-      'PSG built Labrat from scratch and served as the company’s full technical function.',
+      'PSG built Labrat from scratch and served as the company\'s full technical function.',
       'Across roughly half a decade, Labrat had no breach and no major data-loss event.',
       'PSG combines regulated-system discipline, defense-sector awareness, and current high-scale gaming liveops experience.',
       'PSG is pitching HLDA as a long-term software partner with pragmatic operators doing the actual work.'
@@ -360,7 +360,7 @@ export const executiveSummarySections = [
       'A working MVP that demonstrates the core HLDA workflows end to end.',
       'A platform foundation that is understandable, modular, and ready for later expansion.',
       'A concrete basis for deciding whether to expand beyond the MVP.',
-      'Confidence that the system was built by a team with real security and uptime experience.'
+      'Confidence that the system was built by a team with real security and uptime experience and did not cut corners on the first release.'
     ]
   }
 ]
