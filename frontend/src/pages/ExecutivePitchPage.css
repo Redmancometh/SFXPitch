@@ -1753,23 +1753,23 @@
 /* Agenda / Roadmap slide */
 .pitch-agenda-layout {
   display: grid;
-  gap: 2rem;
-  max-width: 1100px;
+  gap: 2.5rem;
+  max-width: 1300px;
   width: 100%;
 }
 
 .pitch-agenda-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.7rem;
+  gap: 1rem;
 }
 
 .pitch-agenda-item {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   align-items: flex-start;
-  padding: 1rem 1.2rem;
-  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: border-color 180ms ease, background 180ms ease;
@@ -1782,26 +1782,26 @@
 
 .pitch-agenda-index {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 1rem;
   color: rgba(0, 136, 203, 0.7);
-  padding-top: 0.15rem;
+  padding-top: 0.2rem;
   flex-shrink: 0;
 }
 
 .pitch-agenda-item strong {
   display: block;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .pitch-agenda-item p {
-  margin: 0.2rem 0 0;
-  font-size: 0.82rem;
+  margin: 0.3rem 0 0;
+  font-size: 1.1rem;
   color: var(--ink-muted);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Decision stats row */
