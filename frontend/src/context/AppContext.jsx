@@ -15,6 +15,7 @@ export function AppProvider({ children }) {
   const [booting, setBooting] = useState(true)
   const [session, setSession] = useState(null)
   const [content, setContent] = useState(null)
+  const [loginTransitionActive, setLoginTransitionActive] = useState(false)
   const [loginPending, setLoginPending] = useState(false)
   const [authError, setAuthError] = useState('')
   const [contentError, setContentError] = useState('')
@@ -36,6 +37,7 @@ export function AppProvider({ children }) {
       if (!sessionState.authenticated) {
         setSession(null)
         setContent(null)
+        setLoginTransitionActive(false)
         return
       }
 
@@ -72,20 +74,33 @@ export function AppProvider({ children }) {
     async ({ username, password }) => {
       setLoginPending(true)
       setAuthError('')
+      setContentError('')
 
       try {
-        const sessionState = await apiRequest('/api/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({ username, password })
-        })
+        let sessionState
+
+        try {
+          sessionState = await apiRequest('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ username, password })
+          })
+        } catch (error) {
+          setSession(null)
+          setContent(null)
+          setLoginTransitionActive(false)
+          setAuthError(error.message)
+          throw error
+        }
 
         setSession(sessionState)
-        await loadContent()
-      } catch (error) {
-        setSession(null)
-        setContent(null)
-        setAuthError(error.message)
-        throw error
+        setLoginTransitionActive(true)
+
+        try {
+          await loadContent()
+        } catch (error) {
+          setContent(null)
+          setContentError(error.message)
+        }
       } finally {
         setLoginPending(false)
       }
@@ -99,6 +114,7 @@ export function AppProvider({ children }) {
     } finally {
       setSession(null)
       setContent(null)
+      setLoginTransitionActive(false)
       setAuthError('')
       setContentError('')
     }
@@ -109,15 +125,28 @@ export function AppProvider({ children }) {
       booting,
       session,
       content,
+      loginTransitionActive,
       loginPending,
       authError,
       contentError,
       login,
       logout,
+      finishLoginTransition: () => setLoginTransitionActive(false),
       refreshContent: loadContent,
       clearAuthError: () => setAuthError('')
     }),
-    [authError, booting, content, contentError, loadContent, login, loginPending, logout, session]
+    [
+      authError,
+      booting,
+      content,
+      contentError,
+      loadContent,
+      login,
+      loginPending,
+      loginTransitionActive,
+      logout,
+      session
+    ]
   )
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

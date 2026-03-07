@@ -1,5 +1,6 @@
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import './App.css'
+import BriefingUnlockSequence from './components/BriefingUnlockSequence'
 import { useAppState, usePresentationData } from './context/AppContext'
 import ArchitecturePage from './pages/ArchitecturePage'
 import GanttPage from './pages/GanttPage'
@@ -24,35 +25,35 @@ function LoadingState({ title, summary }) {
   )
 }
 
-function SecureShell() {
-  const { logout, refreshContent, session, contentError } = useAppState()
+function ContentFailureState({ contentError, logout, refreshContent }) {
+  return (
+    <div className="app-shell">
+      <main className="boot-shell">
+        <section className="pack-card boot-card">
+          <p className="eyebrow">Content Load Failure</p>
+          <h1>Protected content could not be loaded.</h1>
+          <p className="hero-copy">{contentError}</p>
+          <div className="auth-actions">
+            <button type="button" className="auth-button" onClick={refreshContent}>
+              Retry Content Load
+            </button>
+            <button type="button" className="logout-button" onClick={logout}>
+              Sign Out
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}
+
+function SecureShell({ previewMode = false }) {
+  const { logout, session } = useAppState()
   const { pitch } = usePresentationData()
   const { navItems } = pitch
 
-  if (contentError) {
-    return (
-      <div className="app-shell">
-        <main className="boot-shell">
-          <section className="pack-card boot-card">
-            <p className="eyebrow">Content Load Failure</p>
-            <h1>Protected content could not be loaded.</h1>
-            <p className="hero-copy">{contentError}</p>
-            <div className="auth-actions">
-              <button type="button" className="auth-button" onClick={refreshContent}>
-                Retry Content Load
-              </button>
-              <button type="button" className="logout-button" onClick={logout}>
-                Sign Out
-              </button>
-            </div>
-          </section>
-        </main>
-      </div>
-    )
-  }
-
   return (
-    <div className="app-shell">
+    <div className={previewMode ? 'app-shell shell-preview-mode' : 'app-shell'}>
       <header className="top-nav">
         <div className="brand-block">
           <p>SFx Tactical</p>
@@ -97,7 +98,16 @@ function SecureShell() {
 }
 
 function App() {
-  const { booting, content, session } = useAppState()
+  const {
+    booting,
+    content,
+    contentError,
+    finishLoginTransition,
+    loginTransitionActive,
+    logout,
+    refreshContent,
+    session
+  } = useAppState()
 
   if (booting) {
     return (
@@ -110,6 +120,35 @@ function App() {
 
   if (!session) {
     return <LoginPage />
+  }
+
+  if (loginTransitionActive) {
+    return (
+      <div className="app-shell briefing-transition-shell">
+        {content ? (
+          <div className="briefing-shell-preview briefing-shell-preview-ready" aria-hidden="true">
+            <SecureShell previewMode />
+          </div>
+        ) : null}
+
+        <BriefingUnlockSequence
+          ready={Boolean(content) || Boolean(contentError)}
+          onComplete={finishLoginTransition}
+          session={session}
+          showShellPreview={Boolean(content)}
+        />
+      </div>
+    )
+  }
+
+  if (contentError && !content) {
+    return (
+      <ContentFailureState
+        contentError={contentError}
+        logout={logout}
+        refreshContent={refreshContent}
+      />
+    )
   }
 
   if (!content) {
