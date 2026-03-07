@@ -57,7 +57,7 @@ function SecureShell({ previewMode = false }) {
       <header className="top-nav">
         <div className="brand-block">
           <p>SFx Tactical</p>
-          <span>HLDA System Creation Pitch</span>
+          <span>HLDA Pilot Pitch</span>
         </div>
         <nav>
           {navItems.map((item) => (
@@ -113,7 +113,7 @@ function App() {
     return (
       <LoadingState
         title="Checking server session"
-        summary="The backend auth gateway is validating the session before any planning content is rendered."
+        summary="The backend auth service is validating the session before any pitch content is rendered."
       />
     )
   }
@@ -154,8 +154,8 @@ function App() {
   if (!content) {
     return (
       <LoadingState
-        title="Loading protected planning payload"
-        summary="Authentication succeeded. Waiting for the backend to stream the module, milestone, gate, and executive content bundle."
+        title="Loading protected pitch content"
+        summary="Authentication succeeded. Waiting for the backend to stream the capability, delivery, readiness, and business-case content bundle."
       />
     )
   }

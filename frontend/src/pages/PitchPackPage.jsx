@@ -13,8 +13,8 @@ function PitchPackPage() {
           <p className="eyebrow">Executive Narrative</p>
           <h1>HLDA Investment Decision Pack</h1>
           <p>
-            Visual summary of the value, risk, and approvals required to deliver the rewritten
-            module-by-module HLDA plan on the current 12-week pilot schedule.
+            Visual summary of the value, risk, and approvals required to move HLDA from a strong
+            demo story into a credible 12-week pilot.
           </p>
         </header>
       </section>
@@ -22,29 +22,29 @@ function PitchPackPage() {
       <section className="pack-grid">
         <article className="pack-card architecture-link-card">
           <header>
-            <p className="eyebrow">Modules</p>
-            <h2>Module Blueprint</h2>
+            <p className="eyebrow">Capabilities</p>
+            <h2>Capability Blueprint</h2>
           </header>
           <p>
-            Review the transcript-derived module plan before looking at KPIs. The rest of the pack
-            assumes those module seams are the source of truth.
+            Review the capability blueprint to see how HLDA delivers secure access, live telemetry,
+            incident coordination, cargo visibility, and reporting in one platform.
           </p>
           <Link className="arch-inline-link" to="/modules">
-            Open Module Blueprint
+            Open Capability Blueprint
           </Link>
         </article>
 
         <article className="pack-card architecture-link-card">
           <header>
-            <p className="eyebrow">Architecture</p>
-            <h2>Implementation Summary</h2>
+            <p className="eyebrow">Platform</p>
+            <h2>Platform View</h2>
           </header>
           <p>
-            Review the system architecture page for layer boundaries, runtime flow, and control
-            domains that the module plan depends on.
+            Review the platform view for the operating model that keeps field devices, decision
+            support, and reporting tied together.
           </p>
           <Link className="arch-inline-link" to="/architecture">
-            Open Architecture Summary
+            Open Platform View
           </Link>
         </article>
 
@@ -78,7 +78,6 @@ function PitchPackPage() {
             {topRisks.map((risk) => (
               <article key={risk.id} className="risk-heat-card">
                 <div className="risk-heat-top">
-                  <p>{risk.id}</p>
                   <span>{risk.severity}</span>
                 </div>
                 <h3>{risk.title}</h3>

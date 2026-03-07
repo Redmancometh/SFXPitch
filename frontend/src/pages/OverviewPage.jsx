@@ -11,13 +11,13 @@ function OverviewPage() {
       <section className="hero-panel">
         <p className="eyebrow">SFx Tactical Pitch</p>
         <h1>
-          HLDA System Build Plan
-          <span>Transcript-Derived Modules Through Release Gates</span>
+          HLDA Pilot Pitch
+          <span>Operational Value, Delivery Plan, and Launch Readiness</span>
         </h1>
         <p className="hero-copy">
-          This rewrite turns the presentation transcript into a concrete delivery plan with explicit
-          modules, a dependency-aware build path, milestone gates, and executive-ready proof that the
-          system can be built without hand-waving the seams.
+          HLDA brings asset traceability, live alerting, mission support, cargo visibility, and
+          executive reporting into one operating picture. This deck shows why it matters, what the
+          pilot includes, and how it can be delivered on a credible 12-week plan.
         </p>
       </section>
 
@@ -32,8 +32,11 @@ function OverviewPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Pitch Navigation Map</h2>
-          <p>Start with the module blueprint, then use the remaining pages to validate timing, gates, and business outcomes.</p>
+          <h2>How To Read This Pitch</h2>
+          <p>
+            Start with the product capabilities, then use the remaining pages to validate delivery,
+            readiness, platform design, and business outcomes.
+          </p>
         </div>
         <div className="overview-pillar-grid">
           {overviewPillars.map((pillar) => (
@@ -43,7 +46,6 @@ function OverviewPage() {
               to={pillar.to}
               style={{ '--pillar-accent': pillar.accent }}
             >
-              <p>{pillar.id}</p>
               <h3>{pillar.title}</h3>
               <span>{pillar.summary}</span>
             </Link>
@@ -53,10 +55,10 @@ function OverviewPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>HLDA Delivery Waves And Task Packs</h2>
+          <h2>Pilot Delivery Plan</h2>
           <p>
-            Click any wave to open the task packs and execution cards. Leadership can
-            inspect wave scope, gates, and delivery load in one view.
+            Click any wave to see what comes online and how the team stages the pilot without
+            breaking credibility on scope discipline or launch readiness.
           </p>
         </div>
         <div className="milestone-rail">
@@ -71,7 +73,7 @@ function OverviewPage() {
               <h3>{milestone.title}</h3>
               <p>{milestone.focus}</p>
               <span className="gate-tag">{milestone.gate}</span>
-              <span className="chip-cta">View Task Packs</span>
+              <span className="chip-cta">Open Delivery Story</span>
             </Link>
           ))}
         </div>

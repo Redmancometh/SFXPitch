@@ -15,23 +15,6 @@ function GanttPage() {
     label: `W${index + 1}`
   }))
 
-  const totalCapacity = ganttConfig.workDays * ganttConfig.workHoursPerDayPerDev * ganttConfig.devCount
-  const individualCapacity = ganttConfig.workDays * ganttConfig.workHoursPerDayPerDev
-  const plannedHours = ganttItems.reduce(
-    (sum, item) => sum + item.durationDays * ganttConfig.workHoursPerDayPerDev * item.allocation,
-    0
-  )
-
-  const devAHours = ganttItems
-    .filter((item) => item.owner.includes('Dev A'))
-    .reduce((sum, item) => sum + item.durationDays * ganttConfig.workHoursPerDayPerDev, 0)
-
-  const devBHours = ganttItems
-    .filter((item) => item.owner.includes('Dev B'))
-    .reduce((sum, item) => sum + item.durationDays * ganttConfig.workHoursPerDayPerDev, 0)
-
-  const utilization = Math.round((plannedHours / totalCapacity) * 100)
-
   const selectedTask = useMemo(
     () => ganttItems.find((item) => item.id === selectedTaskId) ?? ganttItems[0],
     [ganttItems, selectedTaskId]
@@ -47,44 +30,13 @@ function GanttPage() {
       <section className="overview-block">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Build Timeline</p>
-            <h1>HLDA 3-Month Delivery Gantt</h1>
+            <p className="eyebrow">Pilot Timeline</p>
+            <h1>HLDA 12-Week Pilot Timeline</h1>
           </div>
           <p>
-            Select any timeline bar to see how the rewritten module plan lands on the calendar, the
-            owner lane, and the phase gate that follows it.
+            Select any timeline bar to see how the pilot lands on the calendar and which readiness
+            checkpoint it supports.
           </p>
-        </div>
-      </section>
-
-      <section className="metric-grid">
-        <article className="metric-card">
-          <p className="metric-value">{totalCapacity}h</p>
-          <p className="metric-label">Total Capacity (2 devs x 8h/day)</p>
-        </article>
-        <article className="metric-card">
-          <p className="metric-value">{plannedHours}h</p>
-          <p className="metric-label">Planned Workload</p>
-        </article>
-        <article className="metric-card">
-          <p className="metric-value">{utilization}%</p>
-          <p className="metric-label">Capacity Utilization</p>
-        </article>
-        <article className="metric-card">
-          <p className="metric-value">{totalCapacity - plannedHours}h</p>
-          <p className="metric-label">Risk Buffer</p>
-        </article>
-      </section>
-
-      <section className="overview-block">
-        <div className="gantt-util-shell">
-          <div className="gantt-util-labels">
-            <p>Timeline Utilization</p>
-            <span>{utilization}% scheduled</span>
-          </div>
-          <div className="gantt-util-track">
-            <span style={{ width: `${utilization}%` }} />
-          </div>
         </div>
       </section>
 
@@ -117,9 +69,7 @@ function GanttPage() {
                   }}
                 >
                   <div className="gantt-meta">
-                    <p className="task-id">{item.id}</p>
                     <h4>{item.task}</h4>
-                    <p>{item.owner}</p>
                   </div>
                   <div className="gantt-line">
                     <div className="week-grid" style={{ '--week-count': totalWeeks }} />
@@ -138,16 +88,12 @@ function GanttPage() {
 
         {selectedTask ? (
           <article className="gantt-focus-panel">
-            <p className="eyebrow">Selected Timeline Item</p>
+            <p className="eyebrow">Timeline Focus</p>
             <h3>{selectedTask.task}</h3>
             <p>{selectedMilestone?.focus}</p>
             <div className="gantt-focus-grid">
               <div>
-                <span>Task ID</span>
-                <strong>{selectedTask.id}</strong>
-              </div>
-              <div>
-                <span>Phase</span>
+                <span>Delivery Wave</span>
                 <strong>{selectedMilestone?.title}</strong>
               </div>
               <div>
@@ -155,57 +101,14 @@ function GanttPage() {
                 <strong>{selectedMilestone?.window}</strong>
               </div>
               <div>
-                <span>Owner</span>
-                <strong>{selectedTask.owner}</strong>
-              </div>
-              <div>
-                <span>Start Day</span>
-                <strong>D{selectedTask.startDay}</strong>
-              </div>
-              <div>
-                <span>End Day</span>
-                <strong>D{selectedTask.startDay + selectedTask.durationDays - 1}</strong>
-              </div>
-              <div>
-                <span>Duration</span>
-                <strong>{selectedTask.durationDays} days</strong>
-              </div>
-              <div>
-                <span>Allocated Hours</span>
-                <strong>
-                  {selectedTask.durationDays *
-                    ganttConfig.workHoursPerDayPerDev *
-                    selectedTask.allocation}
-                  h
-                </strong>
+                <span>Checkpoint</span>
+                <strong>{selectedMilestone?.gate}</strong>
               </div>
             </div>
           </article>
         ) : null}
       </section>
 
-      <section className="overview-block">
-        <div className="board-header">
-          <h2>Per-Developer Load</h2>
-          <p>Balanced allocation is what keeps the module plan credible instead of aspirational.</p>
-        </div>
-        <div className="dev-load-grid">
-          <article className="load-card">
-            <h3>Dev A</h3>
-            <p>{devAHours}h planned</p>
-            <div className="mini-bar">
-              <span style={{ width: `${Math.round((devAHours / individualCapacity) * 100)}%` }} />
-            </div>
-          </article>
-          <article className="load-card">
-            <h3>Dev B</h3>
-            <p>{devBHours}h planned</p>
-            <div className="mini-bar">
-              <span style={{ width: `${Math.round((devBHours / individualCapacity) * 100)}%` }} />
-            </div>
-          </article>
-        </div>
-      </section>
     </div>
   )
 }

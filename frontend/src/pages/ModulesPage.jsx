@@ -6,7 +6,6 @@ function ModulesPage() {
     modules: {
       moduleBlueprint,
       moduleBlueprintStats,
-      moduleBuildOrder,
       moduleWaves,
       platformBaseline
     }
@@ -46,15 +45,15 @@ function ModulesPage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">Transcript Rewritten Into Technical Modules</p>
+        <p className="eyebrow">Capability Blueprint</p>
         <h1>
-          HLDA Technical Module Blueprint
-          <span>Specific enough to build adapters, mediators, caches, compilers, and control surfaces in sequence</span>
+          HLDA Capability Blueprint
+          <span>The platform building blocks behind the product story</span>
         </h1>
         <p className="hero-copy">
-          This page turns the presentation transcript into concrete technical components: a Spring
-          Boot primary runtime, relational storage, BLE intake, ingress gateway, mediator spine, forward cache,
-          cargo updater, reporting compiler, and the control plane that governs them.
+          This page shows the platform capabilities required to deliver HLDA credibly: secure
+          access, live telemetry, incident coordination, cargo visibility, decision support,
+          reporting, and the operating controls that make the pilot safe to run.
         </p>
       </section>
 
@@ -69,16 +68,15 @@ function ModulesPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Technology Baseline</h2>
+          <h2>Pilot Platform</h2>
           <p>
-            One practical pilot stack for the whole program. The modules vary by architectural
-            responsibility, not by surprise infrastructure choices.
+            One practical platform stack supports field collection, command visibility, and
+            executive reporting without splitting the product story across disconnected systems.
           </p>
         </div>
         <div className="module-baseline-grid">
           {platformBaseline.map((item) => (
             <article key={item.id} className="module-baseline-card">
-              <p>{item.id}</p>
               <h3>{item.title}</h3>
               <span>{item.summary}</span>
               <div className="arch-chip-row">
@@ -93,10 +91,10 @@ function ModulesPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Wave Diagram</h2>
+          <h2>Capability Delivery Roadmap</h2>
           <p>
-            Select a delivery wave, then inspect the exact technical components that must be
-            completed in that window.
+            Select a delivery wave to see which HLDA capabilities come online in that window and
+            which platform modules make them possible.
           </p>
         </div>
         <div className="module-wave-grid" role="tablist" aria-label="Module delivery waves">
@@ -108,7 +106,6 @@ function ModulesPage() {
               aria-pressed={activeWave.id === wave.id}
               onClick={() => handleWaveSelect(wave.id)}
             >
-              <span className="phase-id">{wave.id}</span>
               <h2>{wave.title}</h2>
               <p>{wave.window}</p>
               <small>
@@ -125,7 +122,7 @@ function ModulesPage() {
               <h2>{activeWave.title}</h2>
               <p>{activeWave.summary}</p>
             </div>
-            <span className="gate-tag">Technical module wave</span>
+            <span className="gate-tag">Delivery wave</span>
           </header>
 
           <section className="module-card-grid" aria-label={`${activeWave.title} modules`}>
@@ -138,14 +135,13 @@ function ModulesPage() {
                 onClick={() => setSelectedModuleId(module.id)}
               >
                 <div className="card-top-row">
-                  <span className="task-id">{module.id}</span>
                   <span className="priority-badge priority-p0">{module.category}</span>
                 </div>
                 <h3>{module.title}</h3>
                 <p>{module.function}</p>
                 <div className="tile-meta">
-                  <span>{module.implementationLane}</span>
-                  <span>{module.hours}h</span>
+                  <span>{module.category}</span>
+                  <span>{module.buildWindow}</span>
                   <span>{module.interfaces.length} interfaces</span>
                 </div>
               </button>
@@ -157,15 +153,13 @@ function ModulesPage() {
       {selectedModule ? (
         <section className="package-shell module-package-shell">
           <article className="package-focus module-focus-panel">
-            <p className="eyebrow">Selected Module</p>
+            <p className="eyebrow">Selected Platform Module</p>
             <h3>{selectedModule.title}</h3>
             <p>{selectedModule.function}</p>
 
             <div className="pill-row">
-              <span>{selectedModule.id}</span>
               <span>{selectedModule.buildWindow}</span>
-              <span>{selectedModule.implementationLane}</span>
-              <span>{selectedModule.hours} planned hours</span>
+              <span>{selectedModule.category}</span>
             </div>
 
             <p className="card-subhead">Tech Stack</p>
@@ -175,7 +169,7 @@ function ModulesPage() {
               ))}
             </div>
 
-            <p className="card-subhead">Architectural Patterns</p>
+            <p className="card-subhead">Operating Pattern</p>
             <div className="arch-chip-row">
               {selectedModule.patterns.map((item) => (
                 <span key={item}>{item}</span>
@@ -189,9 +183,9 @@ function ModulesPage() {
               ))}
             </ul>
 
-            <p className="card-subhead">Transcript Coverage</p>
+            <p className="card-subhead">Operational Proof Points</p>
             <ul className="task-checklist">
-              {selectedModule.transcriptSignals.map((item) => (
+              {selectedModule.proofPoints.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -203,29 +197,27 @@ function ModulesPage() {
               ))}
             </ul>
 
-            <p className="card-subhead">Build Checklist</p>
+            <p className="card-subhead">What This Module Brings To The Pilot</p>
             <ul className="task-checklist">
               {selectedModule.deliverables.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
 
-            <p className="card-subhead">Dependencies</p>
+            <p className="card-subhead">Requires</p>
             {selectedModule.dependsOn.length > 0 ? (
               <div className="module-dependency-row">
                 {selectedModule.dependsOn.map((dependencyId) => (
-                  <span key={dependencyId}>
-                    {dependencyId} - {moduleLookup[dependencyId]?.title}
-                  </span>
+                  <span key={dependencyId}>{moduleLookup[dependencyId]?.title}</span>
                 ))}
               </div>
             ) : (
               <p className="module-empty-state">
-                No upstream module. This is a root architectural component.
+                Foundational platform module. No upstream dependency.
               </p>
             )}
 
-            <p className="card-subhead">Definition Of Done</p>
+            <p className="card-subhead">Pilot Success Test</p>
             <ul className="dod-list">
               {selectedModule.definitionOfDone.map((item) => (
                 <li key={item}>{item}</li>
@@ -235,22 +227,6 @@ function ModulesPage() {
         </section>
       ) : null}
 
-      <section className="overview-block">
-        <div className="board-header">
-          <h2>Build Order Spine</h2>
-          <p>
-            This is the exact technical-component sequence the rest of the rewrite is based on.
-            Every later page should trace back to these IDs.
-          </p>
-        </div>
-        <div className="module-order-strip" aria-label="Module build order">
-          {moduleBuildOrder.map((moduleId) => (
-            <span key={moduleId} className="module-order-chip">
-              {moduleId}
-            </span>
-          ))}
-        </div>
-      </section>
     </div>
   )
 }

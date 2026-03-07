@@ -71,7 +71,7 @@ function BriefingUnlockSequence({ ready, onComplete, session, showShellPreview }
 
   const statusLine = useMemo(() => {
     if (!ready && resolvedPhase === 'briefing-ready') {
-      return 'Briefing shell unlocked. Waiting for encrypted planning payload.'
+      return 'Briefing shell unlocked. Waiting for the protected HLDA pitch to load.'
     }
 
     switch (resolvedPhase) {

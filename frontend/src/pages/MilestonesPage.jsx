@@ -14,7 +14,8 @@ const priorityClass = {
 
 function MilestonesPage() {
   const {
-    pitch: { buildMilestones, milestoneCards, phaseSystems }
+    pitch: { buildMilestones, milestoneCards, phaseSystems },
+    modules: { moduleBlueprint }
   } = usePresentationData()
   const fallbackMilestoneId = buildMilestones[0]?.id ?? ''
   const [searchParams, setSearchParams] = useSearchParams()
@@ -41,26 +42,9 @@ function MilestonesPage() {
     [activeCards, selectedCardId]
   )
 
-  const systemCountByMilestone = useMemo(
-    () =>
-      buildMilestones.reduce((accumulator, milestone) => {
-        accumulator[milestone.id] = phaseSystems.filter(
-          (system) => system.milestoneId === milestone.id
-        ).length
-        return accumulator
-      }, {}),
-    [buildMilestones, phaseSystems]
-  )
-
-  const taskCountByMilestone = useMemo(
-    () =>
-      buildMilestones.reduce((accumulator, milestone) => {
-        accumulator[milestone.id] = milestoneCards.filter(
-          (card) => card.milestoneId === milestone.id
-        ).length
-        return accumulator
-      }, {}),
-    [buildMilestones, milestoneCards]
+  const moduleLookup = useMemo(
+    () => Object.fromEntries(moduleBlueprint.map((module) => [module.id, module])),
+    [moduleBlueprint]
   )
 
   const handlePhaseSelect = (phaseId) => {
@@ -73,12 +57,12 @@ function MilestonesPage() {
       <section className="board-wrap">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Task Packs</p>
-            <h1>HLDA Technical Task Packs</h1>
+            <p className="eyebrow">Pilot Rollout</p>
+            <h1>HLDA Delivery Story</h1>
           </div>
           <p>
-            Select a phase, then inspect the grouped SWE work packs that realize the module
-            blueprint through gateways, mediators, caches, facades, compilers, and control-plane work.
+            Select a phase to see how HLDA moves from platform foundation to live data, decision
+            support, operational workflows, and launch readiness.
           </p>
         </div>
 
@@ -92,13 +76,9 @@ function MilestonesPage() {
               aria-pressed={milestone.id === selectedMilestoneId}
               onClick={() => handlePhaseSelect(milestone.id)}
             >
-              <span className="phase-id">{milestone.id}</span>
               <h2>{milestone.title}</h2>
               <p>{milestone.window}</p>
-              <small>
-                {systemCountByMilestone[milestone.id]} subsystem tracks |{' '}
-                {taskCountByMilestone[milestone.id]} task packs
-              </small>
+              <small>Open phase details</small>
             </button>
           ))}
         </section>
@@ -116,10 +96,8 @@ function MilestonesPage() {
           <section className="systems-grid" aria-label={`${activeMilestone.title} module tracks`}>
             {activeSystems.map((system) => (
               <article className="system-box" key={system.id}>
-                <p className="task-id">{system.id}</p>
                 <h3>{system.name}</h3>
                 <p>{system.summary}</p>
-                <span className="system-owner">{system.owner}</span>
               </article>
             ))}
           </section>
@@ -137,7 +115,6 @@ function MilestonesPage() {
                 aria-pressed={selectedCard?.id === card.id}
               >
                 <div className="card-top-row">
-                  <span className="task-id">{card.id}</span>
                   <span className={`priority-badge ${priorityClass[card.priority]}`}>
                     {priorityLabel[card.priority]}
                   </span>
@@ -145,10 +122,9 @@ function MilestonesPage() {
                 <h3>{card.title}</h3>
                 <p>{card.objective}</p>
                 <div className="tile-meta">
-                  <span>{card.owner}</span>
-                  <span>{card.plannedHours}h</span>
-                  <span>{card.durationDays}d elapsed</span>
                   <span>{card.moduleIds.length} modules</span>
+                  <span>{priorityLabel[card.priority]}</span>
+                  <span>{activeMilestone.window}</span>
                 </div>
               </button>
             ))}
@@ -156,30 +132,30 @@ function MilestonesPage() {
 
           {selectedCard ? (
             <article className="package-focus">
-              <p className="eyebrow">Selected Task Pack</p>
+              <p className="eyebrow">Selected Rollout Track</p>
               <h3>{selectedCard.title}</h3>
               <p>{selectedCard.objective}</p>
 
-              <p className="card-subhead">Architectural Pattern</p>
+              <p className="card-subhead">Approach</p>
               <div className="arch-chip-row">
                 <span>{selectedCard.pattern}</span>
               </div>
 
-              <p className="card-subhead">Modules Covered</p>
+              <p className="card-subhead">Capabilities Advanced</p>
               <div className="module-dependency-row">
                 {selectedCard.moduleIds.map((moduleId) => (
-                  <span key={moduleId}>{moduleId}</span>
+                  <span key={moduleId}>{moduleLookup[moduleId]?.title ?? moduleId}</span>
                 ))}
               </div>
 
-              <p className="card-subhead">Checklist</p>
+              <p className="card-subhead">Pilot Proof</p>
               <ul className="task-checklist">
                 {selectedCard.checklist.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
 
-              <p className="card-subhead">Definition Of Done</p>
+              <p className="card-subhead">Success Test</p>
               <ul className="dod-list">
                 {selectedCard.definitionOfDone.map((outcome) => (
                   <li key={outcome}>{outcome}</li>
@@ -187,9 +163,7 @@ function MilestonesPage() {
               </ul>
 
               <div className="pill-row">
-                <span>{selectedCard.owner}</span>
-                <span>{selectedCard.plannedHours} planned hours</span>
-                <span>{selectedCard.durationDays} elapsed days</span>
+                <span>{selectedCard.moduleIds.length} modules</span>
                 <span>{priorityLabel[selectedCard.priority]}</span>
               </div>
             </article>

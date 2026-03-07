@@ -90,9 +90,9 @@ function phaseBufferFor(milestoneId) {
 
 export const architectureStats = [
   { label: 'Target Delivery Window', value: '12 Weeks' },
-  { label: 'Core Team Size', value: '2 Engineers' },
-  { label: 'Delivery Modules', value: '17 mapped to 8 runtime/control blocks' },
-  { label: 'Execution Capacity', value: `${totalPlannedHours}h Planned | ${reserveHours}h Reserve` }
+  { label: 'Product Surfaces', value: '2 linked experiences' },
+  { label: 'Platform Building Blocks', value: '17 modules across 8 runtime/control blocks' },
+  { label: 'Launch Governance Domains', value: '3 operating disciplines' }
 ]
 
 export const architectureLayers = [
@@ -385,13 +385,13 @@ export const runtimeFlowStages = [
 
 export const workstreamMatrix = [
   {
-    phase: 'Runtime Foundation',
+    phase: 'Pilot Foundation',
     milestoneId: 'PH1',
     window: 'Weeks 1-2',
     ownerSplit: ownerSplitFor('PH1'),
     plannedHours: plannedHoursFor('PH1'),
     phaseBuffer: phaseBufferFor('PH1'),
-    objective: 'Stand up the composition root, security chain, relational substrate, and shell bootstrap before any live intake begins.',
+    objective: 'Establish secure access, durable data, and working product shells before any live intake begins.',
     systems: ['Spring Composition Root', 'Security Chain', 'Migration Flywheel'],
     deliverables: [
       'Bootable Spring runtime with tenant boundary wiring.',
@@ -400,18 +400,18 @@ export const workstreamMatrix = [
     ],
     definitionOfDone: [
       'The runtime, schema, and shell can be exercised end to end in non-production profiles.',
-      'The technical baseline is ready for intake and mediator work.'
+      'The shared platform is ready for live data and workflow work.'
     ],
-    exit: 'Bootable runtime foundation with schema and shell bootstrap.'
+    exit: 'Secure pilot foundation in place with working runtime, data, and entry surfaces.'
   },
   {
-    phase: 'Intake + State Propagation',
+    phase: 'Live Data Picture',
     milestoneId: 'PH2',
     window: 'Weeks 3-5',
     ownerSplit: ownerSplitFor('PH2'),
     plannedHours: plannedHoursFor('PH2'),
     phaseBuffer: phaseBufferFor('PH2'),
-    objective: 'Accept edge and partner traffic through adapters, relay it through the mediator spine, and keep hot state current in the cache.',
+    objective: 'Accept field and partner traffic, keep it governed, and turn it into one timely operating picture.',
     systems: ['Bluetooth Adapter', 'Ingress ACL', 'Mediator + Cache'],
     deliverables: [
       'Bluetooth intake and ingress ACL contracts.',
@@ -422,16 +422,16 @@ export const workstreamMatrix = [
       'External feeds enter the platform only through adapter boundaries.',
       'Hot read state can be rebuilt from durable and mediated state.'
     ],
-    exit: 'Operational intake path with mediator, cache, and context resolver.'
+    exit: 'Live data path in place with trusted operational context.'
   },
   {
-    phase: 'Decision Core',
+    phase: 'Decision Support',
     milestoneId: 'PH3',
     window: 'Weeks 6-7',
     ownerSplit: ownerSplitFor('PH3'),
     plannedHours: plannedHoursFor('PH3'),
     phaseBuffer: phaseBufferFor('PH3'),
-    objective: 'Lock deterministic policy evaluation, incident mediation, and scoring before operational slices begin consuming them.',
+    objective: 'Lock alerting, incident correlation, and explainable recommendations before frontline workflows begin consuming them.',
     systems: ['Alert Flywheel', 'Incident Mediator', 'Scoring Engine'],
     deliverables: [
       'Alert flywheel outputs with policy-version traces.',
@@ -442,16 +442,16 @@ export const workstreamMatrix = [
       'The same inputs always yield the same alert and score results under a fixed policy version.',
       'An operator can trace a recommendation back to its underlying signals and rules.'
     ],
-    exit: 'Deterministic decision core with auditable timelines and scores.'
+    exit: 'Decision support ready with auditable alerts, timelines, and recommendations.'
   },
   {
-    phase: 'Operational Vertical Slices',
+    phase: 'Operational Workflows',
     milestoneId: 'PH4',
     window: 'Weeks 8-11',
     ownerSplit: ownerSplitFor('PH4'),
     plannedHours: plannedHoursFor('PH4'),
     phaseBuffer: phaseBufferFor('PH4'),
-    objective: 'Ship the custody, cargo, mission-composition, and reporting modules as concrete vertical slices on top of the shared core.',
+    objective: 'Ship the custody, cargo, mission, and reporting workflows as concrete experiences on top of the shared core.',
     systems: ['Custody Ledger', 'Cargo Updater', 'Mission + Reporting'],
     deliverables: [
       'Custody ledger and useful-life heuristic outputs.',
@@ -462,16 +462,16 @@ export const workstreamMatrix = [
       'Each vertical slice depends on shared module contracts rather than its own storage shortcuts.',
       'Reporting and mission read models reconcile with custody, cargo, and incident state.'
     ],
-    exit: 'Operational vertical slices running end to end on the shared runtime.'
+    exit: 'Operational workflows running end to end on the shared platform.'
   },
   {
-    phase: 'Control Plane',
+    phase: 'Launch Control',
     milestoneId: 'PH5',
     window: 'Weeks 12-12',
     ownerSplit: ownerSplitFor('PH5'),
     plannedHours: plannedHoursFor('PH5'),
     phaseBuffer: phaseBufferFor('PH5'),
-    objective: 'Finish with explicit approval workflows, feature controls, sandbox safety, and observability for pilot launch.',
+    objective: 'Finish with approvals, sandbox safety, and observability that make the pilot safe to launch.',
     systems: ['Policy Approval', 'Sandbox Ops', 'OTel + Health'],
     deliverables: [
       'Policy approval and rollback controls.',
@@ -482,7 +482,7 @@ export const workstreamMatrix = [
       'No privileged mutation path bypasses approval and audit capture.',
       'Operations can inspect health, traces, and sandbox state before launch.'
     ],
-    exit: 'Control plane ready for safe demo and pilot operation.'
+    exit: 'Launch controls ready for safe demo and pilot operation.'
   }
 ]
 

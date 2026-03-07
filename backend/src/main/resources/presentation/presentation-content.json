@@ -7,87 +7,87 @@
       },
       {
         "to": "/modules",
-        "label": "Module Blueprint"
+        "label": "Capability Blueprint"
       },
       {
         "to": "/milestones",
-        "label": "Task Packs"
+        "label": "Delivery Plan"
       },
       {
         "to": "/gantt",
-        "label": "Build Timeline"
+        "label": "Pilot Timeline"
       },
       {
         "to": "/release-gates",
-        "label": "Release Gates"
+        "label": "Launch Readiness"
       },
       {
         "to": "/architecture",
-        "label": "Architecture"
+        "label": "Platform View"
       },
       {
         "to": "/pitch-pack",
-        "label": "Executive Pack"
+        "label": "Business Case"
       }
     ],
     "overviewStats": [
       {
-        "label": "HLDA Build Window",
+        "label": "Pilot Window",
         "value": "12 Weeks"
       },
       {
-        "label": "Technical Modules",
-        "value": "17"
+        "label": "Core Operational Workflows",
+        "value": "4"
       },
       {
-        "label": "Planned Capacity",
-        "value": "960 Hours"
+        "label": "Asset Traceability Goal",
+        "value": "95%"
       },
       {
-        "label": "Planned Build Load",
-        "value": "808 Hours"
+        "label": "AAR Turnaround Goal",
+        "value": "< 12 hr"
       }
     ],
     "overviewPillars": [
       {
         "id": "OP1",
-        "title": "Module Blueprint",
-        "summary": "Inspect the rewritten module-by-module build plan and dependency path.",
+        "title": "Capability Blueprint",
+        "summary": "See how HLDA turns field telemetry, cargo visibility, incident response, and reporting into one product story.",
         "to": "/modules",
         "accent": "#e55c5e"
       },
       {
         "id": "OP2",
-        "title": "Task Pack Board",
-        "summary": "Track gateway, mediator, flywheel, cache, facade, compiler, and control-plane work packs by phase.",
+        "title": "Delivery Plan",
+        "summary": "See the rollout path that takes HLDA from platform foundation to pilot launch.",
         "to": "/milestones",
         "accent": "#ca0303"
       },
       {
         "id": "OP3",
-        "title": "Timeline Control",
-        "summary": "Inspect the task-pack timeline and verify that each architectural slice fits the build window.",
+        "title": "Pilot Timeline",
+        "summary": "Track what ships each week and how the plan stays inside the 12-week pilot window.",
         "to": "/gantt",
         "accent": "#d49341"
       },
       {
         "id": "OP4",
-        "title": "Readiness Gates",
-        "summary": "Monitor the gate checks required before each wave can advance.",
+        "title": "Launch Readiness",
+        "summary": "See the proof points required before each wave advances to demo or pilot use.",
         "to": "/release-gates",
         "accent": "#4b916d"
       },
       {
         "id": "OP5",
-        "title": "System Architecture",
-        "summary": "Explore how the Spring runtime, ingress adapters, cache, and control plane fit together.",
+        "title": "Platform View",
+        "summary": "Inspect the platform design that keeps field devices, command workflows, and reporting aligned.",
         "to": "/architecture",
         "accent": "#97c693"
       },
       {
         "id": "OP6",
-        "title": "Executive Decisions",
-        "summary": "Review the KPI, rollout, and approval posture attached to the technical module plan.",
+        "title": "Business Case",
+        "summary": "Review the outcome targets, delivery risks, and decisions required to move forward.",
         "to": "/pitch-pack",
         "accent": "#7ec9c1"
       }
@@ -95,151 +95,151 @@
     "buildMilestones": [
       {
         "id": "PH1",
-        "title": "Runtime Foundation",
+        "title": "Pilot Foundation",
         "window": "Weeks 1-2",
-        "focus": "Stand up the Spring composition root, security chain, relational schema, and shell bootstrap before any live edge traffic is accepted.",
-        "gate": "Runtime Foundation Review"
+        "focus": "Put secure access, core data, and the product shells in place so HLDA can be shown credibly from day one.",
+        "gate": "Foundation Review"
       },
       {
         "id": "PH2",
-        "title": "Intake + State Propagation",
+        "title": "Live Data Picture",
         "window": "Weeks 3-5",
-        "focus": "Land Bluetooth intake, telemetry ingress, the mediator spine, the forward cache, and context enrichment.",
-        "gate": "Intake + State Sign-Off"
+        "focus": "Bring device telemetry, shipment updates, and context feeds into one current operational picture.",
+        "gate": "Live Data Sign-Off"
       },
       {
         "id": "PH3",
-        "title": "Decision Core",
+        "title": "Decision Support",
         "window": "Weeks 6-7",
-        "focus": "Turn mediated state into deterministic alerts, incident timelines, and explainable recommendation outputs.",
-        "gate": "Decision Core Readiness"
+        "focus": "Turn live data into alerts, incident timelines, and explainable next-step recommendations.",
+        "gate": "Decision Support Readiness"
       },
       {
         "id": "PH4",
-        "title": "Operational Vertical Slices",
+        "title": "Operational Workflows",
         "window": "Weeks 8-11",
-        "focus": "Ship the custody, cargo, mission-composition, and reporting slices that sit on top of the core runtime.",
-        "gate": "Vertical Slice Readiness"
+        "focus": "Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on.",
+        "gate": "Workflow Readiness"
       },
       {
         "id": "PH5",
-        "title": "Control Plane",
+        "title": "Launch Control",
         "window": "Weeks 12-12",
-        "focus": "Close with policy approvals, observability, feature controls, and sandbox operations for safe pilot launch.",
-        "gate": "Control Plane Go/No-Go"
+        "focus": "Close with governance, observability, and demo-safe controls that make the pilot ready to launch.",
+        "gate": "Launch Readiness Review"
       }
     ],
     "phaseSystems": [
       {
         "id": "SYS01",
         "milestoneId": "PH1",
-        "name": "Spring Boot Runtime",
-        "summary": "Bootstraps the composition root, actuator surface, profile binding, and backend exception policy.",
+        "name": "Platform Runtime",
+        "summary": "Provides the shared backend foundation that every pilot workflow relies on.",
         "owner": "Dev A"
       },
       {
         "id": "SYS02",
         "milestoneId": "PH1",
-        "name": "Identity / Tenant Boundary",
-        "summary": "Defines authentication, RBAC, tenant scoping, and actor audit identity.",
+        "name": "Secure Access Boundary",
+        "summary": "Defines secure login, role control, and audit identity across the pilot.",
         "owner": "Dev A"
       },
       {
         "id": "SYS03",
         "milestoneId": "PH1",
         "name": "Relational Storage",
-        "summary": "Establishes PostgreSQL schema, migration flywheel, and repository boundaries.",
+        "summary": "Establishes the durable system of record for assets, incidents, cargo, and audit history.",
         "owner": "Dev B"
       },
       {
         "id": "SYS04",
         "milestoneId": "PH1",
-        "name": "Operator Experience Shell + Realtime Gateway",
-        "summary": "Provides the Android and web shell surfaces used by later workflow modules.",
+        "name": "Field + Command Entry Surfaces",
+        "summary": "Provides the field and web entry points that later workflows plug into.",
         "owner": "Dev B"
       },
       {
         "id": "SYS05",
         "milestoneId": "PH2",
         "name": "Bluetooth Edge Intake",
-        "summary": "Handles BLE session state, packet decoding, and store-and-forward uplink staging.",
+        "summary": "Captures field-device data and protects it during network disruption.",
         "owner": "Dev B"
       },
       {
         "id": "SYS06",
         "milestoneId": "PH2",
         "name": "Telemetry Ingress Gateway",
-        "summary": "Normalizes external payloads into signed ingress commands through an anti-corruption layer.",
+        "summary": "Normalizes incoming device and partner data before it touches HLDA workflows.",
         "owner": "Dev A"
       },
       {
         "id": "SYS07",
         "milestoneId": "PH2",
         "name": "Mediator Spine + Forward Cache",
-        "summary": "Moves validated traffic through an outbox relay and keeps hot read models in Redis.",
+        "summary": "Keeps live state flowing and visible across the platform.",
         "owner": "Dev A + Dev B"
       },
       {
         "id": "SYS08",
         "milestoneId": "PH2",
         "name": "Context Resolver ACL",
-        "summary": "Resolves geo, route, and weather context with provider fallbacks and normalized envelopes.",
+        "summary": "Adds location, route, and weather context to live operational events.",
         "owner": "Dev A + Dev B"
       },
       {
         "id": "SYS09",
         "milestoneId": "PH3",
         "name": "Alert Policy Flywheel",
-        "summary": "Evaluates threshold and anomaly rules continuously against hot state and mediated events.",
+        "summary": "Turns live state into timely and explainable alerts.",
         "owner": "Dev A + Dev B"
       },
       {
         "id": "SYS10",
         "milestoneId": "PH3",
         "name": "Incident Mediator",
-        "summary": "Correlates signals into one case timeline and maintains lifecycle state transitions.",
+        "summary": "Builds one shared incident picture from many incoming signals.",
         "owner": "Dev A"
       },
       {
         "id": "SYS11",
         "milestoneId": "PH3",
         "name": "Scoring + Explanation Engine",
-        "summary": "Produces deterministic recommendations with visible weights, factors, and override journaling.",
+        "summary": "Produces next-step guidance with clear reasoning and override history.",
         "owner": "Dev B"
       },
       {
         "id": "SYS12",
         "milestoneId": "PH4",
         "name": "Armory Custody Ledger",
-        "summary": "Tracks checkout, returns, ammo state, movement orientation, and useful-life inputs.",
+        "summary": "Tracks custody and readiness across the armory workflow.",
         "owner": "Dev A"
       },
       {
         "id": "SYS13",
         "milestoneId": "PH4",
         "name": "Cargo Transit Updater",
-        "summary": "Reconciles shipment partner updates into cargo state changes and exception cases.",
+        "summary": "Tracks cargo movement, delays, and exception conditions.",
         "owner": "Dev B"
       },
       {
         "id": "SYS14",
         "milestoneId": "PH4",
         "name": "Mission Facade + Read Models",
-        "summary": "Builds commander-facing and operator-facing read models from shared runtime data.",
+        "summary": "Builds the commander and operator views used during missions.",
         "owner": "Dev A"
       },
       {
         "id": "SYS15",
         "milestoneId": "PH4",
         "name": "Reporting Compiler",
-        "summary": "Compiles AAR drafts, KPI rollups, and executive exports from workflow outputs.",
+        "summary": "Turns operational history into AARs, KPIs, and executive exports.",
         "owner": "Dev B"
       },
       {
         "id": "SYS16",
         "milestoneId": "PH5",
-        "name": "Control Plane + Observability",
-        "summary": "Provides approvals, feature controls, telemetry traces, health inspection, and sandbox operations.",
+        "name": "Launch Governance + Observability",
+        "summary": "Provides the governance and operational visibility required for safe pilot use.",
         "owner": "Dev A + Dev B"
       }
     ],
@@ -817,11 +817,11 @@
       {
         "id": "runtime-foundation",
         "milestoneId": "PH1",
-        "label": "Runtime Foundation",
+        "label": "Pilot Foundation",
         "checkpoint": "End of Week 2",
         "readiness": 63,
         "accent": "#b17042",
-        "objective": "Prove the composition root, tenant boundary, relational substrate, and shell bootstrap before edge integrations begin.",
+        "objective": "Prove secure access, durable data, and working product shells before live integrations begin.",
         "entryCriteria": [
           {
             "name": "Module taxonomy and build order approved",
@@ -872,11 +872,11 @@
       {
         "id": "intake-state",
         "milestoneId": "PH2",
-        "label": "Intake + State Propagation",
+        "label": "Live Data Picture",
         "checkpoint": "End of Week 5",
         "readiness": 71,
         "accent": "#d49341",
-        "objective": "Validate that edge inputs become mediated, cacheable, and context-enriched state without bypassing adapter boundaries.",
+        "objective": "Validate that field and partner inputs become one timely, trusted operational picture.",
         "entryCriteria": [
           {
             "name": "Runtime foundation checklist signed",
@@ -927,11 +927,11 @@
       {
         "id": "decision-core",
         "milestoneId": "PH3",
-        "label": "Decision Core",
+        "label": "Decision Support",
         "checkpoint": "End of Week 7",
         "readiness": 74,
         "accent": "#e55c5e",
-        "objective": "Confirm deterministic alerting, incident mediation, and explainable scoring before vertical workflows begin consuming them.",
+        "objective": "Confirm that HLDA can surface timely alerts, coherent incidents, and explainable recommendations before frontline workflows depend on them.",
         "entryCriteria": [
           {
             "name": "Ingress, cache, and context modules validated",
@@ -986,11 +986,11 @@
       {
         "id": "vertical-slices",
         "milestoneId": "PH4",
-        "label": "Operational Vertical Slices",
+        "label": "Operational Workflows",
         "checkpoint": "End of Week 11",
         "readiness": 86,
         "accent": "#ca0303",
-        "objective": "Demonstrate that custody, cargo, mission composition, and reporting modules all run on top of the same runtime and data plane.",
+        "objective": "Demonstrate that custody, cargo, mission, and reporting workflows all run as one product experience on the shared platform.",
         "entryCriteria": [
           {
             "name": "Decision core exit criteria met",
@@ -1045,11 +1045,11 @@
       {
         "id": "control-plane",
         "milestoneId": "PH5",
-        "label": "Control Plane",
+        "label": "Launch Control",
         "checkpoint": "End of Week 12",
         "readiness": 94,
         "accent": "#4b916d",
-        "objective": "Finish pilot readiness with approvals, observability, feature controls, and sandbox operations that keep launch safe.",
+        "objective": "Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.",
         "entryCriteria": [
           {
             "name": "Vertical-slice exit criteria met",
@@ -1104,11 +1104,6 @@
     ],
     "pitchKpis": [
       {
-        "label": "Transcript Coverage By Explicit Modules",
-        "baseline": "0%",
-        "target": "100%"
-      },
-      {
         "label": "Critical Alert Response Time",
         "baseline": "18 min",
         "target": "< 4 min"
@@ -1122,64 +1117,69 @@
         "label": "After-Action Report Turnaround",
         "baseline": "72 hr",
         "target": "< 12 hr"
+      },
+      {
+        "label": "Commander Visibility Into Active Incidents",
+        "baseline": "fragmented",
+        "target": "one live view"
       }
     ],
     "topRisks": [
       {
         "id": "R1",
-        "title": "Module seams drift away from the transcript promise",
-        "mitigation": "Every module now carries transcript coverage and must cite the scene it supports.",
+        "title": "Pilot scope expands faster than the proof story",
+        "mitigation": "Keep the pilot anchored on traceability, alerting, mission support, cargo visibility, and reporting; defer adjacent ideas.",
         "severity": "High",
-        "probability": 72,
-        "impact": 92
+        "probability": 66,
+        "impact": 91
       },
       {
         "id": "R2",
-        "title": "Pilot stack expands into too many moving parts for a 2-engineer team",
-        "mitigation": "Keep one modular backend, one mobile shell, and one web console until after pilot proof.",
+        "title": "External device and partner feeds arrive later than planned",
+        "mitigation": "Stand up adapters early, keep replayable demo data ready, and switch to live feeds as they stabilize.",
         "severity": "High",
-        "probability": 61,
-        "impact": 94
+        "probability": 58,
+        "impact": 89
       },
       {
         "id": "R3",
-        "title": "Executive language drifts beyond the modules that are actually staffed",
-        "mitigation": "Keep every stakeholder claim tied to an explicit module or task pack; anything without an owner stays out of the pilot scope.",
+        "title": "Adoption stalls if field and command workflows feel like separate tools",
+        "mitigation": "Keep the product story centered on one shared operational picture across field operators, commanders, and leadership.",
         "severity": "Medium",
-        "probability": 47,
-        "impact": 79
+        "probability": 44,
+        "impact": 81
       }
     ],
     "decisionAsks": [
-      "Approve the 17-module blueprint and 17 task-pack execution plan as the baseline for HLDA delivery.",
-      "Approve the pilot stack choice: shared mobile and web clients, one modular backend, PostgreSQL + PostGIS, and queue-backed workers.",
-      "Approve the scope boundary that only modules and task packs explicitly shown in this plan are in pilot scope; any new workflow claim requires its own named component and build pack."
+      "Approve the 12-week HLDA pilot focused on traceability, alerting, mission support, cargo visibility, and reporting.",
+      "Approve the pilot platform choice: shared mobile and web experiences, one modular backend, PostgreSQL + PostGIS, Redis, and governed integrations.",
+      "Approve the success metrics and launch gates so expansion is driven by measurable operational proof, not feature drift."
     ]
   },
   "modules": {
     "moduleBlueprintStats": [
       {
-        "label": "Technical Modules",
+        "label": "Platform Capabilities",
         "value": "17"
       },
       {
-        "label": "Core Runtime/Data Modules",
+        "label": "Shared Platform Modules",
         "value": "11"
       },
       {
-        "label": "Workflow Modules",
+        "label": "Operational Workflow Modules",
         "value": "4"
       },
       {
-        "label": "Planned Buffer",
-        "value": "152h"
+        "label": "Pilot Delivery Waves",
+        "value": "5"
       }
     ],
     "platformBaseline": [
       {
         "id": "PB1",
         "title": "Experience Surfaces",
-        "summary": "One Android edge shell and one web console consume the same backend contracts while keeping field Bluetooth handling on-device.",
+        "summary": "Field operators and command staff share one product story: live collection at the edge and a secure web view for leadership.",
         "stack": [
           "Kotlin + Jetpack Compose",
           "React + Vite",
@@ -1190,7 +1190,7 @@
       {
         "id": "PB2",
         "title": "Primary Runtime",
-        "summary": "One Spring Boot process hosts the composition root, internal mediators, and API composition modules for the pilot.",
+        "summary": "A single backend keeps the pilot coherent, faster to ship, and easier to govern during demonstrations and rollout.",
         "stack": [
           "Spring Boot 3",
           "Java 21",
@@ -1201,7 +1201,7 @@
       {
         "id": "PB3",
         "title": "Persistence + Cache",
-        "summary": "Durable state stays in PostgreSQL while Redis handles the forward cache and hot read models.",
+        "summary": "Canonical records live in PostgreSQL while Redis keeps active missions, incidents, and asset views responsive.",
         "stack": [
           "PostgreSQL 16",
           "Flyway",
@@ -1212,7 +1212,7 @@
       {
         "id": "PB4",
         "title": "Intake + Integration",
-        "summary": "BLE device reads, shipment partner feeds, geospatial APIs, and weather APIs enter through explicit adapter modules.",
+        "summary": "Device data, shipment updates, and environmental context enter HLDA through governed integration points.",
         "stack": [
           "Android BLE stack",
           "Spring ingress adapters",
@@ -1223,7 +1223,7 @@
       {
         "id": "PB5",
         "title": "Decision Core",
-        "summary": "HLDA recommendation logic stays deterministic through mediator, flywheel, and scoring modules instead of opaque ML infrastructure.",
+        "summary": "Recommendation logic stays deterministic, explainable, and ready for oversight instead of hiding behind opaque automation.",
         "stack": [
           "Policy tables",
           "Timeline projectors",
@@ -1234,7 +1234,7 @@
       {
         "id": "PB6",
         "title": "Control Plane",
-        "summary": "Operational safety depends on explicit approval workflows, trace visibility, auditability, and sandboxed demo controls.",
+        "summary": "Approval, audit, and observability keep the pilot safe to demo, safe to govern, and ready to expand.",
         "stack": [
           "OpenTelemetry",
           "Feature flags",
@@ -1246,33 +1246,33 @@
     "moduleWaves": [
       {
         "id": "W1",
-        "title": "Runtime Foundation",
+        "title": "Pilot Foundation",
         "window": "Weeks 1-2",
-        "summary": "Stand up the Spring runtime, security chain, relational schema, and operator shell before any live device or cargo data is accepted."
+        "summary": "Establish the secure platform foundation and operator entry points needed for a credible pilot."
       },
       {
         "id": "W2",
-        "title": "Intake + State Propagation",
+        "title": "Live Data Picture",
         "window": "Weeks 3-5",
-        "summary": "Land Bluetooth intake, telemetry ingress, event mediation, the forward cache, and external context enrichment."
+        "summary": "Bring live device, shipment, and environmental data into one current operating picture."
       },
       {
         "id": "W3",
-        "title": "Decision Core",
+        "title": "Decision Support",
         "window": "Weeks 6-7",
-        "summary": "Turn mediated events into deterministic alerts, correlated incident timelines, and explainable recommendations."
+        "summary": "Turn that operating picture into alerts, incident timelines, and explainable recommendations."
       },
       {
         "id": "W4",
-        "title": "Operational Vertical Slices",
+        "title": "Operational Workflows",
         "window": "Weeks 8-11",
-        "summary": "Ship the concrete custody, cargo, mission-composition, and reporting modules that field operators and leadership actually use."
+        "summary": "Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on."
       },
       {
         "id": "W5",
-        "title": "Control Plane",
+        "title": "Launch Control",
         "window": "Weeks 12-12",
-        "summary": "Finish with policy approvals, feature controls, observability, and sandbox operations for pilot launch."
+        "summary": "Finish with governance, observability, and safe demo controls so the platform can be piloted with confidence."
       }
     ],
     "moduleBlueprint": [
@@ -1303,9 +1303,9 @@
           "hexagonal boundary",
           "exception translator"
         ],
-        "transcriptSignals": [
-          "all automated",
-          "instantly solve problems"
+        "proofPoints": [
+          "One shared backend keeps the pilot coherent instead of stitching together isolated demos.",
+          "Operational health and configuration discipline make the platform reliable in front of customers."
         ],
         "outputs": [
           "bootable backend runtime",
@@ -1352,9 +1352,9 @@
           "tenant boundary",
           "policy enforcement point"
         ],
-        "transcriptSignals": [
-          "log in based on our credentials",
-          "fully personalized page"
+        "proofPoints": [
+          "Every user sees a role-appropriate experience from the moment they sign in.",
+          "Access control and auditability make HLDA credible for real organizations, not just demo accounts."
         ],
         "outputs": [
           "authenticated principal",
@@ -1404,9 +1404,9 @@
           "schema migration flywheel",
           "transaction boundary"
         ],
-        "transcriptSignals": [
-          "from the time a weapon is created",
-          "history of events"
+        "proofPoints": [
+          "Every asset, incident, and shipment event has a durable source of truth.",
+          "Historical reconstruction is built in for investigations, accountability, and reporting."
         ],
         "outputs": [
           "canonical rows",
@@ -1452,9 +1452,9 @@
           "realtime gateway",
           "offline queue"
         ],
-        "transcriptSignals": [
-          "HILDA application on an Android device",
-          "returns to the initial screen"
+        "proofPoints": [
+          "Field operators and command staff enter the same platform through purpose-built surfaces.",
+          "Realtime continuity keeps the experience usable when conditions change in the field."
         ],
         "outputs": [
           "mobile shell",
@@ -1502,10 +1502,9 @@
           "session manager",
           "store-and-forward"
         ],
-        "transcriptSignals": [
-          "communication is being used",
-          "temperature",
-          "shot count"
+        "proofPoints": [
+          "Field devices can feed HLDA directly instead of waiting on manual transcription.",
+          "The edge experience remains useful even when connectivity is degraded."
         ],
         "outputs": [
           "decoded device packets",
@@ -1553,10 +1552,9 @@
           "anti-corruption layer",
           "contract validator"
         ],
-        "transcriptSignals": [
-          "location tracking",
-          "sentiments",
-          "shock was detected"
+        "proofPoints": [
+          "Partner and device feeds arrive in one trusted format before they influence decisions.",
+          "Governed intake keeps bad data from contaminating operational workflows."
         ],
         "outputs": [
           "validated ingress commands",
@@ -1603,9 +1601,9 @@
           "transactional outbox",
           "replay controller"
         ],
-        "transcriptSignals": [
-          "activity points will be used collectively and simultaneously",
-          "all automated"
+        "proofPoints": [
+          "Live events can be replayed, audited, and trusted across downstream workflows.",
+          "The platform stays resilient when one consumer fails or needs to rebuild state."
         ],
         "outputs": [
           "ordered domain events",
@@ -1654,9 +1652,9 @@
           "read-through cache",
           "cache invalidator"
         ],
-        "transcriptSignals": [
-          "drill into the grid",
-          "where his team is located"
+        "proofPoints": [
+          "Command views stay fast even when operational activity is high.",
+          "Live status can be refreshed from durable truth instead of drifting into stale guesses."
         ],
         "outputs": [
           "hot read models",
@@ -1704,9 +1702,9 @@
           "context enricher",
           "provider fallback"
         ],
-        "transcriptSignals": [
-          "weather conditions and elevation",
-          "nearest location for aid and supplies"
+        "proofPoints": [
+          "Operational decisions arrive with route, weather, and support context already attached.",
+          "External provider failures degrade gracefully instead of freezing the workflow."
         ],
         "outputs": [
           "normalized context envelopes",
@@ -1754,9 +1752,9 @@
           "policy engine",
           "threshold evaluator"
         ],
-        "transcriptSignals": [
-          "receives an alert about a recent firearm discharge",
-          "60% wear"
+        "proofPoints": [
+          "HLDA surfaces timely alerts without hiding the logic behind them.",
+          "Policy changes can adapt the system without rebuilding the platform."
         ],
         "outputs": [
           "deterministic alerts",
@@ -1806,10 +1804,9 @@
           "timeline projector",
           "case state machine"
         ],
-        "transcriptSignals": [
-          "drill into that alert",
-          "history of events",
-          "movement, checkouts, and other things"
+        "proofPoints": [
+          "Operators get one incident picture instead of chasing signals across disconnected tools.",
+          "Case history stays reconstructable for review, escalation, and reporting."
         ],
         "outputs": [
           "incident timelines",
@@ -1859,9 +1856,9 @@
           "explanation builder",
           "decision journal"
         ],
-        "transcriptSignals": [
-          "prescription and prediction",
-          "non-biased statistical outcome"
+        "proofPoints": [
+          "Recommended actions are explainable enough for command review and field trust.",
+          "Human overrides are preserved as part of the decision record, not lost outside the system."
         ],
         "outputs": [
           "ranked recommendations",
@@ -1910,9 +1907,9 @@
           "command handler",
           "heuristic calculator"
         ],
-        "transcriptSignals": [
-          "all the weapons that have been checked out of the armory",
-          "life expectancy of those assets"
+        "proofPoints": [
+          "Leadership can see who has what, where it moved, and what condition it is in.",
+          "Readiness and maintenance decisions are grounded in live operational history."
         ],
         "outputs": [
           "custody ledger entries",
@@ -1963,9 +1960,9 @@
           "poller",
           "exception queue"
         ],
-        "transcriptSignals": [
-          "shipped, through transport, to the receiving location",
-          "reduce the loss of stolen weapons"
+        "proofPoints": [
+          "Shipment visibility extends beyond the armory so loss, delay, and diversion surface early.",
+          "Cargo exceptions become managed cases instead of email-chain surprises."
         ],
         "outputs": [
           "shipment state changes",
@@ -2015,9 +2012,9 @@
           "read model assembler",
           "facade"
         ],
-        "transcriptSignals": [
-          "where his team is located",
-          "potentially a medevac"
+        "proofPoints": [
+          "Command staff get a live operational picture they can act on from one screen.",
+          "Support options and readiness data are composed before the moment of decision."
         ],
         "outputs": [
           "dashboard DTOs",
@@ -2070,10 +2067,9 @@
           "batch projector",
           "template renderer"
         ],
-        "transcriptSignals": [
-          "what his AAR should be",
-          "mission efficiency",
-          "lives being saved"
+        "proofPoints": [
+          "After-action reporting stops being a manual scramble after the event.",
+          "Executive metrics reconcile to operational truth instead of slideware estimates."
         ],
         "outputs": [
           "AAR drafts",
@@ -2125,9 +2121,9 @@
           "observability hub",
           "approval workflow"
         ],
-        "transcriptSignals": [
-          "for demonstration purposes today",
-          "customize for him through process controls"
+        "proofPoints": [
+          "The pilot can be demonstrated and operated safely under explicit approval and rollback controls.",
+          "Visibility into health, audit, and sandbox state makes HLDA governable as it scales."
         ],
         "outputs": [
           "approved policy versions",
@@ -2181,16 +2177,16 @@
         "value": "12 Weeks"
       },
       {
-        "label": "Core Team Size",
-        "value": "2 Engineers"
+        "label": "Product Surfaces",
+        "value": "2 linked experiences"
       },
       {
-        "label": "Delivery Modules",
-        "value": "17 mapped to 8 runtime/control blocks"
+        "label": "Platform Building Blocks",
+        "value": "17 modules across 8 runtime/control blocks"
       },
       {
-        "label": "Execution Capacity",
-        "value": "808h Planned | 152h Reserve"
+        "label": "Launch Governance Domains",
+        "value": "3 operating disciplines"
       }
     ],
     "architectureLayers": [
@@ -2567,13 +2563,13 @@
     ],
     "workstreamMatrix": [
       {
-        "phase": "Runtime Foundation",
+        "phase": "Pilot Foundation",
         "milestoneId": "PH1",
         "window": "Weeks 1-2",
         "ownerSplit": "Dev A 80h | Dev B 72h",
         "plannedHours": 152,
         "phaseBuffer": 8,
-        "objective": "Stand up the composition root, security chain, relational substrate, and shell bootstrap before any live intake begins.",
+        "objective": "Establish secure access, durable data, and working product shells before any live intake begins.",
         "systems": [
           "Spring Composition Root",
           "Security Chain",
@@ -2586,18 +2582,18 @@
         ],
         "definitionOfDone": [
           "The runtime, schema, and shell can be exercised end to end in non-production profiles.",
-          "The technical baseline is ready for intake and mediator work."
+          "The shared platform is ready for live data and workflow work."
         ],
-        "exit": "Bootable runtime foundation with schema and shell bootstrap."
+        "exit": "Secure pilot foundation in place with working runtime, data, and entry surfaces."
       },
       {
-        "phase": "Intake + State Propagation",
+        "phase": "Live Data Picture",
         "milestoneId": "PH2",
         "window": "Weeks 3-5",
         "ownerSplit": "Dev A 120h | Dev B 104h",
         "plannedHours": 224,
         "phaseBuffer": 16,
-        "objective": "Accept edge and partner traffic through adapters, relay it through the mediator spine, and keep hot state current in the cache.",
+        "objective": "Accept field and partner traffic, keep it governed, and turn it into one timely operating picture.",
         "systems": [
           "Bluetooth Adapter",
           "Ingress ACL",
@@ -2612,16 +2608,16 @@
           "External feeds enter the platform only through adapter boundaries.",
           "Hot read state can be rebuilt from durable and mediated state."
         ],
-        "exit": "Operational intake path with mediator, cache, and context resolver."
+        "exit": "Live data path in place with trusted operational context."
       },
       {
-        "phase": "Decision Core",
+        "phase": "Decision Support",
         "milestoneId": "PH3",
         "window": "Weeks 6-7",
         "ownerSplit": "Dev A 80h | Dev B 64h",
         "plannedHours": 144,
         "phaseBuffer": 16,
-        "objective": "Lock deterministic policy evaluation, incident mediation, and scoring before operational slices begin consuming them.",
+        "objective": "Lock alerting, incident correlation, and explainable recommendations before frontline workflows begin consuming them.",
         "systems": [
           "Alert Flywheel",
           "Incident Mediator",
@@ -2636,16 +2632,16 @@
           "The same inputs always yield the same alert and score results under a fixed policy version.",
           "An operator can trace a recommendation back to its underlying signals and rules."
         ],
-        "exit": "Deterministic decision core with auditable timelines and scores."
+        "exit": "Decision support ready with auditable alerts, timelines, and recommendations."
       },
       {
-        "phase": "Operational Vertical Slices",
+        "phase": "Operational Workflows",
         "milestoneId": "PH4",
         "window": "Weeks 8-11",
         "ownerSplit": "Dev A 128h | Dev B 120h",
         "plannedHours": 248,
         "phaseBuffer": 72,
-        "objective": "Ship the custody, cargo, mission-composition, and reporting modules as concrete vertical slices on top of the shared core.",
+        "objective": "Ship the custody, cargo, mission, and reporting workflows as concrete experiences on top of the shared core.",
         "systems": [
           "Custody Ledger",
           "Cargo Updater",
@@ -2660,16 +2656,16 @@
           "Each vertical slice depends on shared module contracts rather than its own storage shortcuts.",
           "Reporting and mission read models reconcile with custody, cargo, and incident state."
         ],
-        "exit": "Operational vertical slices running end to end on the shared runtime."
+        "exit": "Operational workflows running end to end on the shared platform."
       },
       {
-        "phase": "Control Plane",
+        "phase": "Launch Control",
         "milestoneId": "PH5",
         "window": "Weeks 12-12",
         "ownerSplit": "Dev A 20h | Dev B 20h",
         "plannedHours": 40,
         "phaseBuffer": 40,
-        "objective": "Finish with explicit approval workflows, feature controls, sandbox safety, and observability for pilot launch.",
+        "objective": "Finish with approvals, sandbox safety, and observability that make the pilot safe to launch.",
         "systems": [
           "Policy Approval",
           "Sandbox Ops",
@@ -2684,7 +2680,7 @@
           "No privileged mutation path bypasses approval and audit capture.",
           "Operations can inspect health, traces, and sandbox state before launch."
         ],
-        "exit": "Control plane ready for safe demo and pilot operation."
+        "exit": "Launch controls ready for safe demo and pilot operation."
       }
     ],
     "architectureControls": [

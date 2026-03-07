@@ -1,6 +1,22 @@
 import { useMemo, useState } from 'react'
 import { usePresentationData } from '../context/AppContext'
 
+function getReadinessLabel(score) {
+  if (score >= 85) {
+    return 'Strong'
+  }
+
+  if (score >= 70) {
+    return 'Advancing'
+  }
+
+  if (score >= 60) {
+    return 'Building'
+  }
+
+  return 'Emerging'
+}
+
 function ReleaseGatesPage() {
   const {
     pitch: { buildMilestones, releaseGates }
@@ -21,12 +37,12 @@ function ReleaseGatesPage() {
       <section className="overview-block">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Phase Readiness</p>
-            <h1>HLDA Milestone Readiness Center</h1>
+            <p className="eyebrow">Launch Readiness</p>
+            <h1>HLDA Pilot Readiness Center</h1>
           </div>
           <p>
-            Readiness is tracked for every wave of the rewritten module plan, with measurable entry
-            and exit criteria at each gate.
+            Each wave is tied to measurable proof that HLDA is ready for the next demo, pilot
+            milestone, or executive review.
           </p>
         </div>
         <div className="gate-progress-strip">
@@ -34,7 +50,7 @@ function ReleaseGatesPage() {
             <div key={item.id} className="gate-progress-item">
               <header>
                 <p>{item.label}</p>
-                <span>{item.readiness}%</span>
+                <span>{getReadinessLabel(item.readiness)}</span>
               </header>
               <div className="gate-progress-track">
                 <span style={{ width: `${item.readiness}%`, '--stage-accent': item.accent }} />
@@ -61,7 +77,7 @@ function ReleaseGatesPage() {
               </p>
               <h3>{item.label}</h3>
               <span>
-                {item.checkpoint} - {item.readiness}% ready
+                {item.checkpoint} - {getReadinessLabel(item.readiness)}
               </span>
             </button>
           ))}
@@ -69,7 +85,7 @@ function ReleaseGatesPage() {
 
         <article className="stage-detail">
           <header>
-            <p className="eyebrow">Milestone Gate</p>
+            <p className="eyebrow">Pilot Readiness Snapshot</p>
             <h2>{stage.label}</h2>
             <p className="stage-link-meta">
               Linked milestone: {stageMilestone?.title} ({stageMilestone?.window})
@@ -86,8 +102,8 @@ function ReleaseGatesPage() {
               }}
               aria-label={`${stage.label} readiness ${stage.readiness} percent`}
             >
-              <span>{stage.readiness}%</span>
-              <small>Readiness</small>
+              <span>{getReadinessLabel(stage.readiness)}</span>
+              <small>Pilot proof</small>
             </div>
 
             <div className="quality-grid">
@@ -105,14 +121,14 @@ function ReleaseGatesPage() {
 
           <div className="criteria-grid">
             <section>
-              <h3>Entry Criteria</h3>
+              <h3>Proof Already In Place</h3>
               <ul>
                 {stage.entryCriteria.map((criterion) => (
                   <li key={criterion.name}>
                     <span className={criterion.done ? 'dot-ok' : 'dot-pending'} aria-hidden="true" />
                     <span>{criterion.name}</span>
                     <span className="criterion-status">
-                      {criterion.done ? 'Complete' : 'Pending'}
+                      {criterion.done ? 'Ready' : 'Still landing'}
                     </span>
                   </li>
                 ))}
@@ -120,14 +136,14 @@ function ReleaseGatesPage() {
             </section>
 
             <section>
-              <h3>Exit Criteria</h3>
+              <h3>Proof Still To Land</h3>
               <ul>
                 {stage.exitCriteria.map((criterion) => (
                   <li key={criterion.name}>
                     <span className={criterion.done ? 'dot-ok' : 'dot-pending'} aria-hidden="true" />
                     <span>{criterion.name}</span>
                     <span className="criterion-status">
-                      {criterion.done ? 'Complete' : 'Pending'}
+                      {criterion.done ? 'Ready' : 'Still landing'}
                     </span>
                   </li>
                 ))}

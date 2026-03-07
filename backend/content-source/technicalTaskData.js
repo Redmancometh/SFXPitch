@@ -3,43 +3,43 @@ import { moduleBlueprint } from './moduleBlueprintData.js'
 export const buildMilestones = [
   {
     id: 'PH1',
-    title: 'Runtime Foundation',
+    title: 'Pilot Foundation',
     window: 'Weeks 1-2',
     focus:
-      'Stand up the Spring composition root, security chain, relational schema, and shell bootstrap before any live edge traffic is accepted.',
-    gate: 'Runtime Foundation Review'
+      'Put secure access, core data, and the product shells in place so HLDA can be shown credibly from day one.',
+    gate: 'Foundation Review'
   },
   {
     id: 'PH2',
-    title: 'Intake + State Propagation',
+    title: 'Live Data Picture',
     window: 'Weeks 3-5',
     focus:
-      'Land Bluetooth intake, telemetry ingress, the mediator spine, the forward cache, and context enrichment.',
-    gate: 'Intake + State Sign-Off'
+      'Bring device telemetry, shipment updates, and context feeds into one current operational picture.',
+    gate: 'Live Data Sign-Off'
   },
   {
     id: 'PH3',
-    title: 'Decision Core',
+    title: 'Decision Support',
     window: 'Weeks 6-7',
     focus:
-      'Turn mediated state into deterministic alerts, incident timelines, and explainable recommendation outputs.',
-    gate: 'Decision Core Readiness'
+      'Turn live data into alerts, incident timelines, and explainable next-step recommendations.',
+    gate: 'Decision Support Readiness'
   },
   {
     id: 'PH4',
-    title: 'Operational Vertical Slices',
+    title: 'Operational Workflows',
     window: 'Weeks 8-11',
     focus:
-      'Ship the custody, cargo, mission-composition, and reporting slices that sit on top of the core runtime.',
-    gate: 'Vertical Slice Readiness'
+      'Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on.',
+    gate: 'Workflow Readiness'
   },
   {
     id: 'PH5',
-    title: 'Control Plane',
+    title: 'Launch Control',
     window: 'Weeks 12-12',
     focus:
-      'Close with policy approvals, observability, feature controls, and sandbox operations for safe pilot launch.',
-    gate: 'Control Plane Go/No-Go'
+      'Close with governance, observability, and demo-safe controls that make the pilot ready to launch.',
+    gate: 'Launch Readiness Review'
   }
 ]
 
@@ -47,113 +47,113 @@ export const phaseSystems = [
   {
     id: 'SYS01',
     milestoneId: 'PH1',
-    name: 'Spring Boot Runtime',
-    summary: 'Bootstraps the composition root, actuator surface, profile binding, and backend exception policy.',
+    name: 'Platform Runtime',
+    summary: 'Provides the shared backend foundation that every pilot workflow relies on.',
     owner: 'Dev A'
   },
   {
     id: 'SYS02',
     milestoneId: 'PH1',
-    name: 'Identity / Tenant Boundary',
-    summary: 'Defines authentication, RBAC, tenant scoping, and actor audit identity.',
+    name: 'Secure Access Boundary',
+    summary: 'Defines secure login, role control, and audit identity across the pilot.',
     owner: 'Dev A'
   },
   {
     id: 'SYS03',
     milestoneId: 'PH1',
     name: 'Relational Storage',
-    summary: 'Establishes PostgreSQL schema, migration flywheel, and repository boundaries.',
+    summary: 'Establishes the durable system of record for assets, incidents, cargo, and audit history.',
     owner: 'Dev B'
   },
   {
     id: 'SYS04',
     milestoneId: 'PH1',
-    name: 'Operator Experience Shell + Realtime Gateway',
-    summary: 'Provides the Android and web shell surfaces used by later workflow modules.',
+    name: 'Field + Command Entry Surfaces',
+    summary: 'Provides the field and web entry points that later workflows plug into.',
     owner: 'Dev B'
   },
   {
     id: 'SYS05',
     milestoneId: 'PH2',
     name: 'Bluetooth Edge Intake',
-    summary: 'Handles BLE session state, packet decoding, and store-and-forward uplink staging.',
+    summary: 'Captures field-device data and protects it during network disruption.',
     owner: 'Dev B'
   },
   {
     id: 'SYS06',
     milestoneId: 'PH2',
     name: 'Telemetry Ingress Gateway',
-    summary: 'Normalizes external payloads into signed ingress commands through an anti-corruption layer.',
+    summary: 'Normalizes incoming device and partner data before it touches HLDA workflows.',
     owner: 'Dev A'
   },
   {
     id: 'SYS07',
     milestoneId: 'PH2',
     name: 'Mediator Spine + Forward Cache',
-    summary: 'Moves validated traffic through an outbox relay and keeps hot read models in Redis.',
+    summary: 'Keeps live state flowing and visible across the platform.',
     owner: 'Dev A + Dev B'
   },
   {
     id: 'SYS08',
     milestoneId: 'PH2',
     name: 'Context Resolver ACL',
-    summary: 'Resolves geo, route, and weather context with provider fallbacks and normalized envelopes.',
+    summary: 'Adds location, route, and weather context to live operational events.',
     owner: 'Dev A + Dev B'
   },
   {
     id: 'SYS09',
     milestoneId: 'PH3',
     name: 'Alert Policy Flywheel',
-    summary: 'Evaluates threshold and anomaly rules continuously against hot state and mediated events.',
+    summary: 'Turns live state into timely and explainable alerts.',
     owner: 'Dev A + Dev B'
   },
   {
     id: 'SYS10',
     milestoneId: 'PH3',
     name: 'Incident Mediator',
-    summary: 'Correlates signals into one case timeline and maintains lifecycle state transitions.',
+    summary: 'Builds one shared incident picture from many incoming signals.',
     owner: 'Dev A'
   },
   {
     id: 'SYS11',
     milestoneId: 'PH3',
     name: 'Scoring + Explanation Engine',
-    summary: 'Produces deterministic recommendations with visible weights, factors, and override journaling.',
+    summary: 'Produces next-step guidance with clear reasoning and override history.',
     owner: 'Dev B'
   },
   {
     id: 'SYS12',
     milestoneId: 'PH4',
     name: 'Armory Custody Ledger',
-    summary: 'Tracks checkout, returns, ammo state, movement orientation, and useful-life inputs.',
+    summary: 'Tracks custody and readiness across the armory workflow.',
     owner: 'Dev A'
   },
   {
     id: 'SYS13',
     milestoneId: 'PH4',
     name: 'Cargo Transit Updater',
-    summary: 'Reconciles shipment partner updates into cargo state changes and exception cases.',
+    summary: 'Tracks cargo movement, delays, and exception conditions.',
     owner: 'Dev B'
   },
   {
     id: 'SYS14',
     milestoneId: 'PH4',
     name: 'Mission Facade + Read Models',
-    summary: 'Builds commander-facing and operator-facing read models from shared runtime data.',
+    summary: 'Builds the commander and operator views used during missions.',
     owner: 'Dev A'
   },
   {
     id: 'SYS15',
     milestoneId: 'PH4',
     name: 'Reporting Compiler',
-    summary: 'Compiles AAR drafts, KPI rollups, and executive exports from workflow outputs.',
+    summary: 'Turns operational history into AARs, KPIs, and executive exports.',
     owner: 'Dev B'
   },
   {
     id: 'SYS16',
     milestoneId: 'PH5',
-    name: 'Control Plane + Observability',
-    summary: 'Provides approvals, feature controls, telemetry traces, health inspection, and sandbox operations.',
+    name: 'Launch Governance + Observability',
+    summary: 'Provides the governance and operational visibility required for safe pilot use.',
     owner: 'Dev A + Dev B'
   }
 ]
@@ -650,12 +650,12 @@ export const releaseGates = [
   {
     id: 'runtime-foundation',
     milestoneId: 'PH1',
-    label: 'Runtime Foundation',
+    label: 'Pilot Foundation',
     checkpoint: 'End of Week 2',
     readiness: 63,
     accent: '#b17042',
     objective:
-      'Prove the composition root, tenant boundary, relational substrate, and shell bootstrap before edge integrations begin.',
+      'Prove secure access, durable data, and working product shells before live integrations begin.',
     entryCriteria: [
       { name: 'Module taxonomy and build order approved', done: true },
       { name: 'Environment profile strategy defined', done: true },
@@ -676,12 +676,12 @@ export const releaseGates = [
   {
     id: 'intake-state',
     milestoneId: 'PH2',
-    label: 'Intake + State Propagation',
+    label: 'Live Data Picture',
     checkpoint: 'End of Week 5',
     readiness: 71,
     accent: '#d49341',
     objective:
-      'Validate that edge inputs become mediated, cacheable, and context-enriched state without bypassing adapter boundaries.',
+      'Validate that field and partner inputs become one timely, trusted operational picture.',
     entryCriteria: [
       { name: 'Runtime foundation checklist signed', done: false },
       { name: 'Schema contracts for edge and shipment payloads approved', done: true },
@@ -702,12 +702,12 @@ export const releaseGates = [
   {
     id: 'decision-core',
     milestoneId: 'PH3',
-    label: 'Decision Core',
+    label: 'Decision Support',
     checkpoint: 'End of Week 7',
     readiness: 74,
     accent: '#e55c5e',
     objective:
-      'Confirm deterministic alerting, incident mediation, and explainable scoring before vertical workflows begin consuming them.',
+      'Confirm that HLDA can surface timely alerts, coherent incidents, and explainable recommendations before frontline workflows depend on them.',
     entryCriteria: [
       { name: 'Ingress, cache, and context modules validated', done: true },
       { name: 'Policy versioning model locked', done: true },
@@ -729,12 +729,12 @@ export const releaseGates = [
   {
     id: 'vertical-slices',
     milestoneId: 'PH4',
-    label: 'Operational Vertical Slices',
+    label: 'Operational Workflows',
     checkpoint: 'End of Week 11',
     readiness: 86,
     accent: '#ca0303',
     objective:
-      'Demonstrate that custody, cargo, mission composition, and reporting modules all run on top of the same runtime and data plane.',
+      'Demonstrate that custody, cargo, mission, and reporting workflows all run as one product experience on the shared platform.',
     entryCriteria: [
       { name: 'Decision core exit criteria met', done: false },
       { name: 'Vertical-slice module ownership assigned', done: true },
@@ -756,12 +756,12 @@ export const releaseGates = [
   {
     id: 'control-plane',
     milestoneId: 'PH5',
-    label: 'Control Plane',
+    label: 'Launch Control',
     checkpoint: 'End of Week 12',
     readiness: 94,
     accent: '#4b916d',
     objective:
-      'Finish pilot readiness with approvals, observability, feature controls, and sandbox operations that keep launch safe.',
+      'Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.',
     entryCriteria: [
       { name: 'Vertical-slice exit criteria met', done: false },
       { name: 'OpenTelemetry instrumentation baseline complete', done: true },

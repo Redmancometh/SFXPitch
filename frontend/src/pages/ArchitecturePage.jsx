@@ -63,15 +63,15 @@ function ArchitecturePage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">Implementation Architecture</p>
+        <p className="eyebrow">Platform View</p>
         <h1>
-          HLDA Target System Design
-          <span>System Diagram Under The Module Blueprint</span>
+          HLDA Platform Blueprint
+          <span>The operating model behind the product story</span>
         </h1>
         <p className="hero-copy">
-          This is the system-level diagram that supports the module plan. Use it to validate where
-          each transcript-derived module lives, how runtime hand-offs work, and which control
-          boundaries cannot be skipped.
+          This diagram shows how field devices, decision support, operational workflows, and
+          executive reporting connect into one platform. Use it to confirm the pitch rests on a
+          coherent system, not disconnected screens.
         </p>
       </section>
 
@@ -86,10 +86,10 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Module Crosswalk</h2>
+          <h2>Capability Crosswalk</h2>
           <p>
-            This is the bridge from the runtime diagram back to the module blueprint. Each runtime
-            block lists the module IDs that actually live there.
+            Each platform block below shows the modules that make that customer-facing capability
+            real.
           </p>
         </div>
         <div className="module-baseline-grid">
@@ -99,16 +99,14 @@ function ArchitecturePage() {
               <h3>{group.title}</h3>
               <div className="module-dependency-row">
                 {group.modules.map((module) => (
-                  <span key={module.id}>
-                    {module.id} - {module.title}
-                  </span>
+                  <span key={module.id}>{module.title}</span>
                 ))}
               </div>
             </article>
           ))}
         </div>
         <Link className="arch-inline-link" to="/modules">
-          Open Full Module Blueprint
+          Open Capability Blueprint
         </Link>
       </section>
 
@@ -116,8 +114,8 @@ function ArchitecturePage() {
         <div className="board-header">
           <h2>System Interaction Diagram</h2>
           <p>
-            Visual map of HLDA layers and control planes. Select any node to inspect implementation
-            detail.
+            Visual map of HLDA platform layers. Select any node to inspect the role it plays in the
+            product and pilot.
           </p>
         </div>
         <div className="arch-diagram-shell">
@@ -219,7 +217,7 @@ function ArchitecturePage() {
           </div>
 
           <article className="arch-node-detail">
-            <p className="eyebrow">Component Detail</p>
+            <p className="eyebrow">Selected Platform Block</p>
             <h3>{selectedNode.title}</h3>
             <p>{selectedNode.description}</p>
 
@@ -260,7 +258,7 @@ function ArchitecturePage() {
       <section className="overview-block">
         <div className="board-header">
           <h2>Runtime Flow Diagram</h2>
-          <p>Click any stage to inspect hand-offs, controls, and service-level expectations.</p>
+          <p>Click any stage to inspect how data becomes alerts, actions, and reporting inside HLDA.</p>
         </div>
 
         <div className="runtime-diagram-shell">
@@ -332,8 +330,8 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Phase Workstream Matrix</h2>
-          <p>Architecture execution aligned to the 12-week delivery model.</p>
+          <h2>Pilot Rollout Matrix</h2>
+          <p>Platform delivery aligned to the 12-week pilot story.</p>
         </div>
         <div className="arch-workstream-grid">
           {workstreamMatrix.map((phase) => (
@@ -342,23 +340,20 @@ function ArchitecturePage() {
                 <h3>{phase.phase}</h3>
                 <span>{phase.window}</span>
               </header>
-              <p className="arch-workstream-meta">
-                {phase.ownerSplit} | {phase.plannedHours}h planned | {phase.phaseBuffer}h buffer
-              </p>
               <p className="arch-workstream-objective">{phase.objective}</p>
-              <p className="arch-workstream-label">Module Tracks</p>
+              <p className="arch-workstream-label">Capability Tracks</p>
               <ul>
                 {phase.systems.map((system) => (
                   <li key={system}>{system}</li>
                 ))}
               </ul>
-              <p className="arch-workstream-label">Deliverables</p>
+              <p className="arch-workstream-label">What Ships</p>
               <ul className="arch-deliverable-list">
                 {phase.deliverables.map((deliverable) => (
                   <li key={deliverable}>{deliverable}</li>
                 ))}
               </ul>
-              <p className="arch-workstream-label">Definition Of Done</p>
+              <p className="arch-workstream-label">Success Test</p>
               <ul className="arch-dod-list">
                 {phase.definitionOfDone.map((item) => (
                   <li key={item}>{item}</li>
@@ -388,8 +383,8 @@ function ArchitecturePage() {
 
       <section className="pack-card">
         <header>
-          <p className="eyebrow">Architecture Decisions</p>
-          <h2>Decisions Required To Execute</h2>
+          <p className="eyebrow">Platform Decisions</p>
+          <h2>Decisions That Keep The Pilot Credible</h2>
         </header>
         <ol className="decision-list">
           {architectureDecisions.map((decision) => (
