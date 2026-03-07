@@ -22,6 +22,50 @@ const SLIDE_TONES = {
   decision: 'red'
 }
 
+function getSlideLayoutClass(kind) {
+  if (kind === 'problem') {
+    return 'pitch-content-layout pitch-content-layout-problem'
+  }
+
+  if (kind === 'platform') {
+    return 'pitch-content-layout pitch-content-layout-platform'
+  }
+
+  if (kind === 'workflow') {
+    return 'pitch-content-layout pitch-content-layout-workflow'
+  }
+
+  return 'pitch-content-layout'
+}
+
+function getCardGridClass(kind) {
+  if (kind === 'problem') {
+    return 'pitch-card-grid pitch-card-grid-problem'
+  }
+
+  if (kind === 'platform') {
+    return 'pitch-card-grid pitch-card-grid-platform'
+  }
+
+  if (kind === 'workflow') {
+    return 'pitch-card-grid pitch-card-grid-workflow'
+  }
+
+  if (kind === 'trust') {
+    return 'pitch-card-grid pitch-card-grid-wide pitch-card-grid-trust'
+  }
+
+  if (kind === 'proof') {
+    return 'pitch-card-grid pitch-card-grid-wide pitch-card-grid-proof'
+  }
+
+  if (kind === 'value') {
+    return 'pitch-card-grid pitch-card-grid-wide pitch-card-grid-value'
+  }
+
+  return 'pitch-card-grid'
+}
+
 function renderCards(cards, tone, className = 'pitch-card-grid') {
   return (
     <div className={className}>
@@ -145,11 +189,13 @@ function ExecutivePitchPage() {
           >
             {executivePitchSlides.map((slide, index) => {
               const tone = SLIDE_TONES[slide.kind] || 'steel'
+              const contentLayoutClass = getSlideLayoutClass(slide.kind)
+              const cardGridClass = getCardGridClass(slide.kind)
 
               return (
                 <section
                   key={slide.id}
-                  className={`pitch-slide pitch-slide-${slide.kind}`}
+                  className={`pitch-slide pitch-slide-${slide.kind} pitch-slide-tone-${tone}`}
                   aria-hidden={index !== activeIndex}
                 >
                   <div className={`pitch-slide-panel pitch-slide-panel-${tone}`}>
@@ -205,12 +251,12 @@ function ExecutivePitchPage() {
                     ) : null}
 
                     {slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow' ? (
-                      <div className="pitch-content-layout">
+                      <div className={contentLayoutClass}>
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>
                           <p className="pitch-summary">{slide.summary}</p>
                         </div>
-                        {renderCards(slide.cards, tone)}
+                        {renderCards(slide.cards, tone, cardGridClass)}
                       </div>
                     ) : null}
 
@@ -249,7 +295,7 @@ function ExecutivePitchPage() {
                           <h2>{slide.title}</h2>
                           <p className="pitch-summary">{slide.summary}</p>
                         </div>
-                        {renderCards(slide.cards, tone, 'pitch-card-grid pitch-card-grid-wide')}
+                        {renderCards(slide.cards, tone, cardGridClass)}
                       </div>
                     ) : null}
 

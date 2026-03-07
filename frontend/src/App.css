@@ -22,6 +22,14 @@
   isolation: isolate;
 }
 
+.shell-pitch-mode {
+  padding: clamp(0.36rem, 1vw, 0.88rem);
+}
+
+.shell-pitch-mode .app-main {
+  min-height: calc(100vh - 0.72rem);
+}
+
 .app-shell::before,
 .app-shell::after {
   content: '';
@@ -3059,6 +3067,10 @@
 @media (max-width: 700px) {
   .app-shell {
     padding: 0.72rem;
+  }
+
+  .shell-pitch-mode {
+    padding: 0.46rem;
   }
 
   .top-nav {

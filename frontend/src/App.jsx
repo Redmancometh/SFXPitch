@@ -54,9 +54,16 @@ function SecureShell({ previewMode = false }) {
   const { navItems } = pitch
   const location = useLocation()
   const hideTopNav = location.pathname === '/pitch'
+  const shellClassName = [
+    'app-shell',
+    previewMode ? 'shell-preview-mode' : null,
+    hideTopNav ? 'shell-pitch-mode' : null
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <div className={previewMode ? 'app-shell shell-preview-mode' : 'app-shell'}>
+    <div className={shellClassName}>
       {!hideTopNav ? (
         <header className="top-nav">
           <div className="brand-block">
