@@ -149,58 +149,84 @@
         "id": "platform",
         "kind": "platform",
         "step": "04",
-        "kicker": "Our Solution",
-        "title": "One platform from field device to command view.",
-        "summary": "HLDA turns device intake, workflows, and reporting into one system that stays understandable and usable instead of a pile of stitched-together features.",
+        "kicker": "Our HLDA Build",
+        "title": "Our version keeps HLDA coherent from day one.",
+        "summary": "The difference is not just the feature list. Our build keeps device intake, workflows, reporting, and release controls on one foundation instead of turning HLDA into a collection of disconnected contractor pieces.",
         "cards": [
           {
-            "title": "High Availability",
-            "text": "The platform is designed so the core operating picture remains usable and dependable instead of collapsing into manual workarounds."
+            "title": "Shared Backend",
+            "text": "Our build keeps HLDA on one backend so data, workflows, and reporting stay aligned instead of drifting into separate subsystems."
           },
           {
-            "title": "Redundancy",
-            "text": "Critical paths, records, and supporting services are not treated as single fragile points."
+            "title": "Single Source Record",
+            "text": "Custody, cargo, incidents, and reporting all point back to the same record, which keeps the system explainable under stress."
           },
           {
-            "title": "Data Reliability",
-            "text": "Custody, cargo, incidents, and reporting all tie back to the same source record instead of separate systems disagreeing with each other."
+            "title": "Reliability Built In",
+            "text": "Critical paths, health visibility, and safe rollback are designed in early instead of getting bolted on when the system starts to wobble."
           },
           {
-            "title": "Built To Grow",
-            "text": "The system is laid out cleanly enough that later phases and the first market release can be added without tearing up the core of the system."
+            "title": "Clean Release Path",
+            "text": "The system is laid out cleanly enough that phase one can move into first release without tearing up the core of the build."
           }
         ]
       },
       {
-        "id": "signal-flow",
+        "id": "operational-picture",
         "kind": "workflow",
         "step": "05",
-        "kicker": "From Signal To Decision",
-        "title": "HLDA turns raw field signals into decisions leadership can trust.",
-        "summary": "The point is not to collect more raw events. It is to validate them, reconcile them, and turn them into one current operational picture that can drive immediate action.",
+        "kicker": "One Operational Picture",
+        "title": "Field, command, and leadership stay on the same live picture.",
+        "summary": "Our version of HLDA keeps device intake, workflows, and leadership visibility tied to one operational picture, so the organization is not fighting different versions of the truth.",
         "cards": [
           {
-            "title": "Field Signal",
-            "text": "Bluetooth devices, mobile users, and partner feeds send custody changes, movement updates, health status, and event signals into one intake path."
+            "title": "Field Inputs",
+            "text": "Bluetooth devices, mobile users, and partner feeds all feed the same intake layer instead of spinning up separate data paths."
           },
           {
-            "title": "Validation + Reconciliation",
-            "text": "HLDA checks the signal, aligns it to the right asset or mission context, and filters out the noise that would otherwise confuse operators."
+            "title": "Shared Live Record",
+            "text": "Signals are validated and reconciled into one current record for asset state, cargo movement, incidents, and mission context."
           },
           {
-            "title": "Operational Picture",
-            "text": "The system updates one live record for custody, cargo, incidents, and mission state so teams are not operating from conflicting versions."
+            "title": "Command View",
+            "text": "Command users see current status, active exceptions, and the context needed to act without waiting for a separate reconciliation step."
           },
           {
-            "title": "Immediate Action",
-            "text": "Alerts, workflow updates, and leadership reporting fall out of that same record instead of being rebuilt later from scattered notes."
+            "title": "Leadership View",
+            "text": "Leadership sees the same record surfaced at a higher level, which means briefs and decisions are grounded in the live state of the system."
+          }
+        ]
+      },
+      {
+        "id": "asset-journey",
+        "kind": "workflow",
+        "step": "06",
+        "kicker": "Asset Journey",
+        "title": "One asset can be followed from custody to incident to report.",
+        "summary": "Our HLDA build does not lose continuity when an asset changes hands, moves locations, or becomes part of an incident. The history stays intact.",
+        "cards": [
+          {
+            "title": "Custody",
+            "text": "The record starts with who had the asset, where it was assigned, and what its current readiness state was."
+          },
+          {
+            "title": "Transit",
+            "text": "Movement, transfer, and location changes stay attached to that same record instead of falling into a side channel."
+          },
+          {
+            "title": "Exception Or Incident",
+            "text": "If something goes wrong, alerts, actions, and the timeline all attach to the asset history already in progress."
+          },
+          {
+            "title": "Report",
+            "text": "After-action reporting comes from the same record, so leadership does not get a secondhand reconstruction of what happened."
           }
         ]
       },
       {
         "id": "executive-reporting",
         "kind": "proof",
-        "step": "06",
+        "step": "07",
         "kicker": "Executive Reporting",
         "title": "Executive reporting without manual reconstruction.",
         "summary": "Leadership should not have to wait for someone to reconcile five systems after the fact. When the underlying record is clean, the report is already there.",
@@ -226,45 +252,41 @@
       {
         "id": "scope",
         "kind": "timeline",
-        "step": "07",
-        "kicker": "Path To First Release",
-        "title": "The first 12 weeks establish the core without overbuilding.",
-        "summary": "Phase one establishes the foundation, the live data path, and the core workflows so HLDA can move into a first market release on a clean base instead of a rushed rewrite.",
+        "step": "08",
+        "kicker": "Week 12 To Month 6",
+        "title": "Phase one gives our HLDA build a real path into first release.",
+        "summary": "The first 12 weeks put the backbone in place. The months after that are about hardening, widening coverage, and taking the same system into first market release without a reset.",
         "milestones": [
           {
-            "title": "Foundation",
-            "detail": "Secure access, core data model, and field + command entry surfaces."
+            "title": "Week 12",
+            "detail": "Core system in place: secure access, live intake, shared record, core workflows, and reporting running on one foundation."
           },
           {
-            "title": "Live Data",
-            "detail": "Bluetooth intake, clean ingest, live status cache, and context enrichment."
+            "title": "Month 4",
+            "detail": "Hardening and edge handling: degraded connectivity behavior, integration cleanup, and reliability tightening under real usage patterns."
           },
           {
-            "title": "Decision Support",
-            "detail": "Alerting, case timelines, and explainable next-step recommendations."
+            "title": "Month 5",
+            "detail": "Broader operational readiness: deeper reporting, final workflow coverage, and release controls tightened for customer use."
           },
           {
-            "title": "Workflows",
-            "detail": "Custody, cargo, mission, and reporting delivered on the shared platform."
-          },
-          {
-            "title": "Release Readiness",
-            "detail": "Controls, rollback, observability, and safe release handling."
+            "title": "Month 6",
+            "detail": "First market release on the same core build, with no need to throw away phase one and start over."
           }
         ],
         "aside": {
-          "title": "Why This Scope Works",
+          "title": "Why Our Path Works",
           "items": [
-            "It proves the hardest reliability problems first.",
-            "It keeps the first 12 weeks small enough to deliver cleanly.",
-            "It reduces the risk of wasting time on a first build that has to be reworked later."
+            "Phase one proves the hard system seams first.",
+            "The same foundation carries forward into release.",
+            "It avoids the classic contractor pattern of a strong demo followed by a rebuild."
           ]
         }
       },
       {
         "id": "control",
         "kind": "trust",
-        "step": "08",
+        "step": "09",
         "kicker": "Security And Control",
         "title": "Security is part of the build, not a clean-up phase.",
         "summary": "PSG would approach HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and system controls built in from the start.",
@@ -290,7 +312,7 @@
       {
         "id": "delivery",
         "kind": "proof",
-        "step": "09",
+        "step": "10",
         "kicker": "Why PSG",
         "title": "PSG has already done the kind of work HLDA requires.",
         "summary": "PSG is a small team, but the work is direct and accountable. The same people designing HLDA are the ones building it, supporting it, and carrying responsibility for whether it stays stable in real use.",
@@ -316,7 +338,7 @@
       {
         "id": "value",
         "kind": "value",
-        "step": "10",
+        "step": "11",
         "kicker": "What SFX Tactical Gets",
         "title": "What SFX Tactical gets by having PSG carry HLDA into first market release.",
         "summary": "The result is not just an early build. It is a solid base built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting time on a weak first release.",
@@ -342,7 +364,7 @@
       {
         "id": "decision",
         "kind": "decision",
-        "step": "11",
+        "step": "12",
         "kicker": "Decision",
         "title": "HLDA has a practical path from concept to first market release with PSG.",
         "summary": "Start with the 12-week core build, keep the system coherent, and carry it forward on the same foundation into release."
