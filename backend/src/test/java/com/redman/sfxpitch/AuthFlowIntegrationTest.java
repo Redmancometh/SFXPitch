@@ -54,7 +54,9 @@ class AuthFlowIntegrationTest {
 
         mockMvc.perform(get("/api/presentation/content").session(session))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.pitch.navItems[0].label").value("Overview"))
+                .andExpect(jsonPath("$.pitch.navItems[0].label").value("Pitch"))
+                .andExpect(jsonPath("$.pitch.navItems[0].to").value("/pitch"))
+                .andExpect(jsonPath("$.pitch.executivePitchSlides[0].id").value("hero"))
                 .andExpect(jsonPath("$.modules.moduleBlueprint[0].id").value("M01"));
     }
 }

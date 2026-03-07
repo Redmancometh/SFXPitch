@@ -9,15 +9,14 @@ function OverviewPage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">SFx Tactical Pitch</p>
+        <p className="eyebrow">Supplemental Site</p>
         <h1>
-          HLDA Pilot Pitch
-          <span>Operational Value, Delivery Plan, and Launch Readiness</span>
+          HLDA Detail Site
+          <span>Use this after the main pitch when the room wants specifics</span>
         </h1>
         <p className="hero-copy">
-          HLDA brings asset traceability, live alerting, mission support, cargo visibility, and
-          executive reporting into one operating picture. This deck shows why it matters, what the
-          pilot includes, and how it can be delivered on a credible 12-week plan.
+          This detail site lets you inspect the modules, milestones, schedule, readiness,
+          architecture, and summary behind the HLDA MVP.
         </p>
       </section>
 
@@ -32,11 +31,8 @@ function OverviewPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>How To Read This Pitch</h2>
-          <p>
-            Start with the product capabilities, then use the remaining pages to validate delivery,
-            readiness, platform design, and business outcomes.
-          </p>
+          <h2>What This Site Covers</h2>
+          <p>Start with any section below when the room wants detail beyond the main pitch.</p>
         </div>
         <div className="overview-pillar-grid">
           {overviewPillars.map((pillar) => (
@@ -55,10 +51,10 @@ function OverviewPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Pilot Delivery Plan</h2>
+          <h2>MVP Milestones</h2>
           <p>
-            Click any wave to see what comes online and how the team stages the pilot without
-            breaking credibility on scope discipline or launch readiness.
+            Click any milestone to see what gets built in that window and how the MVP is staged
+            across the 12 weeks.
           </p>
         </div>
         <div className="milestone-rail">
@@ -73,7 +69,7 @@ function OverviewPage() {
               <h3>{milestone.title}</h3>
               <p>{milestone.focus}</p>
               <span className="gate-tag">{milestone.gate}</span>
-              <span className="chip-cta">Open Delivery Story</span>
+              <span className="chip-cta">Open Milestone</span>
             </Link>
           ))}
         </div>

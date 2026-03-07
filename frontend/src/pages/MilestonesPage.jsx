@@ -3,8 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import { usePresentationData } from '../context/AppContext'
 
 const priorityLabel = {
-  P0: 'Mission Critical',
-  P1: 'High Value'
+  P0: 'Critical',
+  P1: 'High'
 }
 
 const priorityClass = {
@@ -57,12 +57,11 @@ function MilestonesPage() {
       <section className="board-wrap">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Pilot Rollout</p>
-            <h1>HLDA Delivery Story</h1>
+            <p className="eyebrow">Milestones</p>
+            <h1>HLDA Milestones</h1>
           </div>
           <p>
-            Select a phase to see how HLDA moves from platform foundation to live data, decision
-            support, operational workflows, and launch readiness.
+            Select a milestone to see the systems and deliverables that land in that window.
           </p>
         </div>
 
@@ -78,7 +77,7 @@ function MilestonesPage() {
             >
               <h2>{milestone.title}</h2>
               <p>{milestone.window}</p>
-              <small>Open phase details</small>
+              <small>Open milestone</small>
             </button>
           ))}
         </section>
@@ -132,30 +131,30 @@ function MilestonesPage() {
 
           {selectedCard ? (
             <article className="package-focus">
-              <p className="eyebrow">Selected Rollout Track</p>
+              <p className="eyebrow">Selected Item</p>
               <h3>{selectedCard.title}</h3>
               <p>{selectedCard.objective}</p>
 
-              <p className="card-subhead">Approach</p>
+              <p className="card-subhead">Pattern</p>
               <div className="arch-chip-row">
                 <span>{selectedCard.pattern}</span>
               </div>
 
-              <p className="card-subhead">Capabilities Advanced</p>
+              <p className="card-subhead">Modules</p>
               <div className="module-dependency-row">
                 {selectedCard.moduleIds.map((moduleId) => (
                   <span key={moduleId}>{moduleLookup[moduleId]?.title ?? moduleId}</span>
                 ))}
               </div>
 
-              <p className="card-subhead">Pilot Proof</p>
+              <p className="card-subhead">What It Includes</p>
               <ul className="task-checklist">
                 {selectedCard.checklist.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
 
-              <p className="card-subhead">Success Test</p>
+              <p className="card-subhead">Done When</p>
               <ul className="dod-list">
                 {selectedCard.definitionOfDone.map((outcome) => (
                   <li key={outcome}>{outcome}</li>

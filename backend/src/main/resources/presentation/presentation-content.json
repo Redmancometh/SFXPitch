@@ -2,41 +2,272 @@
   "pitch": {
     "navItems": [
       {
-        "to": "/",
+        "to": "/pitch",
+        "label": "Pitch"
+      },
+      {
+        "to": "/overview",
         "label": "Overview"
       },
       {
         "to": "/modules",
-        "label": "Capability Blueprint"
+        "label": "Modules"
       },
       {
         "to": "/milestones",
-        "label": "Delivery Plan"
+        "label": "Milestones"
       },
       {
         "to": "/gantt",
-        "label": "Pilot Timeline"
+        "label": "Schedule"
       },
       {
         "to": "/release-gates",
-        "label": "Launch Readiness"
+        "label": "Readiness"
       },
       {
         "to": "/architecture",
-        "label": "Platform View"
+        "label": "Architecture"
       },
       {
         "to": "/pitch-pack",
-        "label": "Business Case"
+        "label": "Summary"
+      }
+    ],
+    "executivePitchSlides": [
+      {
+        "id": "hero",
+        "kind": "hero",
+        "step": "01",
+        "kicker": "Executive Overview",
+        "title": "HLDA Platform",
+        "headline": "One controlled operating picture for custody, cargo, incidents, and reporting.",
+        "summary": "HLDA replaces fragmented status checks, manual reconstruction, and disconnected portals with one secure platform leadership can actually operate from.",
+        "stats": [
+          {
+            "label": "MVP Window",
+            "value": "12 Weeks"
+          },
+          {
+            "label": "Core Workflows",
+            "value": "4"
+          },
+          {
+            "label": "User Surfaces",
+            "value": "2"
+          },
+          {
+            "label": "Backend Baseline",
+            "value": "1 Spring runtime"
+          }
+        ]
+      },
+      {
+        "id": "problem",
+        "kind": "problem",
+        "step": "02",
+        "kicker": "The Gap",
+        "title": "Status is fragmented. Response is slower than it should be.",
+        "summary": "Today the operating picture is split across calls, spreadsheets, partner portals, and disconnected systems, which means teams spend time reconciling status before they can act on it.",
+        "cards": [
+          {
+            "title": "Custody And Readiness",
+            "text": "Current holder, readiness, and maintenance history are hard to reconstruct quickly when the room needs answers now."
+          },
+          {
+            "title": "Cargo And Movement",
+            "text": "Shipment status lives in partner updates and manual follow-up, which makes delays and exceptions harder to manage."
+          },
+          {
+            "title": "Incidents And Reporting",
+            "text": "Teams rebuild the story after the fact instead of working from one current operational picture."
+          }
+        ]
+      },
+      {
+        "id": "platform",
+        "kind": "platform",
+        "step": "03",
+        "kicker": "The Platform",
+        "title": "One system. Field to command.",
+        "summary": "HLDA turns live inputs into one current operating picture with workflow execution, decision support, and leadership reporting built on the same foundation.",
+        "cards": [
+          {
+            "title": "Live Intake",
+            "text": "Bluetooth/device feeds, partner feeds, and governed ingress boundaries."
+          },
+          {
+            "title": "Decision Layer",
+            "text": "Alerts, incident timelines, and explainable recommendations built on the same data plane."
+          },
+          {
+            "title": "Operational Workflows",
+            "text": "Armory, cargo, mission, and reporting workflows delivered as one product."
+          },
+          {
+            "title": "Leadership View",
+            "text": "AARs, exports, and status views that roll up from system history instead of manual assembly."
+          }
+        ]
+      },
+      {
+        "id": "workflows",
+        "kind": "workflow",
+        "step": "04",
+        "kicker": "Core Workflows",
+        "title": "Built around the work, not the database.",
+        "summary": "The MVP is anchored on the workflows that matter most to the first release instead of spreading effort across speculative edge cases.",
+        "cards": [
+          {
+            "title": "Armory Readiness",
+            "text": "Track custody, condition, useful-life signals, and readiness without stitching together separate records."
+          },
+          {
+            "title": "Cargo Transit",
+            "text": "Follow movement, delays, discrepancies, and exceptions through one current cargo state."
+          },
+          {
+            "title": "Incident Response",
+            "text": "Turn live signals into alerts, cases, and timelines that can be understood and acted on fast."
+          },
+          {
+            "title": "Leadership Reporting",
+            "text": "Generate after-action reporting and rollups from captured system history."
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "kind": "timeline",
+        "step": "05",
+        "kicker": "MVP Scope",
+        "title": "The MVP is tightly scoped.",
+        "summary": "The first release proves the foundation, the live data path, and the core workflows without pretending the MVP has to solve every future integration on day one.",
+        "milestones": [
+          {
+            "title": "Foundation",
+            "detail": "Secure access, core data model, and field + command entry surfaces."
+          },
+          {
+            "title": "Live Data",
+            "detail": "Bluetooth intake, governed ingress, current-state cache, and context enrichment."
+          },
+          {
+            "title": "Decision Support",
+            "detail": "Alerting, case timelines, and explainable next-step recommendations."
+          },
+          {
+            "title": "Workflows",
+            "detail": "Custody, cargo, mission, and reporting delivered on the shared platform."
+          },
+          {
+            "title": "MVP Readiness",
+            "detail": "Controls, rollback, observability, and release-safe operations."
+          }
+        ],
+        "aside": {
+          "title": "Why This Scope Works",
+          "items": [
+            "It proves the hardest integration and workflow seams first.",
+            "It keeps the first release small enough to deliver cleanly.",
+            "It leaves a reusable foundation for later expansion."
+          ]
+        }
+      },
+      {
+        "id": "control",
+        "kind": "trust",
+        "step": "06",
+        "kicker": "Control",
+        "title": "Controlled by design.",
+        "summary": "The platform is built so access, decisions, and operational changes can be explained, approved, and audited from the first release forward.",
+        "cards": [
+          {
+            "title": "Access Boundaries",
+            "text": "Authenticated sessions, role-scoped permissions, and explicit API boundaries."
+          },
+          {
+            "title": "Audit Trail",
+            "text": "Policy changes, overrides, and workflow mutations are captured instead of disappearing into manual processes."
+          },
+          {
+            "title": "Release Safety",
+            "text": "Sandbox operations, rollback controls, and demo-safe handling are part of the MVP instead of an afterthought."
+          },
+          {
+            "title": "Operational Visibility",
+            "text": "Health, traces, and queue visibility are built in so the system can be trusted when it is shown live."
+          }
+        ]
+      },
+      {
+        "id": "delivery",
+        "kind": "proof",
+        "step": "07",
+        "kicker": "Delivery",
+        "title": "Credible in 12 weeks.",
+        "summary": "The delivery sequence lands visible progress at each step instead of hiding value until the end of the build.",
+        "cards": [
+          {
+            "title": "One Shared Backend",
+            "text": "A single Spring runtime keeps the MVP coherent instead of splitting it into disconnected demos."
+          },
+          {
+            "title": "Reusable Data Plane",
+            "text": "PostgreSQL, Redis, and governed ingress are reused across every workflow instead of rebuilt per feature."
+          },
+          {
+            "title": "Milestones Match Dependencies",
+            "text": "Foundation comes first, then live data, then decision support, then the workflow surfaces that depend on them."
+          },
+          {
+            "title": "Readiness Is Included",
+            "text": "Observability, approvals, and rollback are in scope for the MVP, not deferred to a later clean-up phase."
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "kind": "value",
+        "step": "08",
+        "kicker": "Leadership Value",
+        "title": "What leadership gets from the MVP.",
+        "summary": "The result is not just more visibility. It is better operational control, less manual reconciliation, and a grounded basis for expand or no-expand decisions.",
+        "cards": [
+          {
+            "title": "One Current Picture",
+            "text": "Custody, cargo, incidents, and reporting can be reviewed in one place instead of across separate systems."
+          },
+          {
+            "title": "Less Manual Reconstruction",
+            "text": "Teams spend less time rebuilding status and more time acting on it."
+          },
+          {
+            "title": "A Foundation To Extend",
+            "text": "The architecture is modular enough to add later workflows without rebuilding the base system."
+          },
+          {
+            "title": "A Real Expand / No-Expand Decision",
+            "text": "Leadership gets evidence from a working MVP instead of debating abstract requirements."
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "kind": "decision",
+        "step": "09",
+        "kicker": "Decision",
+        "title": "Approve the MVP. Use the detail site for the deep dive.",
+        "summary": "The main pitch should stay simple. The supplemental detail site carries the module, milestone, schedule, and architecture depth when the room wants to go deeper."
       }
     ],
     "overviewStats": [
       {
-        "label": "Pilot Window",
+        "label": "MVP Window",
         "value": "12 Weeks"
       },
       {
-        "label": "Core Operational Workflows",
+        "label": "Core Workflows",
         "value": "4"
       },
       {
@@ -51,43 +282,43 @@
     "overviewPillars": [
       {
         "id": "OP1",
-        "title": "Capability Blueprint",
-        "summary": "See how HLDA turns field telemetry, cargo visibility, incident response, and reporting into one product story.",
+        "title": "Modules",
+        "summary": "See the major system modules, what each one does, and the stack behind each one.",
         "to": "/modules",
         "accent": "#0088cb"
       },
       {
         "id": "OP2",
-        "title": "Delivery Plan",
-        "summary": "See the rollout path that takes HLDA from platform foundation to pilot launch.",
+        "title": "Milestones",
+        "summary": "See the build broken into concrete milestones, systems, and deliverables.",
         "to": "/milestones",
         "accent": "#ed1c24"
       },
       {
         "id": "OP3",
-        "title": "Pilot Timeline",
-        "summary": "Track what ships each week and how the plan stays inside the 12-week pilot window.",
+        "title": "Schedule",
+        "summary": "Track when each major deliverable lands across the 12-week MVP.",
         "to": "/gantt",
         "accent": "#ffcb05"
       },
       {
         "id": "OP4",
-        "title": "Launch Readiness",
-        "summary": "See the proof points required before each wave advances to demo or pilot use.",
+        "title": "Readiness",
+        "summary": "See what has to be done before each milestone is considered complete.",
         "to": "/release-gates",
         "accent": "#a5a9a6"
       },
       {
         "id": "OP5",
-        "title": "Platform View",
-        "summary": "Inspect the platform design that keeps field devices, command workflows, and reporting aligned.",
+        "title": "Architecture",
+        "summary": "Inspect the system architecture, runtime flow, and major design decisions.",
         "to": "/architecture",
         "accent": "#879da9"
       },
       {
         "id": "OP6",
-        "title": "Business Case",
-        "summary": "Review the outcome targets, delivery risks, and decisions required to move forward.",
+        "title": "Summary",
+        "summary": "Read the short version: what HLDA is, what the MVP includes, key risks, and the decision required.",
         "to": "/pitch-pack",
         "accent": "#bfccd4"
       }
@@ -95,38 +326,38 @@
     "buildMilestones": [
       {
         "id": "PH1",
-        "title": "Pilot Foundation",
+        "title": "Foundation",
         "window": "Weeks 1-2",
-        "focus": "Put secure access, core data, and the product shells in place so HLDA can be shown credibly from day one.",
-        "gate": "Foundation Review"
+        "focus": "Put secure access, core data, and the product shells in place so the MVP has a real foundation.",
+        "gate": "Foundation Complete"
       },
       {
         "id": "PH2",
-        "title": "Live Data Picture",
+        "title": "Live Data",
         "window": "Weeks 3-5",
-        "focus": "Bring device telemetry, shipment updates, and context feeds into one current operational picture.",
-        "gate": "Live Data Sign-Off"
+        "focus": "Bring device telemetry, shipment updates, and context feeds into one current operational view.",
+        "gate": "Live Data Review"
       },
       {
         "id": "PH3",
         "title": "Decision Support",
         "window": "Weeks 6-7",
         "focus": "Turn live data into alerts, incident timelines, and explainable next-step recommendations.",
-        "gate": "Decision Support Readiness"
+        "gate": "Decision Support Review"
       },
       {
         "id": "PH4",
-        "title": "Operational Workflows",
+        "title": "Workflows",
         "window": "Weeks 8-11",
         "focus": "Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on.",
-        "gate": "Workflow Readiness"
+        "gate": "Workflow Review"
       },
       {
         "id": "PH5",
-        "title": "Launch Control",
+        "title": "MVP Readiness",
         "window": "Weeks 12-12",
-        "focus": "Close with governance, observability, and demo-safe controls that make the pilot ready to launch.",
-        "gate": "Launch Readiness Review"
+        "focus": "Finish with the controls, observability, and rollback paths that make the MVP safe to run.",
+        "gate": "Final Readiness Review"
       }
     ],
     "phaseSystems": [
@@ -134,14 +365,14 @@
         "id": "SYS01",
         "milestoneId": "PH1",
         "name": "Platform Runtime",
-        "summary": "Provides the shared backend foundation that every pilot workflow relies on.",
+        "summary": "Provides the shared backend foundation that every MVP workflow relies on.",
         "owner": "Dev A"
       },
       {
         "id": "SYS02",
         "milestoneId": "PH1",
         "name": "Secure Access Boundary",
-        "summary": "Defines secure login, role control, and audit identity across the pilot.",
+        "summary": "Defines secure login, role control, and audit identity across the MVP.",
         "owner": "Dev A"
       },
       {
@@ -238,8 +469,8 @@
       {
         "id": "SYS16",
         "milestoneId": "PH5",
-        "name": "Launch Governance + Observability",
-        "summary": "Provides the governance and operational visibility required for safe pilot use.",
+        "name": "Controls + Observability",
+        "summary": "Provides the controls and operational visibility required for safe MVP use.",
         "owner": "Dev A + Dev B"
       }
     ],
@@ -262,7 +493,7 @@
           "Register the internal service ports that later modules will plug into."
         ],
         "definitionOfDone": [
-          "The backend boots in local, demo, and pilot profiles.",
+          "The backend boots in local, demo, and MVP profiles.",
           "Every downstream module can register through one composition root.",
           "Health and readiness endpoints expose runtime state without leaking secrets."
         ],
@@ -639,16 +870,16 @@
         "moduleIds": [
           "M17"
         ],
-        "objective": "Finish the pilot with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
+        "objective": "Finish the MVP with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
         "checklist": [
           "Install policy approval, versioning, and rollback controls.",
           "Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.",
-          "Expose sandbox-load and sandbox-reset actions that do not mutate pilot data."
+          "Expose sandbox-load and sandbox-reset actions that do not mutate MVP data."
         ],
         "definitionOfDone": [
           "No policy mutation bypasses approval and audit capture.",
-          "Operational health can be inspected before a demo or pilot run.",
-          "Sandbox resets do not touch pilot data or historical audit records."
+          "Operational health can be inspected before a demo or MVP run.",
+          "Sandbox resets do not touch MVP data or historical audit records."
         ],
         "plannedHours": 40
       }
@@ -817,7 +1048,7 @@
       {
         "id": "runtime-foundation",
         "milestoneId": "PH1",
-        "label": "Pilot Foundation",
+        "label": "Foundation",
         "checkpoint": "End of Week 2",
         "readiness": 63,
         "accent": "#0088cb",
@@ -872,7 +1103,7 @@
       {
         "id": "intake-state",
         "milestoneId": "PH2",
-        "label": "Live Data Picture",
+        "label": "Live Data",
         "checkpoint": "End of Week 5",
         "readiness": 71,
         "accent": "#879da9",
@@ -986,7 +1217,7 @@
       {
         "id": "vertical-slices",
         "milestoneId": "PH4",
-        "label": "Operational Workflows",
+        "label": "Workflows",
         "checkpoint": "End of Week 11",
         "readiness": 86,
         "accent": "#ed1c24",
@@ -997,7 +1228,7 @@
             "done": false
           },
           {
-            "name": "Vertical-slice module ownership assigned",
+            "name": "Workflow module ownership assigned",
             "done": true
           },
           {
@@ -1019,7 +1250,7 @@
             "done": false
           },
           {
-            "name": "Vertical-slice KPI pack is operational",
+            "name": "Reporting rollups and exports run end to end",
             "done": true
           }
         ],
@@ -1045,11 +1276,11 @@
       {
         "id": "control-plane",
         "milestoneId": "PH5",
-        "label": "Launch Control",
+        "label": "MVP Readiness",
         "checkpoint": "End of Week 12",
         "readiness": 94,
         "accent": "#a5a9a6",
-        "objective": "Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.",
+        "objective": "Finish with the controls, visibility, and sandbox protections required for a safe MVP.",
         "entryCriteria": [
           {
             "name": "Vertical-slice exit criteria met",
@@ -1102,40 +1333,67 @@
         ]
       }
     ],
-    "pitchKpis": [
+    "executiveSummaryCards": [
       {
-        "label": "Critical Alert Response Time",
-        "baseline": "18 min",
-        "target": "< 4 min"
+        "id": "ES1",
+        "title": "What HLDA Is",
+        "summary": "HLDA is one system for asset traceability, live alerts, cargo status, mission support, and reporting."
       },
       {
-        "label": "End-To-End Asset Traceability",
-        "baseline": "43%",
-        "target": "95%"
+        "id": "ES2",
+        "title": "What The MVP Includes",
+        "summary": "The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build."
       },
       {
-        "label": "After-Action Report Turnaround",
-        "baseline": "72 hr",
-        "target": "< 12 hr"
+        "id": "ES3",
+        "title": "Why This Matters",
+        "summary": "Today those workflows are split across calls, spreadsheets, and separate tools. HLDA puts them in one controlled system."
+      }
+    ],
+    "executiveSummarySections": [
+      {
+        "id": "scope",
+        "title": "MVP Scope",
+        "items": [
+          "Secure login and access control for the web console and field-facing flows.",
+          "Bluetooth/device intake, partner-feed intake, and a governed ingress layer.",
+          "Incident handling, cargo tracking, custody tracking, mission views, and reporting.",
+          "Operational controls, observability, and rollback paths for safe demos and MVP usage."
+        ]
       },
       {
-        "label": "Commander Visibility Into Active Incidents",
-        "baseline": "fragmented",
-        "target": "one live view"
+        "id": "proof",
+        "title": "What The MVP Is Meant To Prove",
+        "items": [
+          "A single platform can replace fragmented traceability and status workflows.",
+          "Field data and partner updates can produce one current operational picture.",
+          "Alerts, incident timelines, and recommendations can be explained and audited.",
+          "Reporting can be generated from system history instead of manual reconstruction."
+        ]
+      },
+      {
+        "id": "result",
+        "title": "What Leadership Gets After 12 Weeks",
+        "items": [
+          "A working MVP that demonstrates the core HLDA workflows end to end.",
+          "A modular architecture that can be extended without redoing the foundation.",
+          "A concrete basis for deciding whether to expand beyond the MVP.",
+          "A clearer picture of integration risk, adoption risk, and the next release scope."
+        ]
       }
     ],
     "topRisks": [
       {
         "id": "R1",
-        "title": "Pilot scope expands faster than the proof story",
-        "mitigation": "Keep the pilot anchored on traceability, alerting, mission support, cargo visibility, and reporting; defer adjacent ideas.",
+        "title": "Scope grows before the first release is proven",
+        "mitigation": "Keep the MVP anchored on traceability, alerting, mission support, cargo visibility, and reporting. Defer adjacent ideas.",
         "severity": "High",
         "probability": 66,
         "impact": 91
       },
       {
         "id": "R2",
-        "title": "External device and partner feeds arrive later than planned",
+        "title": "Device and partner integrations slip",
         "mitigation": "Stand up adapters early, keep replayable demo data ready, and switch to live feeds as they stabilize.",
         "severity": "High",
         "probability": 58,
@@ -1143,17 +1401,17 @@
       },
       {
         "id": "R3",
-        "title": "Adoption stalls if field and command workflows feel like separate tools",
-        "mitigation": "Keep the product story centered on one shared operational picture across field operators, commanders, and leadership.",
+        "title": "Users experience separate tools instead of one workflow",
+        "mitigation": "Keep the product centered on one shared operational picture across field operators, commanders, and leadership.",
         "severity": "Medium",
         "probability": 44,
         "impact": 81
       }
     ],
     "decisionAsks": [
-      "Approve the 12-week HLDA pilot focused on traceability, alerting, mission support, cargo visibility, and reporting.",
-      "Approve the pilot platform choice: shared mobile and web experiences, one modular backend, PostgreSQL + PostGIS, Redis, and governed integrations.",
-      "Approve the success metrics and launch gates so expansion is driven by measurable operational proof, not feature drift."
+      "Approve the 12-week HLDA MVP and its initial scope.",
+      "Approve the platform approach: mobile and web clients, one Spring Boot backend, PostgreSQL + PostGIS, Redis, and governed integrations.",
+      "Approve the milestone plan and the conditions for expanding beyond the MVP."
     ]
   },
   "modules": {
@@ -1171,7 +1429,7 @@
         "value": "4"
       },
       {
-        "label": "Pilot Delivery Waves",
+        "label": "MVP Delivery Waves",
         "value": "5"
       }
     ],
@@ -1190,7 +1448,7 @@
       {
         "id": "PB2",
         "title": "Primary Runtime",
-        "summary": "A single backend keeps the pilot coherent, faster to ship, and easier to govern during demonstrations and rollout.",
+        "summary": "A single backend keeps the MVP coherent, faster to ship, and easier to govern during demonstrations and rollout.",
         "stack": [
           "Spring Boot 3",
           "Java 21",
@@ -1234,7 +1492,7 @@
       {
         "id": "PB6",
         "title": "Control Plane",
-        "summary": "Approval, audit, and observability keep the pilot safe to demo, safe to govern, and ready to expand.",
+        "summary": "Approval, audit, and observability keep the MVP safe to demo, safe to govern, and ready to expand.",
         "stack": [
           "OpenTelemetry",
           "Feature flags",
@@ -1246,13 +1504,13 @@
     "moduleWaves": [
       {
         "id": "W1",
-        "title": "Pilot Foundation",
+        "title": "Foundation",
         "window": "Weeks 1-2",
-        "summary": "Establish the secure platform foundation and operator entry points needed for a credible pilot."
+        "summary": "Establish the secure platform foundation and entry points needed for the MVP."
       },
       {
         "id": "W2",
-        "title": "Live Data Picture",
+        "title": "Live Data",
         "window": "Weeks 3-5",
         "summary": "Bring live device, shipment, and environmental data into one current operating picture."
       },
@@ -1264,15 +1522,15 @@
       },
       {
         "id": "W4",
-        "title": "Operational Workflows",
+        "title": "Workflows",
         "window": "Weeks 8-11",
         "summary": "Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on."
       },
       {
         "id": "W5",
-        "title": "Launch Control",
+        "title": "MVP Readiness",
         "window": "Weeks 12-12",
-        "summary": "Finish with governance, observability, and safe demo controls so the platform can be piloted with confidence."
+        "summary": "Finish with controls, observability, and safe-demo protections so the platform can be released with confidence."
       }
     ],
     "moduleBlueprint": [
@@ -1304,7 +1562,7 @@
           "exception translator"
         ],
         "proofPoints": [
-          "One shared backend keeps the pilot coherent instead of stitching together isolated demos.",
+          "One shared backend keeps the MVP coherent instead of stitching together isolated demos.",
           "Operational health and configuration discipline make the platform reliable in front of customers."
         ],
         "outputs": [
@@ -1320,7 +1578,7 @@
           "global exception mapping and actuator exposure"
         ],
         "definitionOfDone": [
-          "The backend boots cleanly in local, demo, and pilot profiles.",
+          "The backend boots cleanly in local, demo, and MVP profiles.",
           "Every downstream module can register through one composition root.",
           "Health and readiness endpoints expose runtime status without leaking secrets."
         ]
@@ -2103,7 +2361,7 @@
         "hours": 40,
         "implementationLane": "Ops Control Plane",
         "architectureNodeId": "observability",
-        "function": "Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe pilot operations.",
+        "function": "Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe MVP operations.",
         "techStack": [
           "OpenTelemetry",
           "feature flags",
@@ -2122,7 +2380,7 @@
           "approval workflow"
         ],
         "proofPoints": [
-          "The pilot can be demonstrated and operated safely under explicit approval and rollback controls.",
+          "The MVP can be demonstrated and operated safely under explicit approval and rollback controls.",
           "Visibility into health, audit, and sandbox state makes HLDA governable as it scales."
         ],
         "outputs": [
@@ -2145,8 +2403,8 @@
         ],
         "definitionOfDone": [
           "No policy mutation bypasses approval and audit capture.",
-          "Operational health can be inspected before a stakeholder demo or pilot run.",
-          "Demo resets do not mutate pilot data or persistent audit history."
+          "Operational health can be inspected before a stakeholder demo or MVP run.",
+          "Demo resets do not mutate MVP data or persistent audit history."
         ]
       }
     ],
@@ -2185,7 +2443,7 @@
         "value": "17 modules across 8 runtime/control blocks"
       },
       {
-        "label": "Launch Governance Domains",
+        "label": "Control Areas",
         "value": "3 operating disciplines"
       }
     ],
@@ -2406,7 +2664,7 @@
         "x": 84,
         "y": 62,
         "accent": "#d1d4d1",
-        "description": "Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe pilot execution.",
+        "description": "Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe MVP execution.",
         "responsibilities": [
           "Distributed traces and health checks",
           "Policy approval and rollback controls",
@@ -2417,7 +2675,7 @@
           "Approval console",
           "Sandbox controls"
         ],
-        "kpi": "99.5% pilot availability"
+        "kpi": "99.5% MVP availability"
       }
     ],
     "architectureDiagramEdges": [
@@ -2563,7 +2821,7 @@
     ],
     "workstreamMatrix": [
       {
-        "phase": "Pilot Foundation",
+        "phase": "Foundation",
         "milestoneId": "PH1",
         "window": "Weeks 1-2",
         "ownerSplit": "Dev A 80h | Dev B 72h",
@@ -2584,10 +2842,10 @@
           "The runtime, schema, and shell can be exercised end to end in non-production profiles.",
           "The shared platform is ready for live data and workflow work."
         ],
-        "exit": "Secure pilot foundation in place with working runtime, data, and entry surfaces."
+        "exit": "Secure MVP foundation in place with working runtime, data, and entry surfaces."
       },
       {
-        "phase": "Live Data Picture",
+        "phase": "Live Data",
         "milestoneId": "PH2",
         "window": "Weeks 3-5",
         "ownerSplit": "Dev A 120h | Dev B 104h",
@@ -2635,7 +2893,7 @@
         "exit": "Decision support ready with auditable alerts, timelines, and recommendations."
       },
       {
-        "phase": "Operational Workflows",
+        "phase": "Workflows",
         "milestoneId": "PH4",
         "window": "Weeks 8-11",
         "ownerSplit": "Dev A 128h | Dev B 120h",
@@ -2659,13 +2917,13 @@
         "exit": "Operational workflows running end to end on the shared platform."
       },
       {
-        "phase": "Launch Control",
+        "phase": "MVP Readiness",
         "milestoneId": "PH5",
         "window": "Weeks 12-12",
         "ownerSplit": "Dev A 20h | Dev B 20h",
         "plannedHours": 40,
         "phaseBuffer": 40,
-        "objective": "Finish with approvals, sandbox safety, and observability that make the pilot safe to launch.",
+        "objective": "Finish with approvals, sandbox safety, and observability that make the MVP safe to release.",
         "systems": [
           "Policy Approval",
           "Sandbox Ops",
@@ -2680,7 +2938,7 @@
           "No privileged mutation path bypasses approval and audit capture.",
           "Operations can inspect health, traces, and sandbox state before launch."
         ],
-        "exit": "Launch controls ready for safe demo and pilot operation."
+        "exit": "Controls and monitoring are ready for a safe MVP run."
       }
     ],
     "architectureControls": [
@@ -2705,7 +2963,7 @@
         "items": [
           "Distributed traces from BLE intake through report compilation.",
           "Health dashboards for cache, replay, queue, and sandbox state.",
-          "Alerting mapped to control-plane approval and pilot support workflows."
+          "Alerting mapped to control-plane approval and MVP support workflows."
         ]
       }
     ],

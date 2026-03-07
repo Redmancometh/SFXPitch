@@ -3,18 +3,18 @@ import { usePresentationData } from '../context/AppContext'
 
 function getReadinessLabel(score) {
   if (score >= 85) {
-    return 'Strong'
+    return 'Ready'
   }
 
   if (score >= 70) {
-    return 'Advancing'
+    return 'Mostly Ready'
   }
 
   if (score >= 60) {
-    return 'Building'
+    return 'In Progress'
   }
 
-  return 'Emerging'
+  return 'Early'
 }
 
 function ReleaseGatesPage() {
@@ -37,12 +37,11 @@ function ReleaseGatesPage() {
       <section className="overview-block">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Launch Readiness</p>
-            <h1>HLDA Pilot Readiness Center</h1>
+            <p className="eyebrow">Readiness</p>
+            <h1>HLDA Readiness</h1>
           </div>
           <p>
-            Each wave is tied to measurable proof that HLDA is ready for the next demo, pilot
-            milestone, or executive review.
+            Each milestone has a clear list of what has to be true before the next one starts.
           </p>
         </div>
         <div className="gate-progress-strip">
@@ -85,7 +84,7 @@ function ReleaseGatesPage() {
 
         <article className="stage-detail">
           <header>
-            <p className="eyebrow">Pilot Readiness Snapshot</p>
+            <p className="eyebrow">Selected Criteria</p>
             <h2>{stage.label}</h2>
             <p className="stage-link-meta">
               Linked milestone: {stageMilestone?.title} ({stageMilestone?.window})
@@ -103,7 +102,7 @@ function ReleaseGatesPage() {
               aria-label={`${stage.label} readiness ${stage.readiness} percent`}
             >
               <span>{getReadinessLabel(stage.readiness)}</span>
-              <small>Pilot proof</small>
+              <small>Completion</small>
             </div>
 
             <div className="quality-grid">
@@ -121,14 +120,14 @@ function ReleaseGatesPage() {
 
           <div className="criteria-grid">
             <section>
-              <h3>Proof Already In Place</h3>
+              <h3>Done</h3>
               <ul>
                 {stage.entryCriteria.map((criterion) => (
                   <li key={criterion.name}>
                     <span className={criterion.done ? 'dot-ok' : 'dot-pending'} aria-hidden="true" />
                     <span>{criterion.name}</span>
                     <span className="criterion-status">
-                      {criterion.done ? 'Ready' : 'Still landing'}
+                      {criterion.done ? 'Done' : 'Open'}
                     </span>
                   </li>
                 ))}
@@ -136,14 +135,14 @@ function ReleaseGatesPage() {
             </section>
 
             <section>
-              <h3>Proof Still To Land</h3>
+              <h3>Still Open</h3>
               <ul>
                 {stage.exitCriteria.map((criterion) => (
                   <li key={criterion.name}>
                     <span className={criterion.done ? 'dot-ok' : 'dot-pending'} aria-hidden="true" />
                     <span>{criterion.name}</span>
                     <span className="criterion-status">
-                      {criterion.done ? 'Ready' : 'Still landing'}
+                      {criterion.done ? 'Done' : 'Open'}
                     </span>
                   </li>
                 ))}

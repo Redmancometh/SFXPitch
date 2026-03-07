@@ -30,12 +30,11 @@ function GanttPage() {
       <section className="overview-block">
         <div className="board-header">
           <div>
-            <p className="eyebrow">Pilot Timeline</p>
-            <h1>HLDA 12-Week Pilot Timeline</h1>
+            <p className="eyebrow">Schedule</p>
+            <h1>HLDA 12-Week Schedule</h1>
           </div>
           <p>
-            Select any timeline bar to see how the pilot lands on the calendar and which readiness
-            checkpoint it supports.
+            Select any item to see when it lands on the calendar and which milestone it supports.
           </p>
         </div>
       </section>
@@ -88,12 +87,12 @@ function GanttPage() {
 
         {selectedTask ? (
           <article className="gantt-focus-panel">
-            <p className="eyebrow">Timeline Focus</p>
+            <p className="eyebrow">Selected Item</p>
             <h3>{selectedTask.task}</h3>
             <p>{selectedMilestone?.focus}</p>
             <div className="gantt-focus-grid">
               <div>
-                <span>Delivery Wave</span>
+                <span>Milestone</span>
                 <strong>{selectedMilestone?.title}</strong>
               </div>
               <div>
@@ -101,7 +100,7 @@ function GanttPage() {
                 <strong>{selectedMilestone?.window}</strong>
               </div>
               <div>
-                <span>Checkpoint</span>
+                <span>Readiness Check</span>
                 <strong>{selectedMilestone?.gate}</strong>
               </div>
             </div>

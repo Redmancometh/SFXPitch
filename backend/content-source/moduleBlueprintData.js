@@ -2,7 +2,7 @@ export const moduleBlueprintStats = [
   { label: 'Platform Capabilities', value: '17' },
   { label: 'Shared Platform Modules', value: '11' },
   { label: 'Operational Workflow Modules', value: '4' },
-  { label: 'Pilot Delivery Waves', value: '5' }
+  { label: 'MVP Delivery Waves', value: '5' }
 ]
 
 export const platformBaseline = [
@@ -17,7 +17,7 @@ export const platformBaseline = [
     id: 'PB2',
     title: 'Primary Runtime',
     summary:
-      'A single backend keeps the pilot coherent, faster to ship, and easier to govern during demonstrations and rollout.',
+      'A single backend keeps the MVP coherent, faster to ship, and easier to govern during demonstrations and rollout.',
     stack: ['Spring Boot 3', 'Java 21', 'Gradle', 'Spring MVC + SSE']
   },
   {
@@ -45,7 +45,7 @@ export const platformBaseline = [
     id: 'PB6',
     title: 'Control Plane',
     summary:
-      'Approval, audit, and observability keep the pilot safe to demo, safe to govern, and ready to expand.',
+      'Approval, audit, and observability keep the MVP safe to demo, safe to govern, and ready to expand.',
     stack: ['OpenTelemetry', 'Feature flags', 'Audit tables', 'Sandbox data loader']
   }
 ]
@@ -53,13 +53,13 @@ export const platformBaseline = [
 export const moduleWaves = [
   {
     id: 'W1',
-    title: 'Pilot Foundation',
+    title: 'Foundation',
     window: 'Weeks 1-2',
-    summary: 'Establish the secure platform foundation and operator entry points needed for a credible pilot.'
+    summary: 'Establish the secure platform foundation and entry points needed for the MVP.'
   },
   {
     id: 'W2',
-    title: 'Live Data Picture',
+    title: 'Live Data',
     window: 'Weeks 3-5',
     summary: 'Bring live device, shipment, and environmental data into one current operating picture.'
   },
@@ -71,15 +71,15 @@ export const moduleWaves = [
   },
   {
     id: 'W4',
-    title: 'Operational Workflows',
+    title: 'Workflows',
     window: 'Weeks 8-11',
     summary: 'Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on.'
   },
   {
     id: 'W5',
-    title: 'Launch Control',
+    title: 'MVP Readiness',
     window: 'Weeks 12-12',
-    summary: 'Finish with governance, observability, and safe demo controls so the platform can be piloted with confidence.'
+    summary: 'Finish with controls, observability, and safe-demo protections so the platform can be released with confidence.'
   }
 ]
 
@@ -99,7 +99,7 @@ export const moduleBlueprint = [
     interfaces: ['REST composition root', 'SSE /stream/events', 'GET /actuator/health', 'internal service ports'],
     patterns: ['composition root', 'hexagonal boundary', 'exception translator'],
     proofPoints: [
-      'One shared backend keeps the pilot coherent instead of stitching together isolated demos.',
+      'One shared backend keeps the MVP coherent instead of stitching together isolated demos.',
       'Operational health and configuration discipline make the platform reliable in front of customers.'
     ],
     outputs: ['bootable backend runtime', 'service registry', 'health surface', 'profile-aware configuration'],
@@ -110,7 +110,7 @@ export const moduleBlueprint = [
       'global exception mapping and actuator exposure'
     ],
     definitionOfDone: [
-      'The backend boots cleanly in local, demo, and pilot profiles.',
+      'The backend boots cleanly in local, demo, and MVP profiles.',
       'Every downstream module can register through one composition root.',
       'Health and readiness endpoints expose runtime status without leaking secrets.'
     ]
@@ -590,12 +590,12 @@ export const moduleBlueprint = [
     implementationLane: 'Ops Control Plane',
     architectureNodeId: 'observability',
     function:
-      'Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe pilot operations.',
+      'Provide policy approval flows, feature toggles, demo sandbox loading, trace visibility, and health inspection for safe MVP operations.',
     techStack: ['OpenTelemetry', 'feature flags', 'audit tables', 'sandbox dataset loader'],
     interfaces: ['POST /admin/policies/:id/approve', 'POST /admin/policies/:id/rollback', 'POST /admin/scenarios/load-sandbox', 'GET /admin/health'],
     patterns: ['control plane', 'observability hub', 'approval workflow'],
     proofPoints: [
-      'The pilot can be demonstrated and operated safely under explicit approval and rollback controls.',
+      'The MVP can be demonstrated and operated safely under explicit approval and rollback controls.',
       'Visibility into health, audit, and sandbox state makes HLDA governable as it scales.'
     ],
     outputs: ['approved policy versions', 'trace dashboards', 'sandbox reset operations', 'ops health signals'],
@@ -607,8 +607,8 @@ export const moduleBlueprint = [
     ],
     definitionOfDone: [
       'No policy mutation bypasses approval and audit capture.',
-      'Operational health can be inspected before a stakeholder demo or pilot run.',
-      'Demo resets do not mutate pilot data or persistent audit history.'
+      'Operational health can be inspected before a stakeholder demo or MVP run.',
+      'Demo resets do not mutate MVP data or persistent audit history.'
     ]
   }
 ]

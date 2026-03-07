@@ -3,19 +3,19 @@ import { moduleBlueprint } from './moduleBlueprintData.js'
 export const buildMilestones = [
   {
     id: 'PH1',
-    title: 'Pilot Foundation',
+    title: 'Foundation',
     window: 'Weeks 1-2',
     focus:
-      'Put secure access, core data, and the product shells in place so HLDA can be shown credibly from day one.',
-    gate: 'Foundation Review'
+      'Put secure access, core data, and the product shells in place so the MVP has a real foundation.',
+    gate: 'Foundation Complete'
   },
   {
     id: 'PH2',
-    title: 'Live Data Picture',
+    title: 'Live Data',
     window: 'Weeks 3-5',
     focus:
-      'Bring device telemetry, shipment updates, and context feeds into one current operational picture.',
-    gate: 'Live Data Sign-Off'
+      'Bring device telemetry, shipment updates, and context feeds into one current operational view.',
+    gate: 'Live Data Review'
   },
   {
     id: 'PH3',
@@ -23,23 +23,23 @@ export const buildMilestones = [
     window: 'Weeks 6-7',
     focus:
       'Turn live data into alerts, incident timelines, and explainable next-step recommendations.',
-    gate: 'Decision Support Readiness'
+    gate: 'Decision Support Review'
   },
   {
     id: 'PH4',
-    title: 'Operational Workflows',
+    title: 'Workflows',
     window: 'Weeks 8-11',
     focus:
       'Deliver the custody, cargo, mission, and reporting workflows that users and leadership will actually rely on.',
-    gate: 'Workflow Readiness'
+    gate: 'Workflow Review'
   },
   {
     id: 'PH5',
-    title: 'Launch Control',
+    title: 'MVP Readiness',
     window: 'Weeks 12-12',
     focus:
-      'Close with governance, observability, and demo-safe controls that make the pilot ready to launch.',
-    gate: 'Launch Readiness Review'
+      'Finish with the controls, observability, and rollback paths that make the MVP safe to run.',
+    gate: 'Final Readiness Review'
   }
 ]
 
@@ -48,14 +48,14 @@ export const phaseSystems = [
     id: 'SYS01',
     milestoneId: 'PH1',
     name: 'Platform Runtime',
-    summary: 'Provides the shared backend foundation that every pilot workflow relies on.',
+    summary: 'Provides the shared backend foundation that every MVP workflow relies on.',
     owner: 'Dev A'
   },
   {
     id: 'SYS02',
     milestoneId: 'PH1',
     name: 'Secure Access Boundary',
-    summary: 'Defines secure login, role control, and audit identity across the pilot.',
+    summary: 'Defines secure login, role control, and audit identity across the MVP.',
     owner: 'Dev A'
   },
   {
@@ -152,8 +152,8 @@ export const phaseSystems = [
   {
     id: 'SYS16',
     milestoneId: 'PH5',
-    name: 'Launch Governance + Observability',
-    summary: 'Provides the governance and operational visibility required for safe pilot use.',
+    name: 'Controls + Observability',
+    summary: 'Provides the controls and operational visibility required for safe MVP use.',
     owner: 'Dev A + Dev B'
   }
 ]
@@ -178,7 +178,7 @@ const milestoneCardDefinitions = [
       'Register the internal service ports that later modules will plug into.'
     ],
     definitionOfDone: [
-      'The backend boots in local, demo, and pilot profiles.',
+      'The backend boots in local, demo, and MVP profiles.',
       'Every downstream module can register through one composition root.',
       'Health and readiness endpoints expose runtime state without leaking secrets.'
     ]
@@ -523,16 +523,16 @@ const milestoneCardDefinitions = [
     pattern: 'control plane + observability hub + approval workflow',
     moduleIds: ['M17'],
     objective:
-      'Finish the pilot with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.',
+      'Finish the MVP with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.',
     checklist: [
       'Install policy approval, versioning, and rollback controls.',
       'Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.',
-      'Expose sandbox-load and sandbox-reset actions that do not mutate pilot data.'
+      'Expose sandbox-load and sandbox-reset actions that do not mutate MVP data.'
     ],
     definitionOfDone: [
       'No policy mutation bypasses approval and audit capture.',
-      'Operational health can be inspected before a demo or pilot run.',
-      'Sandbox resets do not touch pilot data or historical audit records.'
+      'Operational health can be inspected before a demo or MVP run.',
+      'Sandbox resets do not touch MVP data or historical audit records.'
     ]
   }
 ]
@@ -650,7 +650,7 @@ export const releaseGates = [
   {
     id: 'runtime-foundation',
     milestoneId: 'PH1',
-    label: 'Pilot Foundation',
+    label: 'Foundation',
     checkpoint: 'End of Week 2',
     readiness: 63,
     accent: '#0088cb',
@@ -676,7 +676,7 @@ export const releaseGates = [
   {
     id: 'intake-state',
     milestoneId: 'PH2',
-    label: 'Live Data Picture',
+    label: 'Live Data',
     checkpoint: 'End of Week 5',
     readiness: 71,
     accent: '#879da9',
@@ -729,7 +729,7 @@ export const releaseGates = [
   {
     id: 'vertical-slices',
     milestoneId: 'PH4',
-    label: 'Operational Workflows',
+    label: 'Workflows',
     checkpoint: 'End of Week 11',
     readiness: 86,
     accent: '#ed1c24',
@@ -737,14 +737,14 @@ export const releaseGates = [
       'Demonstrate that custody, cargo, mission, and reporting workflows all run as one product experience on the shared platform.',
     entryCriteria: [
       { name: 'Decision core exit criteria met', done: false },
-      { name: 'Vertical-slice module ownership assigned', done: true },
+      { name: 'Workflow module ownership assigned', done: true },
       { name: 'Reporting templates and export policy approved', done: true },
       { name: 'Exception-handling playbooks drafted', done: true }
     ],
     exitCriteria: [
       { name: 'Custody and cargo slices execute end to end', done: true },
       { name: 'Mission read models and reports reconcile to source data', done: false },
-      { name: 'Vertical-slice KPI pack is operational', done: true }
+      { name: 'Reporting rollups and exports run end to end', done: true }
     ],
     qualityVectors: [
       { label: 'Module Completeness', score: 93 },
@@ -756,12 +756,12 @@ export const releaseGates = [
   {
     id: 'control-plane',
     milestoneId: 'PH5',
-    label: 'Launch Control',
+    label: 'MVP Readiness',
     checkpoint: 'End of Week 12',
     readiness: 94,
     accent: '#a5a9a6',
     objective:
-      'Finish pilot readiness with the governance, visibility, and sandbox controls required for a safe launch.',
+      'Finish with the controls, visibility, and sandbox protections required for a safe MVP.',
     entryCriteria: [
       { name: 'Vertical-slice exit criteria met', done: false },
       { name: 'OpenTelemetry instrumentation baseline complete', done: true },

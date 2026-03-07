@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url'
 import {
   buildMilestones,
   decisionAsks,
+  executivePitchSlides,
+  executiveSummaryCards,
+  executiveSummarySections,
   ganttConfig,
   ganttItems,
   milestoneCards,
@@ -11,7 +14,6 @@ import {
   overviewPillars,
   overviewStats,
   phaseSystems,
-  pitchKpis,
   releaseGates,
   topRisks
 } from '../content-source/pitchData.js'
@@ -49,6 +51,7 @@ const outputPath = path.resolve(
 const content = {
   pitch: {
     navItems,
+    executivePitchSlides,
     overviewStats,
     overviewPillars,
     buildMilestones,
@@ -57,7 +60,8 @@ const content = {
     ganttConfig,
     ganttItems,
     releaseGates,
-    pitchKpis,
+    executiveSummaryCards,
+    executiveSummarySections,
     topRisks,
     decisionAsks
   },

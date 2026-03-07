@@ -92,7 +92,7 @@ export const architectureStats = [
   { label: 'Target Delivery Window', value: '12 Weeks' },
   { label: 'Product Surfaces', value: '2 linked experiences' },
   { label: 'Platform Building Blocks', value: '17 modules across 8 runtime/control blocks' },
-  { label: 'Launch Governance Domains', value: '3 operating disciplines' }
+  { label: 'Control Areas', value: '3 operating disciplines' }
 ]
 
 export const architectureLayers = [
@@ -295,14 +295,14 @@ export const architectureDiagramNodes = [
     y: 62,
     accent: '#d1d4d1',
     description:
-      'Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe pilot execution.',
+      'Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe MVP execution.',
     responsibilities: [
       'Distributed traces and health checks',
       'Policy approval and rollback controls',
       'Sandbox load and reset operations'
     ],
     interfaces: ['Metrics + logs + traces', 'Approval console', 'Sandbox controls'],
-    kpi: '99.5% pilot availability'
+    kpi: '99.5% MVP availability'
   }
 ]
 
@@ -385,7 +385,7 @@ export const runtimeFlowStages = [
 
 export const workstreamMatrix = [
   {
-    phase: 'Pilot Foundation',
+    phase: 'Foundation',
     milestoneId: 'PH1',
     window: 'Weeks 1-2',
     ownerSplit: ownerSplitFor('PH1'),
@@ -402,10 +402,10 @@ export const workstreamMatrix = [
       'The runtime, schema, and shell can be exercised end to end in non-production profiles.',
       'The shared platform is ready for live data and workflow work.'
     ],
-    exit: 'Secure pilot foundation in place with working runtime, data, and entry surfaces.'
+    exit: 'Secure MVP foundation in place with working runtime, data, and entry surfaces.'
   },
   {
-    phase: 'Live Data Picture',
+    phase: 'Live Data',
     milestoneId: 'PH2',
     window: 'Weeks 3-5',
     ownerSplit: ownerSplitFor('PH2'),
@@ -445,7 +445,7 @@ export const workstreamMatrix = [
     exit: 'Decision support ready with auditable alerts, timelines, and recommendations.'
   },
   {
-    phase: 'Operational Workflows',
+    phase: 'Workflows',
     milestoneId: 'PH4',
     window: 'Weeks 8-11',
     ownerSplit: ownerSplitFor('PH4'),
@@ -465,13 +465,13 @@ export const workstreamMatrix = [
     exit: 'Operational workflows running end to end on the shared platform.'
   },
   {
-    phase: 'Launch Control',
+    phase: 'MVP Readiness',
     milestoneId: 'PH5',
     window: 'Weeks 12-12',
     ownerSplit: ownerSplitFor('PH5'),
     plannedHours: plannedHoursFor('PH5'),
     phaseBuffer: phaseBufferFor('PH5'),
-    objective: 'Finish with approvals, sandbox safety, and observability that make the pilot safe to launch.',
+    objective: 'Finish with approvals, sandbox safety, and observability that make the MVP safe to release.',
     systems: ['Policy Approval', 'Sandbox Ops', 'OTel + Health'],
     deliverables: [
       'Policy approval and rollback controls.',
@@ -482,7 +482,7 @@ export const workstreamMatrix = [
       'No privileged mutation path bypasses approval and audit capture.',
       'Operations can inspect health, traces, and sandbox state before launch.'
     ],
-    exit: 'Launch controls ready for safe demo and pilot operation.'
+    exit: 'Controls and monitoring are ready for a safe MVP run.'
   }
 ]
 
@@ -508,7 +508,7 @@ export const architectureControls = [
     items: [
       'Distributed traces from BLE intake through report compilation.',
       'Health dashboards for cache, replay, queue, and sandbox state.',
-      'Alerting mapped to control-plane approval and pilot support workflows.'
+      'Alerting mapped to control-plane approval and MVP support workflows.'
     ]
   }
 ]

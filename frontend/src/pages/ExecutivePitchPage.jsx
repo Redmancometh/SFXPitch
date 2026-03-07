@@ -1,0 +1,335 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAppState, usePresentationData } from '../context/AppContext'
+import './ExecutivePitchPage.css'
+
+const HERO_FOCUS_AREAS = [
+  'Custody Control',
+  'Cargo Visibility',
+  'Incident Response',
+  'Leadership Reporting'
+]
+
+const SLIDE_TONES = {
+  hero: 'red',
+  problem: 'amber',
+  platform: 'blue',
+  workflow: 'steel',
+  timeline: 'gold',
+  trust: 'red',
+  proof: 'blue',
+  value: 'steel',
+  decision: 'red'
+}
+
+function renderCards(cards, tone, className = 'pitch-card-grid') {
+  return (
+    <div className={className}>
+      {cards.map((card, index) => (
+        <article key={card.title} className={`pitch-detail-card pitch-detail-card-${tone}`}>
+          <span className="pitch-card-index">{String(index + 1).padStart(2, '0')}</span>
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function ExecutivePitchPage() {
+  const { logout } = useAppState()
+  const {
+    pitch: { decisionAsks, executivePitchSlides }
+  } = usePresentationData()
+  const [activeIndex, setActiveIndex] = useState(0)
+  const totalSlides = executivePitchSlides.length
+  const activeSlide = executivePitchSlides[activeIndex]
+  const progressPercent = useMemo(
+    () => `${((activeIndex + 1) / totalSlides) * 100}%`,
+    [activeIndex, totalSlides],
+  )
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
+        event.preventDefault()
+        setActiveIndex((current) => Math.min(current + 1, totalSlides - 1))
+      }
+
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+        event.preventDefault()
+        setActiveIndex((current) => Math.max(current - 1, 0))
+      }
+
+      if (event.key === 'Home') {
+        event.preventDefault()
+        setActiveIndex(0)
+      }
+
+      if (event.key === 'End') {
+        event.preventDefault()
+        setActiveIndex(totalSlides - 1)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [totalSlides])
+
+  return (
+    <div className="executive-pitch-shell">
+      <div className="executive-pitch-backdrop" aria-hidden="true">
+        <span className="pitch-orb pitch-orb-a" />
+        <span className="pitch-orb pitch-orb-b" />
+        <span className="pitch-grid" />
+        <span className="pitch-crosshair pitch-crosshair-a" />
+        <span className="pitch-crosshair pitch-crosshair-b" />
+      </div>
+
+      <header className="pitch-toolbar">
+        <div className="pitch-toolbar-brand">
+          <span className="pitch-toolbar-mark" aria-hidden="true" />
+          <div>
+            <p>SFx Tactical</p>
+            <span>HLDA MVP Pitch</span>
+          </div>
+        </div>
+
+        <div className="pitch-toolbar-actions">
+          <Link className="pitch-toolbar-link" to="/overview">
+            Open Detail Site
+          </Link>
+          <button type="button" className="pitch-toolbar-button" onClick={logout}>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <div className="pitch-stage">
+        <aside className="pitch-side-rail">
+          <p className="pitch-side-label">Executive Pitch</p>
+          <div className="pitch-side-counter">
+            <strong>{String(activeIndex + 1).padStart(2, '0')}</strong>
+            <span>/ {String(totalSlides).padStart(2, '0')}</span>
+          </div>
+          <div className="pitch-side-progress" aria-hidden="true">
+            <span style={{ width: progressPercent }} />
+          </div>
+          <div className="pitch-side-summary">
+            <p>{activeSlide.kicker}</p>
+            <strong>{activeSlide.title}</strong>
+            <span>{activeSlide.summary}</span>
+          </div>
+          <div className="pitch-side-list" aria-label="Pitch slide map">
+            {executivePitchSlides.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                className={`pitch-side-button ${index === activeIndex ? 'pitch-side-button-active' : ''}`}
+                onClick={() => setActiveIndex(index)}
+              >
+                <span>{slide.step}</span>
+                <p>{slide.title}</p>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <div className="pitch-viewport">
+          <div
+            className="pitch-track"
+            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+          >
+            {executivePitchSlides.map((slide, index) => {
+              const tone = SLIDE_TONES[slide.kind] || 'steel'
+
+              return (
+                <section
+                  key={slide.id}
+                  className={`pitch-slide pitch-slide-${slide.kind}`}
+                  aria-hidden={index !== activeIndex}
+                >
+                  <div className={`pitch-slide-panel pitch-slide-panel-${tone}`}>
+                    <div className="pitch-panel-header">
+                      <div className="pitch-slide-meta">
+                        <span>Slide {slide.step}</span>
+                        <p>{slide.kicker}</p>
+                      </div>
+                      <div className={`pitch-panel-pill pitch-panel-pill-${tone}`}>{slide.kicker}</div>
+                    </div>
+
+                    {slide.kind === 'hero' ? (
+                      <div className="pitch-hero-layout">
+                        <div className="pitch-copy-block">
+                          <h1>{slide.title}</h1>
+                          <p className="pitch-headline">{slide.headline}</p>
+                          <p className="pitch-summary">{slide.summary}</p>
+                          <div className="pitch-action-row">
+                            <Link className="pitch-primary-link" to="/overview">
+                              Open Detail Site
+                            </Link>
+                            <Link className="pitch-secondary-link" to="/architecture">
+                              View Architecture
+                            </Link>
+                          </div>
+                        </div>
+
+                        <div className="pitch-hero-plate">
+                          <div className="pitch-hero-emblem">
+                            <span />
+                            <span />
+                          </div>
+                          <p>Operational Picture</p>
+                          <strong>HLDA</strong>
+                          <div className="pitch-stat-grid">
+                            {slide.stats.map((stat) => (
+                              <article key={stat.label}>
+                                <span>{stat.label}</span>
+                                <strong>{stat.value}</strong>
+                              </article>
+                            ))}
+                          </div>
+                          <div className="pitch-hero-lanes">
+                            {HERO_FOCUS_AREAS.map((area) => (
+                              <article key={area}>
+                                <span>{area}</span>
+                                <p>In scope for the MVP</p>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow' ? (
+                      <div className="pitch-content-layout">
+                        <div className="pitch-copy-block pitch-copy-block-wide">
+                          <h2>{slide.title}</h2>
+                          <p className="pitch-summary">{slide.summary}</p>
+                        </div>
+                        {renderCards(slide.cards, tone)}
+                      </div>
+                    ) : null}
+
+                    {slide.kind === 'timeline' ? (
+                      <div className="pitch-timeline-layout">
+                        <div className="pitch-copy-block pitch-copy-block-wide">
+                          <h2>{slide.title}</h2>
+                          <p className="pitch-summary">{slide.summary}</p>
+                          <div className="pitch-timeline-column">
+                            {slide.milestones.map((milestone, milestoneIndex) => (
+                              <article key={milestone.title} className="pitch-timeline-item">
+                                <strong>{String(milestoneIndex + 1).padStart(2, '0')}</strong>
+                                <div>
+                                  <span>{milestone.title}</span>
+                                  <p>{milestone.detail}</p>
+                                </div>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+
+                        <aside className="pitch-aside-card">
+                          <p>{slide.aside.title}</p>
+                          <ul>
+                            {slide.aside.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </aside>
+                      </div>
+                    ) : null}
+
+                    {slide.kind === 'trust' || slide.kind === 'proof' || slide.kind === 'value' ? (
+                      <div className="pitch-content-layout">
+                        <div className="pitch-copy-block pitch-copy-block-wide">
+                          <h2>{slide.title}</h2>
+                          <p className="pitch-summary">{slide.summary}</p>
+                        </div>
+                        {renderCards(slide.cards, tone, 'pitch-card-grid pitch-card-grid-wide')}
+                      </div>
+                    ) : null}
+
+                    {slide.kind === 'decision' ? (
+                      <div className="pitch-close-layout">
+                        <div className="pitch-copy-block pitch-copy-block-wide">
+                          <h2>{slide.title}</h2>
+                          <p className="pitch-summary">{slide.summary}</p>
+                          <ol className="pitch-decision-list">
+                            {decisionAsks.map((ask) => (
+                              <li key={ask}>{ask}</li>
+                            ))}
+                          </ol>
+                        </div>
+
+                        <div className="pitch-close-panel">
+                          <p>Next Step</p>
+                          <strong>Keep the room in the pitch until they ask for proof.</strong>
+                          <span>
+                            The detail site covers modules, milestones, schedule, architecture, and the written summary without crowding the main story.
+                          </span>
+                          <div className="pitch-action-stack">
+                            <Link className="pitch-primary-link" to="/overview">
+                              Open Detail Site
+                            </Link>
+                            <Link className="pitch-secondary-link" to="/modules">
+                              Open Modules
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                </section>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
+      <footer className="pitch-controls">
+        <button
+          type="button"
+          className="pitch-arrow"
+          onClick={() => setActiveIndex((current) => Math.max(current - 1, 0))}
+          disabled={activeIndex === 0}
+          aria-label="Previous slide"
+        >
+          <span aria-hidden="true">{'<'}</span>
+        </button>
+
+        <div className="pitch-dots" aria-label="Slide navigation">
+          {executivePitchSlides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`pitch-dot ${index === activeIndex ? 'pitch-dot-active' : ''}`}
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => setActiveIndex(index)}
+            />
+          ))}
+        </div>
+
+        <div className="pitch-counter">
+          <span>{String(activeIndex + 1).padStart(2, '0')}</span>
+          <p>/ {String(totalSlides).padStart(2, '0')}</p>
+        </div>
+
+        <button
+          type="button"
+          className="pitch-arrow"
+          onClick={() => setActiveIndex((current) => Math.min(current + 1, totalSlides - 1))}
+          disabled={activeIndex === totalSlides - 1}
+          aria-label="Next slide"
+        >
+          <span aria-hidden="true">{'>'}</span>
+        </button>
+      </footer>
+    </div>
+  )
+}
+
+export default ExecutivePitchPage

@@ -63,15 +63,14 @@ function ArchitecturePage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">Platform View</p>
+        <p className="eyebrow">Architecture</p>
         <h1>
-          HLDA Platform Blueprint
-          <span>The operating model behind the product story</span>
+          HLDA System Architecture
+          <span>How the system is put together and how data moves through it</span>
         </h1>
         <p className="hero-copy">
-          This diagram shows how field devices, decision support, operational workflows, and
-          executive reporting connect into one platform. Use it to confirm the pitch rests on a
-          coherent system, not disconnected screens.
+          This diagram shows how field devices, decision support, workflow modules, and reporting
+          fit together. Use it to confirm the pitch rests on a coherent system, not disconnected screens.
         </p>
       </section>
 
@@ -86,10 +85,9 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Capability Crosswalk</h2>
+          <h2>Module Map</h2>
           <p>
-            Each platform block below shows the modules that make that customer-facing capability
-            real.
+            Each architecture block below shows the modules that implement it.
           </p>
         </div>
         <div className="module-baseline-grid">
@@ -106,16 +104,15 @@ function ArchitecturePage() {
           ))}
         </div>
         <Link className="arch-inline-link" to="/modules">
-          Open Capability Blueprint
+          Open Modules
         </Link>
       </section>
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>System Interaction Diagram</h2>
+          <h2>System Diagram</h2>
           <p>
-            Visual map of HLDA platform layers. Select any node to inspect the role it plays in the
-            product and pilot.
+            Select any node to inspect the role it plays in the product and MVP.
           </p>
         </div>
         <div className="arch-diagram-shell">
@@ -217,7 +214,7 @@ function ArchitecturePage() {
           </div>
 
           <article className="arch-node-detail">
-            <p className="eyebrow">Selected Platform Block</p>
+            <p className="eyebrow">Selected Component</p>
             <h3>{selectedNode.title}</h3>
             <p>{selectedNode.description}</p>
 
@@ -235,10 +232,10 @@ function ArchitecturePage() {
               ))}
             </div>
 
-            <p className="arch-detail-label">Primary KPI</p>
+            <p className="arch-detail-label">Target</p>
             <p className="arch-kpi">{selectedNode.kpi}</p>
 
-            <p className="arch-detail-label">Connected Paths</p>
+            <p className="arch-detail-label">Connected Components</p>
             <ul className="arch-path-list">
               {connectedEdges.map((edge, index) => (
                 <li key={`${edge.from}-${edge.to}-${index}`}>
@@ -257,7 +254,7 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Runtime Flow Diagram</h2>
+          <h2>Runtime Flow</h2>
           <p>Click any stage to inspect how data becomes alerts, actions, and reporting inside HLDA.</p>
         </div>
 
@@ -330,8 +327,8 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Pilot Rollout Matrix</h2>
-          <p>Platform delivery aligned to the 12-week pilot story.</p>
+          <h2>Architecture By Milestone</h2>
+          <p>Architecture work aligned to the 12-week MVP plan.</p>
         </div>
         <div className="arch-workstream-grid">
           {workstreamMatrix.map((phase) => (
@@ -341,19 +338,19 @@ function ArchitecturePage() {
                 <span>{phase.window}</span>
               </header>
               <p className="arch-workstream-objective">{phase.objective}</p>
-              <p className="arch-workstream-label">Capability Tracks</p>
+              <p className="arch-workstream-label">Core Systems</p>
               <ul>
                 {phase.systems.map((system) => (
                   <li key={system}>{system}</li>
                 ))}
               </ul>
-              <p className="arch-workstream-label">What Ships</p>
+              <p className="arch-workstream-label">Deliverables</p>
               <ul className="arch-deliverable-list">
                 {phase.deliverables.map((deliverable) => (
                   <li key={deliverable}>{deliverable}</li>
                 ))}
               </ul>
-              <p className="arch-workstream-label">Success Test</p>
+              <p className="arch-workstream-label">Done When</p>
               <ul className="arch-dod-list">
                 {phase.definitionOfDone.map((item) => (
                   <li key={item}>{item}</li>
@@ -369,7 +366,7 @@ function ArchitecturePage() {
         {architectureControls.map((control) => (
           <article key={control.title} className="pack-card">
             <header>
-              <p className="eyebrow">Control Domain</p>
+              <p className="eyebrow">Controls</p>
               <h2>{control.title}</h2>
             </header>
             <ul className="arch-control-list">
@@ -383,8 +380,8 @@ function ArchitecturePage() {
 
       <section className="pack-card">
         <header>
-          <p className="eyebrow">Platform Decisions</p>
-          <h2>Decisions That Keep The Pilot Credible</h2>
+          <p className="eyebrow">Architecture Decisions</p>
+          <h2>Key Decisions Behind The System</h2>
         </header>
         <ol className="decision-list">
           {architectureDecisions.map((decision) => (

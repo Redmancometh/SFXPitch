@@ -45,15 +45,15 @@ function ModulesPage() {
   return (
     <div className="page-stack">
       <section className="hero-panel">
-        <p className="eyebrow">Capability Blueprint</p>
+        <p className="eyebrow">Modules</p>
         <h1>
-          HLDA Capability Blueprint
-          <span>The platform building blocks behind the product story</span>
+          HLDA Modules
+          <span>Major platform modules and what each one does</span>
         </h1>
         <p className="hero-copy">
-          This page shows the platform capabilities required to deliver HLDA credibly: secure
-          access, live telemetry, incident coordination, cargo visibility, decision support,
-          reporting, and the operating controls that make the pilot safe to run.
+          This page shows the major modules behind HLDA: secure access, live telemetry, incident
+          coordination, cargo visibility, decision support, reporting, and the controls required
+          to run the MVP safely.
         </p>
       </section>
 
@@ -68,10 +68,10 @@ function ModulesPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Pilot Platform</h2>
+          <h2>Core Stack</h2>
           <p>
             One practical platform stack supports field collection, command visibility, and
-            executive reporting without splitting the product story across disconnected systems.
+            reporting without splitting HLDA into disconnected systems.
           </p>
         </div>
         <div className="module-baseline-grid">
@@ -91,10 +91,9 @@ function ModulesPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Capability Delivery Roadmap</h2>
+          <h2>Build Sequence</h2>
           <p>
-            Select a delivery wave to see which HLDA capabilities come online in that window and
-            which platform modules make them possible.
+            Select a build wave to see which modules land in that window and what they unlock.
           </p>
         </div>
         <div className="module-wave-grid" role="tablist" aria-label="Module delivery waves">
@@ -122,7 +121,7 @@ function ModulesPage() {
               <h2>{activeWave.title}</h2>
               <p>{activeWave.summary}</p>
             </div>
-            <span className="gate-tag">Delivery wave</span>
+            <span className="gate-tag">Build wave</span>
           </header>
 
           <section className="module-card-grid" aria-label={`${activeWave.title} modules`}>
@@ -153,7 +152,7 @@ function ModulesPage() {
       {selectedModule ? (
         <section className="package-shell module-package-shell">
           <article className="package-focus module-focus-panel">
-            <p className="eyebrow">Selected Platform Module</p>
+            <p className="eyebrow">Selected Module</p>
             <h3>{selectedModule.title}</h3>
             <p>{selectedModule.function}</p>
 
@@ -169,7 +168,7 @@ function ModulesPage() {
               ))}
             </div>
 
-            <p className="card-subhead">Operating Pattern</p>
+            <p className="card-subhead">Patterns</p>
             <div className="arch-chip-row">
               {selectedModule.patterns.map((item) => (
                 <span key={item}>{item}</span>
@@ -183,7 +182,7 @@ function ModulesPage() {
               ))}
             </ul>
 
-            <p className="card-subhead">Operational Proof Points</p>
+            <p className="card-subhead">Why It Matters</p>
             <ul className="task-checklist">
               {selectedModule.proofPoints.map((item) => (
                 <li key={item}>{item}</li>
@@ -197,14 +196,14 @@ function ModulesPage() {
               ))}
             </ul>
 
-            <p className="card-subhead">What This Module Brings To The Pilot</p>
+            <p className="card-subhead">What It Adds</p>
             <ul className="task-checklist">
               {selectedModule.deliverables.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
 
-            <p className="card-subhead">Requires</p>
+            <p className="card-subhead">Dependencies</p>
             {selectedModule.dependsOn.length > 0 ? (
               <div className="module-dependency-row">
                 {selectedModule.dependsOn.map((dependencyId) => (
@@ -217,7 +216,7 @@ function ModulesPage() {
               </p>
             )}
 
-            <p className="card-subhead">Pilot Success Test</p>
+            <p className="card-subhead">Done When</p>
             <ul className="dod-list">
               {selectedModule.definitionOfDone.map((item) => (
                 <li key={item}>{item}</li>
