@@ -34,11 +34,11 @@ function PitchPackPage() {
       <section className="hero-panel">
         <header>
           <p className="eyebrow">Supplemental Summary</p>
-          <h1>HLDA Written Summary</h1>
+          <h1>PSG HLDA Proposal Summary</h1>
           <p className="hero-copy">
             Use this page after the main pitch when someone wants the written recap instead of the
-            slide-driven presentation. It condenses the MVP scope, risks, major details, and the
-            decisions attached to the release.
+            slide-driven presentation. It condenses the PSG case, the MVP scope, the major details,
+            and the approvals attached to the build.
           </p>
         </header>
       </section>
@@ -88,14 +88,14 @@ function PitchPackPage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Main Risks</h2>
-          <p>These are the main things that could slow the MVP down or weaken the overall case.</p>
+          <h2>Execution Watch Items</h2>
+          <p>These are the main delivery conditions PSG is already accounting for in the MVP plan.</p>
         </div>
         <div className="pack-grid">
           {topRisks.map((risk) => (
             <article key={risk.id} className="pack-card">
               <header>
-                <p className="eyebrow">{risk.severity}</p>
+                <p className="eyebrow">{risk.severity} Priority</p>
                 <h2>{risk.title}</h2>
               </header>
               <p>{risk.mitigation}</p>
@@ -107,7 +107,7 @@ function PitchPackPage() {
       <section className="pack-card">
         <header>
           <p className="eyebrow">Decision Notes</p>
-          <h2>Approvals Attached To The MVP</h2>
+          <h2>Approvals Attached To The PSG Proposal</h2>
         </header>
         <ol className="decision-list">
           {decisionAsks.map((ask) => (
