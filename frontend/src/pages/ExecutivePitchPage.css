@@ -1534,6 +1534,43 @@
   font-size: 1.35rem;
 }
 
+/* Canvas width pass */
+.pitch-stage {
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.pitch-side-rail {
+  gap: 0.75rem;
+  padding: 0.8rem 0.72rem;
+}
+
+.pitch-side-summary {
+  gap: 0.28rem;
+}
+
+.pitch-side-summary strong {
+  font-size: 1.38rem;
+}
+
+.pitch-side-summary span {
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.pitch-side-list {
+  gap: 0.35rem;
+}
+
+.pitch-side-button {
+  padding: 0.58rem 0.64rem;
+  border-radius: 14px;
+}
+
+.pitch-side-button p {
+  font-size: 1.18rem;
+}
+
 @media (max-width: 1180px) {
   .pitch-stage {
     grid-template-columns: 1fr;
