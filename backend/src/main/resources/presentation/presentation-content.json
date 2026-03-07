@@ -42,7 +42,7 @@
         "kicker": "Precision Software Group",
         "title": "HLDA Platform",
         "headline": "A high-availability HLDA MVP built for dependable operations from day one.",
-        "summary": "PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability, with a delivery model suited for secure long-term operation.",
+        "summary": "HLDA can be built as a 12-week MVP with high availability, redundancy, and data reliability built in from the start.",
         "stats": [
           {
             "label": "MVP Window",
@@ -68,7 +68,7 @@
         "step": "02",
         "kicker": "The Problem",
         "title": "The current state is harder to trust than it should be.",
-        "summary": "Without one well-built platform, reliability becomes a people problem. Teams end up reconciling status manually across calls, spreadsheets, and disconnected systems instead of trusting one current picture.",
+        "summary": "Without one well-built system, reliability becomes a people problem. Teams end up reconciling status by hand across calls, spreadsheets, and disconnected tools instead of trusting one current view.",
         "cards": [
           {
             "title": "Operational Reliability",
@@ -90,7 +90,7 @@
         "step": "03",
         "kicker": "The Platform",
         "title": "One platform from field device to command view.",
-        "summary": "HLDA turns device intake, operational workflows, and reporting into one controlled system built for stable operations instead of a collection of stitched-together features.",
+        "summary": "HLDA turns device intake, workflows, and reporting into one system that stays understandable and usable instead of a pile of stitched-together features.",
         "cards": [
           {
             "title": "High Availability",
@@ -98,15 +98,15 @@
           },
           {
             "title": "Redundancy",
-            "text": "The platform architecture is laid out so critical runtime paths, records, and supporting services are not treated as single fragile points."
+            "text": "Critical paths, records, and supporting services are not treated as single fragile points."
           },
           {
             "title": "Data Reliability",
-            "text": "Custody, cargo, incidents, and reporting all resolve to the same governed record instead of separate systems arguing with each other."
+            "text": "Custody, cargo, incidents, and reporting all tie back to the same source record instead of separate systems disagreeing with each other."
           },
           {
-            "title": "Disciplined Runtime Design",
-            "text": "The MVP is structured as a real platform with clean service boundaries, governed data paths, and an operating model that can be extended without rebuilding the core."
+            "title": "Built To Grow",
+            "text": "The MVP is laid out cleanly enough that later phases can be added without tearing up the core of the system."
           }
         ]
       },
@@ -150,7 +150,7 @@
           },
           {
             "title": "Live Data",
-            "detail": "Bluetooth intake, governed ingress, current-state cache, and context enrichment."
+            "detail": "Bluetooth intake, clean ingest, live status cache, and context enrichment."
           },
           {
             "title": "Decision Support",
@@ -162,13 +162,13 @@
           },
           {
             "title": "MVP Readiness",
-            "detail": "Controls, rollback, observability, and release-safe operations."
+            "detail": "Controls, rollback, observability, and safe release handling."
           }
         ],
         "aside": {
           "title": "Why This Scope Works",
           "items": [
-            "It proves the hardest reliability and data-path seams first.",
+            "It proves the hardest reliability problems first.",
             "It keeps the first release small enough to deliver cleanly.",
             "It reduces the risk of wasting time on a first build that has to be reworked later."
           ]
@@ -180,7 +180,7 @@
         "step": "06",
         "kicker": "Security And Control",
         "title": "Security is part of the build, not a clean-up phase.",
-        "summary": "PSG approaches HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and runtime controls built in from the start.",
+        "summary": "PSG would approach HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and system controls built in from the start.",
         "cards": [
           {
             "title": "Access Boundaries",
@@ -195,7 +195,7 @@
             "text": "Sandbox operations, rollback controls, and demo-safe handling are part of the MVP instead of an afterthought."
           },
           {
-            "title": "Operational Visibility",
+            "title": "System Visibility",
             "text": "Health, traces, and queue visibility are built in so the system can be trusted when it is shown live."
           }
         ]
@@ -214,7 +214,7 @@
           },
           {
             "title": "Pragmatic Delivery",
-            "text": "PSG has already built from scratch, carried both frontend and backend responsibility, and supported production systems with direct accountability for whether the software actually works."
+            "text": "PSG has already built systems from scratch, handled both frontend and backend work, and stayed responsible for whether the software actually works in production."
           },
           {
             "title": "Scale Experience",
@@ -232,7 +232,7 @@
         "step": "08",
         "kicker": "What SFX Tactical Gets",
         "title": "What SFX Tactical gets by having PSG build the MVP.",
-        "summary": "The result is not just an MVP. It is a platform foundation built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting cycles on a weak first build.",
+        "summary": "The result is not just an MVP. It is a solid base built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting time on a weak first build.",
         "cards": [
           {
             "title": "High Availability",
@@ -240,15 +240,15 @@
           },
           {
             "title": "Redundancy",
-            "text": "A foundation that treats continuity seriously so critical functions are not hanging off a single brittle path."
+            "text": "A system where critical functions are not hanging off a single brittle path."
           },
           {
             "title": "Data Reliability",
-            "text": "A platform record leadership can trust because workflows, reporting, and operations all resolve against the same system truth."
+            "text": "A record leadership can trust because workflows, reporting, and day-to-day use all point back to the same source of truth."
           },
           {
-            "title": "A Real Platform Foundation",
-            "text": "A modular base SFX Tactical can grow from after the MVP without starting over, untangling a rushed first build, or carrying avoidable platform debt into the next phase."
+            "title": "A Base To Build On",
+            "text": "A base SFX Tactical can grow from after the MVP without starting over or untangling a rushed first build."
           }
         ]
       },
@@ -258,7 +258,7 @@
         "step": "09",
         "kicker": "Decision",
         "title": "The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.",
-        "summary": "That path puts HLDA on a reliable, secure operational foundation from the first release and avoids wasting time on a weak first build."
+        "summary": "That path gives HLDA a reliable, secure starting point and avoids wasting time on a weak first build."
       }
     ],
     "overviewStats": [
@@ -1352,7 +1352,7 @@
       {
         "id": "ES4",
         "title": "What The MVP Includes",
-        "summary": "The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build with high availability, redundancy, and data reliability as first-order concerns."
+        "summary": "The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build with high availability, redundancy, and data reliability built in from the start."
       }
     ],
     "executiveSummarySections": [
@@ -1360,7 +1360,7 @@
         "id": "psg",
         "title": "Why PSG Is Credible",
         "items": [
-          "PSG built Labrat from scratch and served as the company's full technical function.",
+          "PSG built Labrat from scratch and handled the full technical workload behind it.",
           "Across roughly half a decade, Labrat had no breach and no major data-loss event.",
           "PSG combines regulated-system discipline, defense-sector awareness, and current high-scale gaming liveops experience.",
           "PSG would approach HLDA as a long-term build partner with the same people staying close to the platform as it grows."
@@ -1371,7 +1371,7 @@
         "title": "MVP Scope",
         "items": [
           "Secure login and access control for the web console and field-facing flows.",
-          "Bluetooth/device intake, partner-feed intake, and a governed ingress layer.",
+          "Bluetooth/device intake, partner-feed intake, and a clean ingest layer.",
           "Incident handling, cargo tracking, custody tracking, mission views, and reporting.",
           "Operational controls, observability, and rollback paths for safe demos and MVP usage."
         ]
@@ -1391,7 +1391,7 @@
         "title": "What Leadership Gets After 12 Weeks",
         "items": [
           "A working MVP that demonstrates the core HLDA workflows end to end.",
-          "A platform foundation that is understandable, modular, and ready for later expansion.",
+          "A base system that is understandable, modular, and ready for later expansion.",
           "A concrete basis for deciding whether to expand beyond the MVP.",
           "Confidence that the system was built by a team with real security and uptime experience and did not cut corners on the first release."
         ]
@@ -1417,7 +1417,7 @@
       {
         "id": "R3",
         "title": "Users experience separate tools instead of one workflow",
-        "mitigation": "Keep the product centered on one shared operational picture across field operators, commanders, and leadership.",
+        "mitigation": "Keep the product centered on one shared picture across field operators, commanders, and leadership.",
         "severity": "Medium",
         "probability": 44,
         "impact": 81
@@ -1425,8 +1425,8 @@
     ],
     "decisionAsks": [
       "The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.",
-      "That build should stay on one shared operating model with secure web and field surfaces and governed data paths.",
-      "The published milestone plan is the baseline for the first release."
+      "That build should stay on one shared system with secure web and field surfaces and clean data flow.",
+      "The milestone plan is the starting point for the first release."
     ]
   },
   "modules": {
