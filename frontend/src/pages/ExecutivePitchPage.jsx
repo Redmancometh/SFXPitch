@@ -424,7 +424,6 @@ function ExecutivePitchPage() {
           <div className="pitch-side-summary">
             <p>{activeSlide.kicker}</p>
             <strong>{activeSlide.title}</strong>
-            <span>{activeSlide.summary}</span>
           </div>
           <div className="pitch-side-list" aria-label="Pitch slide map">
             {executivePitchSlides.map((slide, index) => (
