@@ -75,7 +75,7 @@ export const executivePitchSlides = [
       { label: 'Company Type', value: 'Independent Firm' },
       { label: 'Work Style', value: 'Direct Ownership' },
       { label: 'Focus', value: 'Secure + Reliable' },
-      { label: 'Track Record', value: 'Medtech + Liveops' }
+      { label: 'Track Record', value: 'Medtech + Gaming Liveops + Defense' }
     ],
     plateLabel: 'Track Record',
     plateTitle: 'PSG',
@@ -145,7 +145,7 @@ export const executivePitchSlides = [
     id: 'platform',
     kind: 'platform',
     step: '04',
-    kicker: 'The Platform',
+    kicker: 'Our Solution',
     title: 'One platform from field device to command view.',
     summary:
       'HLDA turns device intake, workflows, and reporting into one system that stays understandable and usable instead of a pile of stitched-together features.',
