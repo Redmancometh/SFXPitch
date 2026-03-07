@@ -111,6 +111,7 @@ export const executivePitchSlides = [
       'HLDA can be built as a 12-week MVP with high availability, redundancy, and data reliability built in from the start.',
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
+      { label: 'Full Release Window', value: '6 Months' },
       { label: 'Operating Focus', value: 'Reliable + Secure' }
     ],
     plateLabel: 'Operational Picture',

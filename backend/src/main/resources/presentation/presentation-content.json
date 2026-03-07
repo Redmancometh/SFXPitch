@@ -104,6 +104,10 @@
             "value": "12 Weeks"
           },
           {
+            "label": "Full Release Window",
+            "value": "6 Months"
+          },
+          {
             "label": "Operating Focus",
             "value": "Reliable + Secure"
           }
