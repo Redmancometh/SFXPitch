@@ -66,19 +66,19 @@
         "lanes": [
           {
             "title": "Labrat",
-            "detail": "Built from scratch and supported in production for Medical Management Professionals."
+            "detail": "Built from scratch as an electronic healthcare repository for Medical Management Professionals with heavy security and reliability requirements, including HIPAA and ISO27001."
           },
           {
-            "title": "Security History",
-            "detail": "Roughly half a decade without a breach or major data-loss event."
+            "title": "Security Discipline",
+            "detail": "Deep understanding of the CIA triad: Confidentiality, Integrity, and Availability."
           },
           {
             "title": "Liveops Experience",
-            "detail": "Production support for a gaming platform running at real scale."
+            "detail": "Production support for gaming platforms running at real scale (in one case 20M+ players)."
           },
           {
             "title": "Delivery Style",
-            "detail": "The same people design the system, build it, and stay accountable for it."
+            "detail": "The same people design, plan, create, and support it."
           }
         ],
         "primaryAction": {
