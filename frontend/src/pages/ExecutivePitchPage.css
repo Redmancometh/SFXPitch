@@ -567,6 +567,56 @@
   opacity: 0.9;
 }
 
+.pitch-journey-brief {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.2rem;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(0, 136, 203, 0.1), transparent 24%),
+    linear-gradient(145deg, rgba(8, 12, 16, 0.97), rgba(11, 11, 12, 0.94));
+}
+
+.pitch-journey-brief p,
+.pitch-journey-meta span {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pitch-journey-brief p {
+  color: var(--accent-cool-soft);
+  font-size: 0.72rem;
+}
+
+.pitch-journey-brief strong {
+  display: block;
+  margin-top: 0.24rem;
+  font-family: 'Rajdhani', 'Barlow', sans-serif;
+  font-size: 1.32rem;
+  letter-spacing: 0.05em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.pitch-journey-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.pitch-journey-meta span {
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
 .pitch-op-map {
   min-height: 430px;
   display: grid;
@@ -1402,6 +1452,86 @@
   margin: 0;
   color: var(--ink-muted);
   font-size: 0.78rem;
+}
+
+/* Presentation readability pass */
+.pitch-toolbar-brand p {
+  font-size: 1.25rem;
+}
+
+.pitch-toolbar-brand span,
+.pitch-slide-meta span,
+.pitch-slide-meta p,
+.pitch-panel-pill,
+.pitch-side-label,
+.pitch-side-summary p,
+.pitch-side-button span,
+.pitch-card-index,
+.pitch-op-chip-row span,
+.pitch-op-node p,
+.pitch-journey-brief p,
+.pitch-journey-meta span,
+.pitch-report-header p,
+.pitch-report-card p,
+.pitch-report-status,
+.pitch-report-metrics span,
+.pitch-report-question-rail span,
+.pitch-roadmap-aside p,
+.pitch-roadmap-step span,
+.pitch-journey-step span,
+.pitch-timeline-item strong,
+.pitch-counter p,
+.pitch-toolbar-link,
+.pitch-toolbar-button,
+.pitch-primary-link,
+.pitch-secondary-link {
+  font-size: 1rem;
+}
+
+.pitch-side-summary strong {
+  font-size: 1.65rem;
+}
+
+.pitch-side-button p,
+.pitch-op-node strong,
+.pitch-journey-step strong,
+.pitch-report-header strong,
+.pitch-report-card strong,
+.pitch-roadmap-step strong,
+.pitch-detail-card h3,
+.pitch-close-panel strong,
+.pitch-aside-card strong,
+.pitch-report-metrics strong,
+.pitch-report-question-rail strong,
+.pitch-control-band strong,
+.pitch-stat-grid strong,
+.pitch-timeline-item span,
+.pitch-journey-brief strong {
+  font-size: 1.55rem;
+  line-height: 1.12;
+}
+
+.pitch-summary,
+.pitch-side-summary span,
+.pitch-detail-card p,
+.pitch-close-panel span,
+.pitch-op-node span,
+.pitch-journey-step p,
+.pitch-report-card span,
+.pitch-roadmap-step p,
+.pitch-roadmap-aside li,
+.pitch-control-band p,
+.pitch-control-outcomes li,
+.pitch-aside-card li,
+.pitch-decision-list li,
+.pitch-hero-lanes p,
+.pitch-timeline-item p {
+  font-size: 1.56rem;
+  line-height: 1.58;
+}
+
+.pitch-counter span {
+  font-size: 1.35rem;
 }
 
 @media (max-width: 1180px) {
