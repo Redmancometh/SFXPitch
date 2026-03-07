@@ -2,13 +2,21 @@ import { useEffect, useMemo, useState } from 'react'
 import { usePrefersReducedMotion } from '../lib/usePrefersReducedMotion'
 import './BriefingUnlockSequence.css'
 
-const STAGE_DELAYS = {
+const NORMAL_MOTION_SCALE = 3
+
+const BASE_STAGE_DELAYS = {
   sealCheck: 60,
   perimeterScan: 180,
   tabletOpen: 360,
   dossierSync: 540,
   briefingReady: 760
 }
+
+const STAGE_DELAYS = Object.fromEntries(
+  Object.entries(BASE_STAGE_DELAYS).map(([key, value]) => [key, value * NORMAL_MOTION_SCALE])
+)
+
+const NORMAL_COMPLETE_DELAY = 340 * NORMAL_MOTION_SCALE
 
 const STAGE_SEQUENCE = [
   { id: 'seal-check', label: 'Seal Check' },
@@ -54,7 +62,7 @@ function BriefingUnlockSequence({ ready, onComplete, session, showShellPreview }
 
     const completeTimer = window.setTimeout(() => {
       onComplete()
-    }, prefersReducedMotion ? 24 : 340)
+    }, prefersReducedMotion ? 24 : NORMAL_COMPLETE_DELAY)
 
     return () => {
       window.clearTimeout(completeTimer)

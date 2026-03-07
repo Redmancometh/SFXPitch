@@ -58,19 +58,19 @@
 
 .briefing-sequence[data-shell-preview='true'][data-briefing-phase='briefing-ready'] .briefing-sequence-backdrop {
   opacity: 0.28;
-  transition: opacity 260ms ease;
+  transition: opacity 780ms ease;
 }
 
 .briefing-sequence[data-shell-preview='true'][data-briefing-phase='briefing-ready'] .briefing-tablet-rig {
   transform: translateY(-14px) scale(0.94);
   opacity: 0.72;
-  transition: transform 320ms ease, opacity 320ms ease;
+  transition: transform 960ms ease, opacity 960ms ease;
 }
 
 .briefing-sequence[data-shell-preview='true'][data-briefing-phase='briefing-ready'] .briefing-sequence-copy {
   transform: translateY(-10px);
   opacity: 0.84;
-  transition: transform 280ms ease, opacity 280ms ease;
+  transition: transform 840ms ease, opacity 840ms ease;
 }
 
 .briefing-operator {
