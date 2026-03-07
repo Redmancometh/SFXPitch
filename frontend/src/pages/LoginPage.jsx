@@ -43,96 +43,33 @@ function LoginPage() {
 
   const statusLine = useMemo(() => {
     if (loginPending) {
-      return 'Biometric seal check in progress. Passing credentials into the field tablet.'
+      return 'Credential seal check in progress. Verifying operator access.'
     }
 
     if (authError) {
-      return 'Clearance rejected. Reconfirm credentials and reissue the tablet handshake.'
+      return 'Access denied. Reconfirm credentials and try the secure gateway again.'
     }
 
     switch (resolvedPhase) {
       case 'intro-dark':
-        return 'Tablet chassis sealed. Waiting for an authorized operator.'
+        return 'Secure login console is waking and waiting for an authorized operator.'
       case 'screen-wakes':
-        return 'Briefing glass is waking and staging the secure sign-in surface.'
+        return 'Secure sign-in surface is online and ready for credential entry.'
       case 'credentials-ready':
       default:
-        return 'Enter credentials to unlock the classified mission briefing.'
+        return 'Enter credentials to continue into the protected workspace.'
     }
   }, [authError, loginPending, resolvedPhase])
 
   return (
     <div className="app-shell">
       <main className="auth-shell" data-auth-phase={resolvedPhase}>
-        <section className="auth-layout">
-          <article className="auth-stage-card">
-            <div className="auth-stage-chassis" aria-hidden="true">
-              <div className="auth-stage-agent">
-                <span className="auth-stage-agent-head" />
-                <span className="auth-stage-agent-body" />
-                <span className="auth-stage-agent-arm" />
-              </div>
-
-              <div className="auth-stage-tablet">
-                <div className="auth-stage-tablet-rim" />
-                <div className="auth-stage-tablet-panel">
-                  <div className="auth-stage-tablet-cover">
-                    <p>SFx Tactical</p>
-                    <strong>Classified briefing tablet</strong>
-                    <span>seal engaged</span>
-                  </div>
-
-                  <div className="auth-stage-tablet-screen">
-                    <header>
-                      <span>briefing id 07</span>
-                      <strong>HLDA briefing</strong>
-                      <small>{loginPending ? 'verifying' : 'standby'}</small>
-                    </header>
-
-                    <div className="auth-stage-screen-body">
-                      <div className="auth-stage-screen-line" />
-                      <div className="auth-stage-screen-line auth-stage-screen-line-short" />
-                      <div className="auth-stage-screen-chips">
-                        <span>secure relay</span>
-                        <span>agent handoff</span>
-                        <span>field tablet</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="auth-briefing-copy">
-              <p className="eyebrow">Restricted Briefing</p>
-              <h1>Operative Tablet Handoff</h1>
-              <p className="hero-copy">
-                A sealed field tablet unlocks, validates the operator, and expands into the
-                protected HLDA planning briefing.
-              </p>
-
-              <div className="auth-facts-strip">
-                <div>
-                  <p>delivery</p>
-                  <strong>server-gated session</strong>
-                </div>
-                <div>
-                  <p>surface</p>
-                  <strong>classified tablet shell</strong>
-                </div>
-                <div>
-                  <p>payload</p>
-                  <strong>protected briefing API</strong>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <section className="auth-console-shell">
+        <section className="auth-layout auth-layout-solo">
+          <section className="auth-console-shell auth-console-shell-solo">
             <div className="auth-card">
               <div className="auth-card-header">
-                <p className="eyebrow">Operator Sign-In</p>
-                <h2>Unlock Briefing Surface</h2>
+                <p className="eyebrow">Operator Access</p>
+                <h2>Secure Login</h2>
                 <p className="auth-status-copy" aria-live="polite">
                   {statusLine}
                 </p>
@@ -173,19 +110,19 @@ function LoginPage() {
                 {authError ? <p className="auth-error">{authError}</p> : null}
 
                 <button type="submit" className="auth-button" disabled={loginPending}>
-                  {loginPending ? 'Authorizing Operative...' : 'Open Secure Briefing'}
+                  {loginPending ? 'Authenticating...' : 'Authenticate'}
                 </button>
               </form>
 
               <div className="auth-console-strip" aria-hidden="true">
-                <span>clearance envelope</span>
+                <span>access gateway</span>
                 <span>{loginPending ? 'scan active' : 'credentials ready'}</span>
-                <span>{authError ? 'access denied' : 'tablet sealed'}</span>
+                <span>{authError ? 'access denied' : 'locked'}</span>
               </div>
 
               <p className="auth-meta">
-                User access is managed from the backend user catalog. Protected briefing data is
-                requested only after the session is accepted.
+                Access is managed from the backend user catalog. Protected data is requested only
+                after the session is accepted.
               </p>
             </div>
           </section>
