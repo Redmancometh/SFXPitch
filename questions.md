@@ -63,7 +63,6 @@
    - Redundancy
    - Data reliability
 
-## Pending Questions
 11. Strategic partner or build-focused team?
    - long-term partner
 
@@ -80,3 +79,27 @@
 15. Exact preferred final approval ask wording
    - `Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.`
    - 4-agent consensus reached after a second-round finalist review
+
+16. How explicit should the pitch be that PSG already has the architecture thought through?
+   - heavily implied
+
+17. What should feel different about PSG versus other firms?
+   - do not be directly comparative
+   - just be good and let that stand on its own
+
+18. What should dominate as the primary PSG trait?
+   - reliable and secure operations
+
+19. How much should the deck imply domain familiarity with firearms / safeguards / tactical workflows?
+   - do not lean into that
+
+20. Should the deck imply PSG is protecting SFX Tactical from wasted time and bad builds?
+   - yes
+   - medium-strong subtext
+
+## Pending Questions
+21. Which part of the product should feel most valuable to SFX Tactical leadership on first read?
+22. How much should the pitch imply commercial upside versus operational execution?
+23. Should PSG be framed as especially strong at translating messy requirements into a working system?
+24. How much personality should the deck have versus staying highly restrained?
+25. What would make the stakeholder say "these people get it" in the first three slides?
