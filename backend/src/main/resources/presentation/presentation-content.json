@@ -249,13 +249,13 @@
         "step": "07",
         "kicker": "Asset Journey",
         "title": "One transfer can be followed end to end without losing the story.",
-        "summary": "Scenario: an issued safeguard leaves the armory, moves in transit, throws an exception, and still produces a clean record for command and leadership. Our build keeps that story intact from start to finish.",
+        "summary": "Scenario: an issued safeguard leaves the armory, moves in transit, reports an unexpected unlock attempt outside the approved route, and still produces a clean record for command and leadership. Our build keeps that story intact from start to finish.",
         "scenarioLabel": "Scenario",
         "scenarioName": "Transfer 0312",
         "scenarioMeta": [
           "Armory issue",
           "Transit movement",
-          "Exception event",
+          "Unexpected unlock attempt",
           "Leadership brief"
         ],
         "cards": [
@@ -268,8 +268,8 @@
             "text": "Transit updates, location changes, and handoffs stay attached to that same record instead of disappearing into a separate tracking view."
           },
           {
-            "title": "Exception",
-            "text": "When the transfer deviates or a safeguard event is triggered, alerts, actions, and the timeline attach to the existing history already in progress."
+            "title": "Unlock Alert",
+            "text": "During transit, the safeguard reports an unexpected unlock attempt outside the approved route. The alert, command acknowledgement, and resulting actions attach to the same transfer history already in progress."
           },
           {
             "title": "Brief",
