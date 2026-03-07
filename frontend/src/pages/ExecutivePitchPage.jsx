@@ -3,11 +3,23 @@ import { Link } from 'react-router-dom'
 import { useAppState, usePresentationData } from '../context/AppContext'
 import './ExecutivePitchPage.css'
 
-const HERO_FOCUS_AREAS = [
-  'Custody Control',
-  'Cargo Visibility',
-  'Incident Response',
-  'Leadership Reporting'
+const DEFAULT_HERO_LANES = [
+  {
+    title: 'Custody Control',
+    detail: 'In scope for the MVP'
+  },
+  {
+    title: 'Cargo Visibility',
+    detail: 'In scope for the MVP'
+  },
+  {
+    title: 'Incident Response',
+    detail: 'In scope for the MVP'
+  },
+  {
+    title: 'Leadership Reporting',
+    detail: 'In scope for the MVP'
+  }
 ]
 
 const SLIDE_TONES = {
@@ -191,6 +203,9 @@ function ExecutivePitchPage() {
               const tone = SLIDE_TONES[slide.kind] || 'steel'
               const contentLayoutClass = getSlideLayoutClass(slide.kind)
               const cardGridClass = getCardGridClass(slide.kind)
+              const heroLanes = slide.lanes || DEFAULT_HERO_LANES
+              const primaryAction = slide.primaryAction || { label: 'Open Interactive Site', to: '/overview' }
+              const secondaryAction = slide.secondaryAction || { label: 'View Architecture', to: '/architecture' }
 
               return (
                 <section
@@ -214,11 +229,11 @@ function ExecutivePitchPage() {
                           <p className="pitch-headline">{slide.headline}</p>
                           <p className="pitch-summary">{slide.summary}</p>
                           <div className="pitch-action-row">
-                            <Link className="pitch-primary-link" to="/overview">
-                              Open Interactive Site
+                            <Link className="pitch-primary-link" to={primaryAction.to}>
+                              {primaryAction.label}
                             </Link>
-                            <Link className="pitch-secondary-link" to="/architecture">
-                              View Architecture
+                            <Link className="pitch-secondary-link" to={secondaryAction.to}>
+                              {secondaryAction.label}
                             </Link>
                           </div>
                         </div>
@@ -228,8 +243,8 @@ function ExecutivePitchPage() {
                             <span />
                             <span />
                           </div>
-                          <p>Operational Picture</p>
-                          <strong>HLDA</strong>
+                          <p>{slide.plateLabel || 'Operational Picture'}</p>
+                          <strong>{slide.plateTitle || 'HLDA'}</strong>
                           <div className="pitch-stat-grid">
                             {slide.stats.map((stat) => (
                               <article key={stat.label}>
@@ -239,10 +254,10 @@ function ExecutivePitchPage() {
                             ))}
                           </div>
                           <div className="pitch-hero-lanes">
-                            {HERO_FOCUS_AREAS.map((area) => (
-                              <article key={area}>
-                                <span>{area}</span>
-                                <p>In scope for the MVP</p>
+                            {heroLanes.map((lane) => (
+                              <article key={lane.title}>
+                                <span>{lane.title}</span>
+                                <p>{lane.detail}</p>
                               </article>
                             ))}
                           </div>

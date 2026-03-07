@@ -63,10 +63,48 @@ export const overviewPillars = [
 
 export const executivePitchSlides = [
   {
-    id: 'hero',
+    id: 'who-we-are',
     kind: 'hero',
     step: '01',
     kicker: 'Precision Software Group',
+    title: 'Who Are We?',
+    headline: 'A small software team with real production history in secure, high-stakes systems.',
+    summary:
+      'PSG is the team proposing HLDA. The same people shaping the architecture would build it, support it, and stay close to it as it grows.',
+    stats: [
+      { label: 'Company Type', value: 'Independent Firm' },
+      { label: 'Work Style', value: 'Direct Ownership' },
+      { label: 'Focus', value: 'Secure + Reliable' },
+      { label: 'Track Record', value: 'Medtech + Liveops' }
+    ],
+    plateLabel: 'Track Record',
+    plateTitle: 'PSG',
+    lanes: [
+      {
+        title: 'Labrat',
+        detail: 'Built from scratch and supported in production for Medical Management Professionals.'
+      },
+      {
+        title: 'Security History',
+        detail: 'Roughly half a decade without a breach or major data-loss event.'
+      },
+      {
+        title: 'Liveops Experience',
+        detail: 'Production support for a gaming platform running at real scale.'
+      },
+      {
+        title: 'Delivery Style',
+        detail: 'The same people design the system, build it, and stay accountable for it.'
+      }
+    ],
+    primaryAction: { label: 'Open Summary', to: '/pitch-pack' },
+    secondaryAction: { label: 'Open Interactive Site', to: '/overview' }
+  },
+  {
+    id: 'hero',
+    kind: 'hero',
+    step: '02',
+    kicker: 'HLDA Platform',
     title: 'HLDA Platform',
     headline: 'A high-availability HLDA MVP built for dependable operations from day one.',
     summary:
@@ -74,12 +112,16 @@ export const executivePitchSlides = [
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
       { label: 'Operating Focus', value: 'Reliable + Secure' }
-    ]
+    ],
+    plateLabel: 'Operational Picture',
+    plateTitle: 'HLDA',
+    primaryAction: { label: 'Open Interactive Site', to: '/overview' },
+    secondaryAction: { label: 'View Architecture', to: '/architecture' }
   },
   {
     id: 'problem',
     kind: 'problem',
-    step: '02',
+    step: '03',
     kicker: 'The Problem',
     title: 'The current state is harder to trust than it should be.',
     summary:
@@ -102,7 +144,7 @@ export const executivePitchSlides = [
   {
     id: 'platform',
     kind: 'platform',
-    step: '03',
+    step: '04',
     kicker: 'The Platform',
     title: 'One platform from field device to command view.',
     summary:
@@ -129,7 +171,7 @@ export const executivePitchSlides = [
   {
     id: 'workflows',
     kind: 'workflow',
-    step: '04',
+    step: '05',
     kicker: 'Core Workflows',
     title: 'Built around the actual operating workflows.',
     summary:
@@ -156,7 +198,7 @@ export const executivePitchSlides = [
   {
     id: 'scope',
     kind: 'timeline',
-    step: '05',
+    step: '06',
     kicker: 'MVP Scope',
     title: 'The MVP is tightly scoped and easy to understand.',
     summary:
@@ -195,7 +237,7 @@ export const executivePitchSlides = [
   {
     id: 'control',
     kind: 'trust',
-    step: '06',
+    step: '07',
     kicker: 'Security And Control',
     title: 'Security is part of the build, not a clean-up phase.',
     summary:
@@ -222,7 +264,7 @@ export const executivePitchSlides = [
   {
     id: 'delivery',
     kind: 'proof',
-    step: '07',
+    step: '08',
     kicker: 'Why PSG',
     title: 'PSG has already done the kind of work HLDA requires.',
     summary:
@@ -249,7 +291,7 @@ export const executivePitchSlides = [
   {
     id: 'value',
     kind: 'value',
-    step: '08',
+    step: '09',
     kicker: 'What SFX Tactical Gets',
     title: 'What SFX Tactical gets by having PSG build the MVP.',
     summary:
@@ -276,7 +318,7 @@ export const executivePitchSlides = [
   {
     id: 'decision',
     kind: 'decision',
-    step: '09',
+    step: '10',
     kicker: 'Decision',
     title: 'The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.',
     summary:
