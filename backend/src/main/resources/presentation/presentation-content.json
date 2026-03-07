@@ -143,7 +143,7 @@
         "kicker": "HLDA Platform",
         "title": "HLDA Platform",
         "headline": "Turning the HILDA vision into a production system SFX Tactical can sell.",
-        "summary": "HILDA brings intelligence from and through the weapon. Our build makes that intelligence reliable, secure, and auditable. HLDA serves three markets with one platform: military operators tracking team welfare and weapon status in the field, law enforcement agencies managing armory accountability and tamper response, and manufacturers needing chain-of-custody visibility from production floor to receiving dock. The 12-week core build delivers the shared foundation all three depend on, with first market release following in six months.",
+        "summary": "HILDA brings intelligence from and through the weapon. Our build makes that intelligence reliable, secure, and auditable. HLDA serves at least three markets with one platform: military operators tracking team welfare and weapon status in the field, law enforcement agencies managing armory accountability and tamper response, and manufacturers needing chain-of-custody visibility from production floor to receiving dock. The 12-week core build delivers the shared foundation all of them depend on, with first market release following in six months.",
         "stats": [
           {
             "label": "MVP Window",
@@ -315,7 +315,7 @@
           },
           {
             "title": "Transit",
-            "text": "As Deputy Reyes drives south on Route 9, HLDA receives GPS updates from each safeguard every 30 seconds. The system confirms the vehicle is on the pre-approved route. Orientation data shows all four weapons remain horizontal and secured. Every position update is part of the same transfer record that started at checkout."
+            "text": "As Deputy Reyes drives south on Route 9, HLDA receives GPS updates from each safeguard every 30 seconds. The system confirms the vehicle is on the pre-approved route. Orientation data shows all four weapons remain horizontal and secured, ammunition count is unchanged, and no discharge events have been logged. Every position update is part of the same transfer record that started at checkout."
           },
           {
             "title": "Unlock Alert",
@@ -379,19 +379,19 @@
         "cards": [
           {
             "title": "Overwatch",
-            "text": "Staff Sergeant Coburn is coordinating a three-squad field exercise from the command post. Alpha and Charlie Squads are checking in on schedule. Bravo Squad, positioned in a valley draw 8 miles east, has missed their 0900 radio check. Coburn opens HLDA on his tablet."
+            "text": "Staff Sergeant Coburn is coordinating a three-squad field exercise from the command post. Alpha and Charlie Squads are checking in on schedule. Bravo Squad, positioned in a valley draw 8 miles east, has missed their 0900 radio check. Coburn opens HLDA on his tablet. His first concern is the welfare of his team."
           },
           {
             "title": "Live Status",
-            "text": "HLDA shows all six of Bravo Squad's weapons reporting GPS, orientation, and safeguard status via satellite relay. Coburn can see each operator's last known position, weapon lock state, shot count since last check-in (zero rounds fired), and the squad's movement track over the last hour. The squad is stationary at their assigned observation point. No shock events, no temperature anomalies, no unlock attempts."
+            "text": "HLDA shows all six of Bravo Squad's weapons reporting GPS, orientation, and safeguard status via satellite relay. Coburn can see each operator's last known position, weapon lock state, shot count since last check-in (zero rounds fired), and the squad's movement track over the last hour. The squad is stationary at their assigned observation point. No shock events, no temperature anomalies, no discharge alerts, no unlock attempts."
           },
           {
             "title": "Context",
-            "text": "Coburn taps the environmental overlay. HLDA pulls weather and elevation data for Bravo's position: they are at 4,200 feet in a narrow draw where radio propagation is poor. The context resolver confirms cellular connectivity in that area is intermittent. The safeguards are transmitting via store-and-forward through one operator's mobile device that has a satellite uplink. The radio silence is a terrain issue, not an emergency."
+            "text": "Coburn taps the environmental overlay. HLDA pulls weather and elevation data for Bravo's position: they are at 4,200 feet in a narrow draw where radio propagation is poor. The context resolver confirms cellular connectivity in that area is intermittent. The safeguards are transmitting via store-and-forward through one operator's mobile device that has a satellite uplink. The radio silence is a terrain issue, not an emergency. Coburn also checks nearest aid and supply points — the system shows distance and availability in case the situation changes."
           },
           {
             "title": "Decision",
-            "text": "Coburn logs the assessment in HLDA: Bravo Squad is at their assigned position, all weapons accounted for, radio silence attributed to terrain. He marks the missed check-in as resolved. When the exercise AAR is compiled, the incident, the data Coburn reviewed, and his resolution are already in the record. No one has to reconstruct the sequence from memory."
+            "text": "Coburn logs the assessment in HLDA: Bravo Squad is at their assigned position, all weapons accounted for, radio silence attributed to terrain. He marks the missed check-in as resolved. When the exercise AAR is compiled, the incident, the data Coburn reviewed, and his resolution are already in the record. No one has to reconstruct the sequence from memory. The same data that resolved a missed check-in would have triggered an immediate escalation if a discharge or shock event had appeared instead."
           }
         ]
       },
