@@ -19,7 +19,7 @@ function PitchPackPage() {
     },
     {
       title: 'Schedule',
-      description: '12-week schedule showing when each major deliverable lands.',
+      description: 'Phase-one schedule and the sequence that carries the build into release.',
       to: '/gantt'
     },
     {
@@ -37,8 +37,8 @@ function PitchPackPage() {
           <h1>PSG HLDA Proposal Summary</h1>
           <p className="hero-copy">
             Use this page after the main pitch when someone wants the written recap instead of the
-            slide-driven presentation. It condenses the PSG case, the MVP scope, the major details,
-            and the approvals attached to the build.
+            slide-driven presentation. It condenses the PSG case, the first 12 weeks, the path to
+            first release, and the major build details in one place.
           </p>
         </header>
       </section>
@@ -89,7 +89,7 @@ function PitchPackPage() {
       <section className="overview-block">
         <div className="board-header">
           <h2>Execution Watch Items</h2>
-          <p>These are the main delivery conditions PSG is already accounting for in the MVP plan.</p>
+          <p>These are the main delivery conditions PSG is already accounting for in the release plan.</p>
         </div>
         <div className="pack-grid">
           {topRisks.map((risk) => (

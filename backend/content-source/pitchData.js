@@ -11,9 +11,9 @@ export const navItems = [
 
 export const overviewStats = [
   { label: 'MVP Window', value: '12 Weeks' },
+  { label: 'Full Release Window', value: '6 Months' },
   { label: 'Core Workflows', value: '4' },
-  { label: 'Asset Traceability Goal', value: '95%' },
-  { label: 'AAR Turnaround Goal', value: '< 12 hr' }
+  { label: 'Asset Traceability Goal', value: '95%' }
 ]
 
 export const overviewPillars = [
@@ -34,7 +34,7 @@ export const overviewPillars = [
   {
     id: 'OP3',
     title: 'Schedule',
-    summary: 'Track when each major deliverable lands across the 12-week MVP.',
+    summary: 'Track when each major deliverable lands across the first 12 weeks and the path into release.',
     to: '/gantt',
     accent: '#ffcb05'
   },
@@ -55,7 +55,7 @@ export const overviewPillars = [
   {
     id: 'OP6',
     title: 'Summary',
-    summary: 'Read the short version: what HLDA is, what the MVP includes, key risks, and the decision required.',
+    summary: 'Read the short version: what HLDA is, how PSG would build it, the release path, and the key risks.',
     to: '/pitch-pack',
     accent: '#bfccd4'
   }
@@ -70,7 +70,7 @@ export const executivePitchSlides = [
     title: 'Who Are We?',
     headline: 'A small software team with real production history in secure, high-stakes systems.',
     summary:
-      'PSG is the team proposing HLDA. The same people shaping the architecture would build it, support it, and stay close to it as it grows.',
+      'PSG is a small firm with direct accountability. The same people shaping HLDA would build it, support it, and stay close to it as it moves from concept into release.',
     stats: [
       { label: 'Company Type', value: 'Independent Firm' },
       { label: 'Work Style', value: 'Direct Ownership' },
@@ -106,9 +106,9 @@ export const executivePitchSlides = [
     step: '02',
     kicker: 'HLDA Platform',
     title: 'HLDA Platform',
-    headline: 'A high-availability HLDA MVP built for dependable operations from day one.',
+    headline: 'A practical path from concept to first market release.',
     summary:
-      'HLDA can be built as a 12-week MVP with high availability, redundancy, and data reliability built in from the start.',
+      'HLDA can move from concept into a focused 12-week core build and onward to a first market release in roughly six months, with high availability, redundancy, and data reliability built in from the start.',
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
       { label: 'Full Release Window', value: '6 Months' },
@@ -153,7 +153,7 @@ export const executivePitchSlides = [
     cards: [
       {
         title: 'High Availability',
-        text: 'The MVP is designed so the core operating picture remains usable and dependable instead of collapsing into manual workarounds.'
+        text: 'The platform is designed so the core operating picture remains usable and dependable instead of collapsing into manual workarounds.'
       },
       {
         title: 'Redundancy',
@@ -165,7 +165,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Built To Grow',
-        text: 'The MVP is laid out cleanly enough that later phases can be added without tearing up the core of the system.'
+        text: 'The system is laid out cleanly enough that later phases and the first market release can be added without tearing up the core of the system.'
       }
     ]
   },
@@ -176,7 +176,7 @@ export const executivePitchSlides = [
     kicker: 'Core Workflows',
     title: 'Built around the actual operating workflows.',
     summary:
-      'The MVP stays focused on the workflows that prove the platform instead of burying the room in speculative features and implementation detail.',
+      'The first 12 weeks stay focused on the workflows that prove the platform instead of burying the room in speculative features and implementation detail.',
     cards: [
       {
         title: 'Armory Readiness',
@@ -200,10 +200,10 @@ export const executivePitchSlides = [
     id: 'scope',
     kind: 'timeline',
     step: '06',
-    kicker: 'MVP Scope',
-    title: 'The MVP is tightly scoped and easy to understand.',
+    kicker: 'Path To First Release',
+    title: 'The first 12 weeks establish the core without overbuilding.',
     summary:
-      'The first release proves the foundation, the live data path, and the core workflows without pretending the MVP has to answer every future requirement on day one.',
+      'Phase one establishes the foundation, the live data path, and the core workflows so HLDA can move into a first market release on a clean base instead of a rushed rewrite.',
     milestones: [
       {
         title: 'Foundation',
@@ -222,7 +222,7 @@ export const executivePitchSlides = [
         detail: 'Custody, cargo, mission, and reporting delivered on the shared platform.'
       },
       {
-        title: 'MVP Readiness',
+        title: 'Release Readiness',
         detail: 'Controls, rollback, observability, and safe release handling.'
       }
     ],
@@ -230,7 +230,7 @@ export const executivePitchSlides = [
       title: 'Why This Scope Works',
       items: [
         'It proves the hardest reliability problems first.',
-        'It keeps the first release small enough to deliver cleanly.',
+        'It keeps the first 12 weeks small enough to deliver cleanly.',
         'It reduces the risk of wasting time on a first build that has to be reworked later.'
       ]
     }
@@ -254,7 +254,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Release Safety',
-        text: 'Sandbox operations, rollback controls, and demo-safe handling are part of the MVP instead of an afterthought.'
+        text: 'Sandbox operations, rollback controls, and demo-safe handling are part of phase one instead of an afterthought.'
       },
       {
         title: 'System Visibility',
@@ -285,7 +285,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Continuity',
-        text: 'The same team can carry HLDA from MVP into later phases, which keeps context intact and lowers the risk of rework, handoff loss, or a messy reset after the first release.'
+        text: 'The same team can carry HLDA from the first 12 weeks into release and later phases, which keeps context intact and lowers the risk of rework, handoff loss, or a messy reset.'
       }
     ]
   },
@@ -294,9 +294,9 @@ export const executivePitchSlides = [
     kind: 'value',
     step: '09',
     kicker: 'What SFX Tactical Gets',
-    title: 'What SFX Tactical gets by having PSG build the MVP.',
+    title: 'What SFX Tactical gets by having PSG carry HLDA into first market release.',
     summary:
-      'The result is not just an MVP. It is a solid base built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting time on a weak first build.',
+      'The result is not just an early build. It is a solid base built by a team that already knows how to ship cleanly, keep systems up, protect the record, and avoid wasting time on a weak first release.',
     cards: [
       {
         title: 'High Availability',
@@ -312,7 +312,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'A Base To Build On',
-        text: 'A base SFX Tactical can grow from after the MVP without starting over or untangling a rushed first build.'
+        text: 'A base SFX Tactical can take through first market release and beyond without starting over or untangling a rushed first build.'
       }
     ]
   },
@@ -321,9 +321,9 @@ export const executivePitchSlides = [
     kind: 'decision',
     step: '10',
     kicker: 'Decision',
-    title: 'The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.',
+    title: 'HLDA has a practical path from concept to first market release with PSG.',
     summary:
-      'That path gives HLDA a reliable, secure starting point and avoids wasting time on a weak first build.'
+      'Start with the 12-week core build, keep the system coherent, and carry it forward on the same foundation into release.'
   }
 ]
 
@@ -357,9 +357,9 @@ export const executiveSummaryCards = [
   },
   {
     id: 'ES4',
-    title: 'What The MVP Includes',
+    title: 'What The First 12 Weeks Include',
     summary:
-      'The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build with high availability, redundancy, and data reliability built in from the start.'
+      'The first 12 weeks deliver secure access, live data intake, decision support, core workflows, and reporting, with high availability, redundancy, and data reliability built in from the start.'
   }
 ]
 
@@ -376,31 +376,31 @@ export const executiveSummarySections = [
   },
   {
     id: 'scope',
-    title: 'MVP Scope',
+    title: 'Phase One Scope',
     items: [
       'Secure login and access control for the web console and field-facing flows.',
       'Bluetooth/device intake, partner-feed intake, and a clean ingest layer.',
       'Incident handling, cargo tracking, custody tracking, mission views, and reporting.',
-      'Operational controls, observability, and rollback paths for safe demos and MVP usage.'
+      'Operational controls, observability, and rollback paths for safe demos and early release use.'
     ]
   },
   {
     id: 'proof',
-    title: 'What The MVP Is Meant To Prove',
+    title: 'What The First 12 Weeks Prove',
     items: [
       'A single platform can replace fragmented traceability and status workflows.',
-      'High availability, redundancy, and data reliability can be built into the MVP from day one.',
+      'High availability, redundancy, and data reliability can be built into the system from day one.',
       'Field data and partner updates can produce one current operational picture.',
       'Reporting can be generated from system history instead of manual reconstruction.'
     ]
   },
   {
     id: 'result',
-    title: 'What Leadership Gets After 12 Weeks',
+    title: 'What Leadership Gets In The First 12 Weeks',
     items: [
-      'A working MVP that demonstrates the core HLDA workflows end to end.',
+      'A working phase-one platform that demonstrates the core HLDA workflows end to end.',
       'A base system that is understandable, modular, and ready for later expansion.',
-      'A concrete basis for deciding whether to expand beyond the MVP.',
+      'A concrete basis for carrying HLDA into first market release.',
       'Confidence that the system was built by a team with real security and uptime experience and did not cut corners on the first release.'
     ]
   }
@@ -409,9 +409,9 @@ export const executiveSummarySections = [
 export const topRisks = [
   {
     id: 'R1',
-    title: 'Scope grows before the first release is proven',
+    title: 'Scope grows before the first release path is settled',
     mitigation:
-      'Keep the MVP anchored on traceability, alerting, mission support, cargo visibility, and reporting. Defer adjacent ideas.',
+      'Keep phase one anchored on traceability, alerting, mission support, cargo visibility, and reporting. Defer adjacent ideas.',
     severity: 'High',
     probability: 66,
     impact: 91
@@ -437,7 +437,7 @@ export const topRisks = [
 ]
 
 export const decisionAsks = [
-  'The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.',
-  'That build should stay on one shared system with secure web and field surfaces and clean data flow.',
-  'The milestone plan is the starting point for the first release.'
+  'HLDA has a practical path from concept to first market release, starting with a focused 12-week core build.',
+  'That path stays strongest when it remains one shared system with secure web and field surfaces and clean data flow.',
+  'The milestone plan provides the working sequence from phase one into first release.'
 ]

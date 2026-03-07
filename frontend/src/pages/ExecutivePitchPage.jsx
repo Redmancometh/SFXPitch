@@ -6,19 +6,19 @@ import './ExecutivePitchPage.css'
 const DEFAULT_HERO_LANES = [
   {
     title: 'Custody Control',
-    detail: 'In scope for the MVP'
+    detail: 'In scope for phase one'
   },
   {
     title: 'Cargo Visibility',
-    detail: 'In scope for the MVP'
+    detail: 'In scope for phase one'
   },
   {
     title: 'Incident Response',
-    detail: 'In scope for the MVP'
+    detail: 'In scope for phase one'
   },
   {
     title: 'Leadership Reporting',
-    detail: 'In scope for the MVP'
+    detail: 'In scope for phase one'
   }
 ]
 
@@ -328,7 +328,7 @@ function ExecutivePitchPage() {
 
                         <div className="pitch-close-panel">
                           <p>Path Forward</p>
-                          <strong>The strongest path is a focused HLDA MVP delivered by PSG.</strong>
+                          <strong>Start clean, keep the system coherent, and carry it forward on the same foundation.</strong>
                           <span>
                             The interactive site remains available for diligence on modules, milestones, schedule, architecture, and the written summary.
                           </span>
