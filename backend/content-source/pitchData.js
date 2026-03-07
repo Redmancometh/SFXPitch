@@ -124,28 +124,75 @@ export const executivePitchSlides = [
     kind: 'problem',
     step: '03',
     kicker: 'Challenges',
-    title: 'Challenges HLDA has to solve cleanly from day one.',
+    title: 'HLDA has to solve more than one obvious problem at once.',
     summary:
-      'The hard part is not any one feature by itself. It is getting connected devices, live tracking, alerts, access control, and reporting to behave like one reliable system across web, mobile, and field use.',
+      'What looks simple in a feature list becomes difficult in execution because identity, devices, connectivity, location, access actions, and reporting all have to work together under real conditions.',
     cards: [
       {
-        title: 'Connected Device Intake',
-        text: 'Field devices have to pair cleanly, send status reliably, and keep data moving even when the primary path drops and Bluetooth or mobile fallback takes over.'
+        title: 'Identity Across Surfaces',
+        text: 'The system has to handle web and mobile login, secondary users, biometrics or PINs, and role-based access without turning account control into a mess.'
       },
       {
-        title: 'Live Tracking + History',
-        text: 'Location updates, movement events, custody changes, and cargo state all need to land in one trustworthy record with enough history to explain what actually happened.'
+        title: 'Device Onboarding',
+        text: 'Safeguards have to be discovered, registered, named, configured, and associated cleanly, including Bluetooth pairing, WiFi setup, and device metadata.'
       },
       {
-        title: 'Alerts + Action',
-        text: 'The system has to turn raw events into alerts, lock or unlock decisions, user actions, and follow-up reporting without forcing operators to bounce between disconnected tools.'
+        title: 'Location And Movement',
+        text: 'Real-time tracking, map views, location history, and geofencing all have to stay current without losing continuity when connectivity changes.'
+      },
+      {
+        title: 'Secure Access Actions',
+        text: 'Check-in, check-out, lock, and unlock actions all need identity verification, audit trails, and clear failure handling when the system or device path is degraded.'
+      },
+      {
+        title: 'Alert Handling',
+        text: 'Alerts are not just notifications. Users need acknowledgment, response, resolution, escalation, and cross-platform delivery that still works when teams are mobile.'
+      },
+      {
+        title: 'Reporting Burden',
+        text: 'If event history, movement, incidents, and user actions do not stay tied together, every leadership update turns into manual reconstruction.'
+      }
+    ]
+  },
+  {
+    id: 'challenge-depth',
+    kind: 'problem',
+    step: '04',
+    kicker: 'Challenge Depth',
+    title: 'The hard part is keeping all of that coherent under stress.',
+    summary:
+      'The PDF makes the system seams clear: offline behavior, fallback routing, event history, notification delivery, and one shared picture across web, mobile, and device flows. Those are build problems, not just feature bullets.',
+    cards: [
+      {
+        title: 'Offline + Sync',
+        text: 'Mobile clients have to continue capturing critical actions and data offline, then safely synchronize later without corrupting the record.'
+      },
+      {
+        title: 'Fallback Connectivity',
+        text: 'When direct cloud paths fail, data may need to bridge through Bluetooth or WiFi and then move back into the main platform when connectivity returns.'
+      },
+      {
+        title: 'Event History',
+        text: 'Movement and non-movement events need to be searchable, filterable, role-scoped, and preserved well enough to explain what actually happened.'
+      },
+      {
+        title: 'Notification Routing',
+        text: 'Alerts and notifications have to reach the right people across web, mobile, push, and messaging channels without losing delivery accountability.'
+      },
+      {
+        title: 'One Shared Picture',
+        text: 'Dashboard views, maps, logs, alerts, and reports all need to point back to the same live state instead of becoming separate truths.'
+      },
+      {
+        title: 'Release Complexity',
+        text: 'A first release has to cover enough of these seams to be real, while still staying coherent enough that it does not collapse into rework.'
       }
     ]
   },
   {
     id: 'platform',
     kind: 'platform',
-    step: '04',
+    step: '05',
     kicker: 'Our HLDA Build',
     title: 'Our version keeps HLDA coherent from day one.',
     summary:
@@ -172,7 +219,7 @@ export const executivePitchSlides = [
   {
     id: 'operational-picture',
     kind: 'workflow',
-    step: '05',
+    step: '06',
     kicker: 'One Operational Picture',
     title: 'Field, command, and leadership stay on the same live picture.',
     summary:
@@ -199,7 +246,7 @@ export const executivePitchSlides = [
   {
     id: 'asset-journey',
     kind: 'workflow',
-    step: '06',
+    step: '07',
     kicker: 'Asset Journey',
     title: 'One asset can be followed from custody to incident to report.',
     summary:
@@ -226,7 +273,7 @@ export const executivePitchSlides = [
   {
     id: 'executive-reporting',
     kind: 'proof',
-    step: '07',
+    step: '08',
     kicker: 'Executive Reporting',
     title: 'Executive reporting without manual reconstruction.',
     summary:
@@ -253,7 +300,7 @@ export const executivePitchSlides = [
   {
     id: 'scope',
     kind: 'timeline',
-    step: '08',
+    step: '09',
     kicker: 'Week 12 To Month 6',
     title: 'Phase one gives our HLDA build a real path into first release.',
     summary:
@@ -288,7 +335,7 @@ export const executivePitchSlides = [
   {
     id: 'control',
     kind: 'trust',
-    step: '09',
+    step: '10',
     kicker: 'Security And Control',
     title: 'Security is part of the build, not a clean-up phase.',
     summary:
@@ -315,7 +362,7 @@ export const executivePitchSlides = [
   {
     id: 'delivery',
     kind: 'proof',
-    step: '10',
+    step: '11',
     kicker: 'Why PSG',
     title: 'PSG has already done the kind of work HLDA requires.',
     summary:
@@ -342,7 +389,7 @@ export const executivePitchSlides = [
   {
     id: 'value',
     kind: 'value',
-    step: '11',
+    step: '12',
     kicker: 'What SFX Tactical Gets',
     title: 'What SFX Tactical gets by having PSG carry HLDA into first market release.',
     summary:
@@ -369,7 +416,7 @@ export const executivePitchSlides = [
   {
     id: 'decision',
     kind: 'decision',
-    step: '12',
+    step: '13',
     kicker: 'Decision',
     title: 'HLDA has a practical path from concept to first market release with PSG.',
     summary:
