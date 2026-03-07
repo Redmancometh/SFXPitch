@@ -154,6 +154,18 @@ function renderAssetJourneySlide(slide) {
         <p className="pitch-summary">{slide.summary}</p>
       </div>
 
+      <div className="pitch-journey-brief">
+        <div>
+          <p>{slide.scenarioLabel || 'Scenario'}</p>
+          <strong>{slide.scenarioName || 'Asset Trace'}</strong>
+        </div>
+        <div className="pitch-journey-meta">
+          {(slide.scenarioMeta || []).map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      </div>
+
       <div className="pitch-journey-board">
         <div className="pitch-journey-track" aria-hidden="true" />
         {slide.cards.map((card, index) => (
@@ -190,6 +202,24 @@ function renderExecutiveReportingSlide(slide) {
           </div>
         </header>
 
+        <div className="pitch-report-metrics">
+          {(slide.briefMetrics || []).map((metric) => (
+            <article key={metric.label}>
+              <span>{metric.label}</span>
+              <strong>{metric.value}</strong>
+            </article>
+          ))}
+        </div>
+
+        <div className="pitch-report-question-rail">
+          {(slide.briefQuestions || []).map((question) => (
+            <article key={question}>
+              <span>Question</span>
+              <strong>{question}</strong>
+            </article>
+          ))}
+        </div>
+
         <div className="pitch-report-grid">
           <article className="pitch-report-card pitch-report-card-primary">
             <p>{currentStatus.title}</p>
@@ -216,6 +246,38 @@ function renderExecutiveReportingSlide(slide) {
           </article>
         </div>
       </div>
+    </div>
+  )
+}
+
+function renderControlSlide(slide) {
+  return (
+    <div className="pitch-control-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-control-stack">
+        {slide.cards.map((card, index) => (
+          <article key={card.title} className="pitch-control-band">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <strong>{card.title}</strong>
+              <p>{card.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <aside className="pitch-control-outcomes">
+        <p>What This Buys Us</p>
+        <ul>
+          {(slide.outcomes || []).map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </aside>
     </div>
   )
 }
@@ -432,6 +494,8 @@ function ExecutivePitchPage() {
 
                     {slide.id === 'executive-reporting' ? renderExecutiveReportingSlide(slide) : null}
 
+                    {slide.id === 'control' ? renderControlSlide(slide) : null}
+
                     {slide.id === 'scope' ? renderReleasePathSlide(slide) : null}
 
                     {(slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow') &&
@@ -476,7 +540,8 @@ function ExecutivePitchPage() {
                     ) : null}
 
                     {(slide.kind === 'trust' || slide.kind === 'proof' || slide.kind === 'value') &&
-                    slide.id !== 'executive-reporting' ? (
+                    slide.id !== 'executive-reporting' &&
+                    slide.id !== 'control' ? (
                       <div className="pitch-content-layout">
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>

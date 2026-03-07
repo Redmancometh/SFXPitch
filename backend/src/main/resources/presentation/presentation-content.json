@@ -248,24 +248,32 @@
         "kind": "workflow",
         "step": "07",
         "kicker": "Asset Journey",
-        "title": "One asset can be followed from custody to incident to report.",
-        "summary": "Our HLDA build does not lose continuity when an asset changes hands, moves locations, or becomes part of an incident. The history stays intact.",
+        "title": "One transfer can be followed end to end without losing the story.",
+        "summary": "Scenario: an issued safeguard leaves the armory, moves in transit, throws an exception, and still produces a clean record for command and leadership. Our build keeps that story intact from start to finish.",
+        "scenarioLabel": "Scenario",
+        "scenarioName": "Transfer 0312",
+        "scenarioMeta": [
+          "Armory issue",
+          "Transit movement",
+          "Exception event",
+          "Leadership brief"
+        ],
         "cards": [
           {
-            "title": "Custody",
-            "text": "The record starts with who had the asset, where it was assigned, and what its current readiness state was."
+            "title": "Issue",
+            "text": "The record begins with who checked the safeguard out, which asset it belongs to, where it was assigned, and what state it was in when it left the armory."
           },
           {
-            "title": "Transit",
-            "text": "Movement, transfer, and location changes stay attached to that same record instead of falling into a side channel."
+            "title": "Movement",
+            "text": "Transit updates, location changes, and handoffs stay attached to that same record instead of disappearing into a separate tracking view."
           },
           {
-            "title": "Exception Or Incident",
-            "text": "If something goes wrong, alerts, actions, and the timeline all attach to the asset history already in progress."
+            "title": "Exception",
+            "text": "When the transfer deviates or a safeguard event is triggered, alerts, actions, and the timeline attach to the existing history already in progress."
           },
           {
-            "title": "Report",
-            "text": "After-action reporting comes from the same record, so leadership does not get a secondhand reconstruction of what happened."
+            "title": "Brief",
+            "text": "Command and leadership get the same story pulled from the live record, not a secondhand reconstruction made after the fact."
           }
         ]
       },
@@ -274,8 +282,27 @@
         "kind": "proof",
         "step": "08",
         "kicker": "Executive Reporting",
-        "title": "Executive reporting without manual reconstruction.",
-        "summary": "Leadership should not have to wait for someone to reconcile five systems after the fact. When the underlying record is clean, the report is already there.",
+        "title": "Leadership gets answers without waiting for a manual rebuild of the story.",
+        "summary": "The reporting surface should answer the handful of questions executives actually ask: what is happening now, what needs attention, what changed, and what happened if something went wrong.",
+        "briefMetrics": [
+          {
+            "label": "Active Exceptions",
+            "value": "Visible Now"
+          },
+          {
+            "label": "Current Asset State",
+            "value": "Live"
+          },
+          {
+            "label": "Incident Timeline",
+            "value": "Traceable"
+          }
+        ],
+        "briefQuestions": [
+          "What needs attention right now?",
+          "Which asset or transfer changed state?",
+          "If there was an incident, what exactly happened?"
+        ],
         "cards": [
           {
             "title": "Current Status",
@@ -334,24 +361,30 @@
         "kind": "trust",
         "step": "10",
         "kicker": "Security And Control",
-        "title": "Security is part of the build, not a clean-up phase.",
-        "summary": "PSG would approach HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and system controls built in from the start.",
+        "title": "Control is designed into the system, not layered on after trouble starts.",
+        "summary": "PSG would approach HLDA the same way it handled Labrat: secure access, durable records, auditable changes, and operational controls built in from the start because trust comes from how the system behaves under pressure.",
+        "outcomes": [
+          "Leadership can trust that sensitive actions are attributable.",
+          "Operators can see why a command failed instead of guessing.",
+          "Demos and early releases stay governed instead of improvised.",
+          "The system remains explainable when questions are asked later."
+        ],
         "cards": [
           {
             "title": "Access Boundaries",
-            "text": "Authenticated sessions, role-scoped permissions, and explicit API boundaries."
+            "text": "Authenticated sessions, role-scoped permissions, secondary checks for sensitive actions, and explicit API boundaries."
           },
           {
             "title": "Audit Trail",
-            "text": "Policy changes, overrides, and workflow mutations are captured instead of disappearing into manual processes."
+            "text": "Policy changes, overrides, lock or unlock actions, and workflow mutations are captured instead of disappearing into manual processes."
           },
           {
             "title": "Release Safety",
-            "text": "Sandbox operations, rollback controls, and demo-safe handling are part of phase one instead of an afterthought."
+            "text": "Sandbox operations, rollback controls, and demo-safe handling are part of phase one instead of getting improvised in front of stakeholders."
           },
           {
             "title": "System Visibility",
-            "text": "Health, traces, and queue visibility are built in so the system can be trusted when it is shown live."
+            "text": "Health, traces, queue visibility, and failure context are built in so the system can be trusted when it is shown live and understood when it misbehaves."
           }
         ]
       },
