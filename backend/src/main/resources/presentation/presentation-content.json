@@ -205,8 +205,8 @@
         "kind": "proof",
         "step": "07",
         "kicker": "Why PSG",
-        "title": "PSG is built for reliable software operations over time.",
-        "summary": "PSG is structured around delivery, support, and operational accountability. The build approach is practical, steady, and designed to avoid rework, instability, and preventable misses in the first release.",
+        "title": "PSG has already done the kind of work HLDA requires.",
+        "summary": "PSG is a small team, but the work is direct and accountable. The same people designing HLDA are the ones building it, supporting it, and carrying responsibility for whether it stays stable in real use.",
         "cards": [
           {
             "title": "Regulated Systems Record",
@@ -221,8 +221,8 @@
             "text": "PSG currently supports a gaming liveops platform serving more than 20 million players and the records behind their purchases, redemptions, bans, currencies, and stats."
           },
           {
-            "title": "Partner Model",
-            "text": "PSG is positioned to build the MVP cleanly now and remain the software partner behind the platform as HLDA grows, without forcing SFX Tactical into a messy reset after the first release."
+            "title": "Continuity",
+            "text": "The same team can carry HLDA from MVP into later phases, which keeps context intact and lowers the risk of rework, handoff loss, or a messy reset after the first release."
           }
         ]
       },
@@ -1363,7 +1363,7 @@
           "PSG built Labrat from scratch and served as the company's full technical function.",
           "Across roughly half a decade, Labrat had no breach and no major data-loss event.",
           "PSG combines regulated-system discipline, defense-sector awareness, and current high-scale gaming liveops experience.",
-          "PSG is pitching HLDA as a long-term software partner with pragmatic operators doing the actual work."
+          "PSG would approach HLDA as a long-term build partner with the same people staying close to the platform as it grows."
         ]
       },
       {
