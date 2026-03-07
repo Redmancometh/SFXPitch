@@ -170,36 +170,63 @@ export const executivePitchSlides = [
     ]
   },
   {
-    id: 'workflows',
+    id: 'signal-flow',
     kind: 'workflow',
     step: '05',
-    kicker: 'Core Workflows',
-    title: 'Built around the actual operating workflows.',
+    kicker: 'From Signal To Decision',
+    title: 'HLDA turns raw field signals into decisions leadership can trust.',
     summary:
-      'The first 12 weeks stay focused on the workflows that prove the platform instead of burying the room in speculative features and implementation detail.',
+      'The point is not to collect more raw events. It is to validate them, reconcile them, and turn them into one current operational picture that can drive immediate action.',
     cards: [
       {
-        title: 'Armory Readiness',
-        text: 'Track custody, condition, useful-life signals, and readiness without stitching together separate records.'
+        title: 'Field Signal',
+        text: 'Bluetooth devices, mobile users, and partner feeds send custody changes, movement updates, health status, and event signals into one intake path.'
       },
       {
-        title: 'Cargo Transit',
-        text: 'Follow movement, delays, discrepancies, and exceptions through one current cargo state.'
+        title: 'Validation + Reconciliation',
+        text: 'HLDA checks the signal, aligns it to the right asset or mission context, and filters out the noise that would otherwise confuse operators.'
       },
       {
-        title: 'Incident Response',
-        text: 'Turn live signals into alerts, cases, and timelines that can be understood and acted on fast.'
+        title: 'Operational Picture',
+        text: 'The system updates one live record for custody, cargo, incidents, and mission state so teams are not operating from conflicting versions.'
       },
       {
-        title: 'Leadership Reporting',
-        text: 'Generate after-action reporting and rollups from captured system history.'
+        title: 'Immediate Action',
+        text: 'Alerts, workflow updates, and leadership reporting fall out of that same record instead of being rebuilt later from scattered notes.'
+      }
+    ]
+  },
+  {
+    id: 'executive-reporting',
+    kind: 'proof',
+    step: '06',
+    kicker: 'Executive Reporting',
+    title: 'Executive reporting without manual reconstruction.',
+    summary:
+      'Leadership should not have to wait for someone to reconcile five systems after the fact. When the underlying record is clean, the report is already there.',
+    cards: [
+      {
+        title: 'Current Status',
+        text: 'One view of asset state, cargo status, incidents, and mission posture without separate brief prep every time leadership asks for an update.'
+      },
+      {
+        title: 'Exceptions',
+        text: 'Delays, discrepancies, access issues, and priority alerts are already surfaced with the context needed to explain why they matter.'
+      },
+      {
+        title: 'Incident Timeline',
+        text: 'When something goes wrong, HLDA can show what happened, when it happened, and who acted, without rebuilding the sequence by hand.'
+      },
+      {
+        title: 'After-Action Rollup',
+        text: 'Reporting comes directly from system history, which cuts down on briefing prep and lowers the risk of leadership being shown a partial or incorrect picture.'
       }
     ]
   },
   {
     id: 'scope',
     kind: 'timeline',
-    step: '06',
+    step: '07',
     kicker: 'Path To First Release',
     title: 'The first 12 weeks establish the core without overbuilding.',
     summary:
@@ -238,7 +265,7 @@ export const executivePitchSlides = [
   {
     id: 'control',
     kind: 'trust',
-    step: '07',
+    step: '08',
     kicker: 'Security And Control',
     title: 'Security is part of the build, not a clean-up phase.',
     summary:
@@ -265,7 +292,7 @@ export const executivePitchSlides = [
   {
     id: 'delivery',
     kind: 'proof',
-    step: '08',
+    step: '09',
     kicker: 'Why PSG',
     title: 'PSG has already done the kind of work HLDA requires.',
     summary:
@@ -292,7 +319,7 @@ export const executivePitchSlides = [
   {
     id: 'value',
     kind: 'value',
-    step: '09',
+    step: '10',
     kicker: 'What SFX Tactical Gets',
     title: 'What SFX Tactical gets by having PSG carry HLDA into first market release.',
     summary:
@@ -319,7 +346,7 @@ export const executivePitchSlides = [
   {
     id: 'decision',
     kind: 'decision',
-    step: '10',
+    step: '11',
     kicker: 'Decision',
     title: 'HLDA has a practical path from concept to first market release with PSG.',
     summary:
