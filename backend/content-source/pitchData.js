@@ -73,8 +73,8 @@ export const executivePitchSlides = [
       'PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability by the same two developers who have already delivered secure regulated systems and large-scale live platforms.',
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
-      { label: 'Delivery Team', value: 'Brendan + Colin' },
-      { label: 'Scale Proof', value: '20M+ player records' },
+      { label: 'Delivery Team', value: '2 PSG operators' },
+      { label: 'Scale Proof', value: '20M+ players' },
       { label: 'Security Proof', value: '5 years, no major breach' }
     ]
   },
@@ -226,25 +226,25 @@ export const executivePitchSlides = [
     kind: 'proof',
     step: '07',
     kicker: 'Why PSG',
-    title: 'PSG has already done the hard parts in real environments.',
+    title: 'PSG operates like a long-term software partner, not a slide-deck vendor.',
     summary:
-      'This is not a concept team trying to learn on the job. Brendan and Colin have already built and supported systems where uptime, trust, and protected records were non-negotiable.',
+      'PSG is structured around delivery, support, and operational accountability. The same team that builds the platform is the team that understands how it has to run over time.',
     cards: [
       {
-        title: 'Labrat Track Record',
-        text: 'Brendan and Colin built and supported Labrat for Medical Management Professionals. Across roughly five years there was not a single breach and no major data-loss event.'
+        title: 'Regulated Systems Record',
+        text: 'PSG built and supported Labrat for Medical Management Professionals. Across roughly five years there was not a single breach and no major data-loss event.'
       },
       {
-        title: 'Brendan',
-        text: 'Brendan created Labrat with Colin, handled both frontend and backend delivery, brings defense-sector experience, and currently supports a liveops platform operating at large scale.'
+        title: 'Pragmatic Delivery',
+        text: 'PSG has already built from scratch, carried both frontend and backend responsibility, and supported production systems without hiding behind theory or handoffs.'
       },
       {
-        title: 'Colin',
-        text: 'Colin co-created Labrat, served as CTO, acted as the primary client-facing representative, and combined executive communication with hands-on delivery.'
+        title: 'Scale Experience',
+        text: 'PSG currently supports a gaming liveops platform serving more than 20 million players and the records behind their purchases, redemptions, bans, currencies, and stats.'
       },
       {
-        title: 'Scale And Reliability Proof',
-        text: 'PSG already understands how to support sensitive records, sustain uptime, and run systems where reliability failures would be unacceptable.'
+        title: 'Partner Model',
+        text: 'PSG is positioned to build the MVP cleanly now and remain the software partner behind the platform as HLDA grows.'
       }
     ]
   },
@@ -280,7 +280,7 @@ export const executivePitchSlides = [
     kind: 'decision',
     step: '09',
     kicker: 'Decision',
-    title: 'Approve PSG to build the HLDA MVP.',
+    title: 'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.',
     summary:
       'Approve PSG for the 12-week HLDA MVP build. The main pitch keeps the story clear, and the interactive site is there when the room wants to inspect the modules, milestones, schedule, and architecture in detail.'
   }
@@ -306,13 +306,13 @@ export const executiveSummaryCards = [
     id: 'ES2',
     title: 'Why PSG',
     summary:
-      'PSG is Brendan and Colin: the same two developers who built Labrat from scratch and supported it for Medical Management Professionals without a breach or major data-loss event.'
+      'PSG built Labrat from scratch and supported it for Medical Management Professionals without a breach or major data-loss event.'
   },
   {
     id: 'ES3',
     title: 'Why This Team Scales',
     summary:
-      'Brendan also supports a liveops gaming platform serving 20M+ players and their records, which proves PSG already understands security, uptime, and scale.'
+      'PSG also supports a liveops gaming platform serving 20M+ players, which proves the team already understands security, uptime, and scale.'
   },
   {
     id: 'ES4',
@@ -327,10 +327,10 @@ export const executiveSummarySections = [
     id: 'psg',
     title: 'Why PSG Is Credible',
     items: [
-      'Brendan and Colin built Labrat from scratch and served as the company’s entire technical function.',
+      'PSG built Labrat from scratch and served as the company’s full technical function.',
       'Across roughly half a decade, Labrat had no breach and no major data-loss event.',
-      'Brendan brings direct defense-sector experience and current high-scale gaming liveops experience.',
-      'Colin combined CTO responsibilities, client liaison work, and hands-on development on the product.'
+      'PSG combines regulated-system discipline, defense-sector awareness, and current high-scale gaming liveops experience.',
+      'PSG is pitching HLDA as a long-term software partner with pragmatic operators doing the actual work.'
     ]
   },
   {
@@ -396,7 +396,7 @@ export const topRisks = [
 ]
 
 export const decisionAsks = [
-  'Approve PSG to build the 12-week HLDA MVP and its initial scope.',
+  'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.',
   'Approve the platform approach: mobile and web clients, one Spring Boot backend, relational storage, a forward cache, and governed integrations.',
   'Approve the milestone plan and PSG as the delivery team for the MVP.'
 ]

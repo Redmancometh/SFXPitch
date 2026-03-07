@@ -65,11 +65,18 @@
 
 ## Pending Questions
 11. Strategic partner or build-focused team?
+   - long-term partner
+
 12. Preferred PSG tone:
-   - elite engineering firm
    - pragmatic operators
-   - trusted technical partner
-   - or another direction
+
 13. Should the deck emphasize Brendan and Colin by name repeatedly, or mostly say PSG and introduce the team once?
+   - do not name them specifically in the outward-facing pitch
+
 14. How aggressive should the `20M+` proof point sound?
+   - keep `20M+ players`
+   - user note: that implies far more than 20M+ records because each player can have multiple purchases, redemptions, bans, currencies, stats, and related history
+
 15. Exact preferred final approval ask wording
+   - `Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.`
+   - 4-agent consensus reached after a second-round finalist review
