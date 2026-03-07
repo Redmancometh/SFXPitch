@@ -93,8 +93,8 @@ function ExecutivePitchPage() {
         <div className="pitch-toolbar-brand">
           <span className="pitch-toolbar-mark" aria-hidden="true" />
           <div>
-            <p>SFx Tactical</p>
-            <span>HLDA MVP Pitch</span>
+            <p>PSG</p>
+            <span>Precision Software Group | HLDA Proposal</span>
           </div>
         </div>
 

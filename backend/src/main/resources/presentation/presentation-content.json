@@ -39,10 +39,10 @@
         "id": "hero",
         "kind": "hero",
         "step": "01",
-        "kicker": "Executive Overview",
+        "kicker": "Precision Software Group",
         "title": "HLDA Platform",
         "headline": "One controlled operating picture for custody, cargo, incidents, and reporting.",
-        "summary": "HLDA replaces fragmented status checks, manual reconstruction, and disconnected portals with one secure platform leadership can actually operate from.",
+        "summary": "Precision Software Group is proposing HLDA as a secure, scalable MVP built by the same team that has already supported regulated systems and large live platforms without major security or data-loss failures.",
         "stats": [
           {
             "label": "MVP Window",
@@ -53,12 +53,12 @@
             "value": "4"
           },
           {
-            "label": "User Surfaces",
-            "value": "2"
+            "label": "Delivery Team",
+            "value": "Brendan + Colin"
           },
           {
-            "label": "Backend Baseline",
-            "value": "1 Spring runtime"
+            "label": "Scale Proof",
+            "value": "20M+ player records"
           }
         ]
       },
@@ -178,9 +178,9 @@
         "id": "control",
         "kind": "trust",
         "step": "06",
-        "kicker": "Control",
-        "title": "Controlled by design.",
-        "summary": "The platform is built so access, decisions, and operational changes can be explained, approved, and audited from the first release forward.",
+        "kicker": "Security And Control",
+        "title": "Security is part of the build, not a clean-up phase.",
+        "summary": "PSG approaches HLDA the same way Brendan and Colin handled Labrat: clear access boundaries, durable records, auditable changes, and operational controls built in from the beginning.",
         "cards": [
           {
             "title": "Access Boundaries",
@@ -204,25 +204,25 @@
         "id": "delivery",
         "kind": "proof",
         "step": "07",
-        "kicker": "Delivery",
-        "title": "Credible in 12 weeks.",
-        "summary": "The delivery sequence lands visible progress at each step instead of hiding value until the end of the build.",
+        "kicker": "Why PSG",
+        "title": "PSG has already done the hard parts.",
+        "summary": "This is not a theory deck. Brendan and Colin have already built and supported systems where secure records, uptime, and operator trust actually mattered.",
         "cards": [
           {
-            "title": "One Shared Backend",
-            "text": "A single Spring runtime keeps the MVP coherent instead of splitting it into disconnected demos."
+            "title": "Labrat Track Record",
+            "text": "Brendan and Colin built and supported Labrat for Medical Management Professionals. Across roughly five years there was not a single breach and no major data-loss event."
           },
           {
-            "title": "Reusable Data Plane",
-            "text": "Relational storage, the forward cache, and governed ingress are reused across every workflow instead of rebuilt per feature."
+            "title": "Defense And Gaming Experience",
+            "text": "Brendan brings direct defense-sector experience and gaming delivery experience, which matters for products that need operational clarity, controlled access, and reliable runtime behavior."
           },
           {
-            "title": "Milestones Match Dependencies",
-            "text": "Foundation comes first, then live data, then decision support, then the workflow surfaces that depend on them."
+            "title": "High-Scale LiveOps",
+            "text": "Brendan currently supports a gaming liveops platform that handles more than 20 million players and their records, including purchases, currencies, and stats, without significant operational hiccups."
           },
           {
-            "title": "Readiness Is Included",
-            "text": "Observability, approvals, and rollback are in scope for the MVP, not deferred to a later clean-up phase."
+            "title": "Direct Builder Access",
+            "text": "HLDA is being proposed by the same two senior developers who would build it. Architecture, implementation, support, and security responsibility stay close to the people doing the work."
           }
         ]
       },
@@ -230,9 +230,9 @@
         "id": "value",
         "kind": "value",
         "step": "08",
-        "kicker": "Leadership Value",
-        "title": "What leadership gets from the MVP.",
-        "summary": "The result is not just more visibility. It is better operational control, less manual reconciliation, and a grounded basis for expand or no-expand decisions.",
+        "kicker": "What You Get",
+        "title": "What you get by having PSG build the MVP.",
+        "summary": "The result is not just an MVP. It is a working foundation built by a team that already knows how to protect records, support live systems, and keep scope disciplined.",
         "cards": [
           {
             "title": "One Current Picture",
@@ -244,11 +244,11 @@
           },
           {
             "title": "A Foundation To Extend",
-            "text": "The architecture is modular enough to add later workflows without rebuilding the base system."
+            "text": "The architecture is modular enough to add later workflows without rebuilding the base system or replacing the original delivery team."
           },
           {
             "title": "A Real Expand / No-Expand Decision",
-            "text": "Leadership gets evidence from a working MVP instead of debating abstract requirements."
+            "text": "Leadership gets evidence from a working MVP and from PSG’s actual execution quality instead of debating abstract requirements."
           }
         ]
       },
@@ -257,8 +257,8 @@
         "kind": "decision",
         "step": "09",
         "kicker": "Decision",
-        "title": "Approve the MVP. Use the interactive site for the deep dive.",
-        "summary": "The main pitch stays focused. The interactive site carries the module, milestone, schedule, architecture, and summary depth when the room wants to go deeper."
+        "title": "Approve PSG to build the HLDA MVP.",
+        "summary": "The main pitch stays focused. The interactive site carries the module, milestone, schedule, architecture, and summary depth when the room wants to go deeper on exactly how PSG would deliver it."
       }
     ],
     "overviewStats": [
@@ -1341,16 +1341,31 @@
       },
       {
         "id": "ES2",
-        "title": "What The MVP Includes",
-        "summary": "The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build."
+        "title": "Why PSG",
+        "summary": "PSG is Brendan and Colin: the same two developers who built and supported Labrat for Medical Management Professionals for years without a breach or major data-loss event."
       },
       {
         "id": "ES3",
-        "title": "Why This Matters",
-        "summary": "Today those workflows are split across calls, spreadsheets, and separate tools. HLDA puts them in one controlled system."
+        "title": "Why This Team Scales",
+        "summary": "Brendan also supports a liveops gaming platform serving 20M+ players and their records, which proves PSG already understands security, uptime, and scale."
+      },
+      {
+        "id": "ES4",
+        "title": "What The MVP Includes",
+        "summary": "The MVP delivers secure access, live data intake, decision support, core workflows, and reporting in a 12-week build."
       }
     ],
     "executiveSummarySections": [
+      {
+        "id": "psg",
+        "title": "Why PSG Is Credible",
+        "items": [
+          "Brendan and Colin built and supported Labrat for Medical Management Professionals.",
+          "Across roughly half a decade, Labrat had no breach and no major data-loss event.",
+          "Brendan also brings defense-sector experience that is directly relevant to controlled systems and operational workflows.",
+          "Brendan currently supports a liveops platform handling 20M+ players and their records, including purchases, stats, and currencies, without significant hiccups."
+        ]
+      },
       {
         "id": "scope",
         "title": "MVP Scope",
@@ -1409,9 +1424,9 @@
       }
     ],
     "decisionAsks": [
-      "Approve the 12-week HLDA MVP and its initial scope.",
+      "Approve PSG to build the 12-week HLDA MVP and its initial scope.",
       "Approve the platform approach: mobile and web clients, one Spring Boot backend, relational storage, a forward cache, and governed integrations.",
-      "Approve the milestone plan and the conditions for expanding beyond the MVP."
+      "Approve the milestone plan and PSG as the delivery team for the MVP."
     ]
   },
   "modules": {
