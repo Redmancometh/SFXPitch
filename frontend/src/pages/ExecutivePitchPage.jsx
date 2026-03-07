@@ -266,10 +266,10 @@ function ExecutivePitchPage() {
                         </div>
 
                         <div className="pitch-close-panel">
-                          <p>Next Step</p>
-                          <strong>Keep the room in the pitch until they ask for proof.</strong>
+                          <p>Path Forward</p>
+                          <strong>The strongest path is a focused HLDA MVP delivered by PSG.</strong>
                           <span>
-                            The interactive site covers modules, milestones, schedule, architecture, and the written summary without crowding the main story.
+                            The interactive site remains available for diligence on modules, milestones, schedule, architecture, and the written summary.
                           </span>
                           <div className="pitch-action-stack">
                             <Link className="pitch-primary-link" to="/overview">

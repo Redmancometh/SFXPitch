@@ -68,14 +68,14 @@ export const executivePitchSlides = [
     step: '01',
     kicker: 'Precision Software Group',
     title: 'HLDA Platform',
-    headline: 'A high-availability HLDA MVP built by a team that already knows how to scale and protect critical records.',
+    headline: 'A high-availability HLDA MVP built for dependable operations from day one.',
     summary:
-      'PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability by a team that has already delivered secure regulated systems and large-scale live platforms.',
+      'PSG is proposing HLDA as a 12-week MVP built around high availability, redundancy, and data reliability, with a delivery model suited for secure long-term operation.',
     stats: [
       { label: 'MVP Window', value: '12 Weeks' },
       { label: 'Delivery Team', value: '2 PSG operators' },
-      { label: 'Scale Proof', value: '20M+ players' },
-      { label: 'Security Proof', value: '5 years, no major breach' }
+      { label: 'Operating Focus', value: 'Reliable + Secure' },
+      { label: 'Live Scale', value: '20M+ players' }
     ]
   },
   {
@@ -280,9 +280,9 @@ export const executivePitchSlides = [
     kind: 'decision',
     step: '09',
     kicker: 'Decision',
-    title: 'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.',
+    title: 'The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.',
     summary:
-      'Approve PSG for the 12-week HLDA MVP build. The main pitch keeps the story clear, and the interactive site is there when the room wants to inspect the modules, milestones, schedule, and architecture in detail.'
+      'That path puts HLDA on a reliable, secure operational foundation from the first release and avoids wasting time on a weak first build.'
   }
 ]
 
@@ -304,13 +304,13 @@ export const executiveSummaryCards = [
   },
   {
     id: 'ES2',
-    title: 'Why PSG',
+    title: 'Delivery Record',
     summary:
       'PSG built Labrat from scratch and supported it for Medical Management Professionals without a breach or major data-loss event.'
   },
   {
     id: 'ES3',
-    title: 'Why This Team Scales',
+    title: 'Operational Scale',
     summary:
       'PSG also supports a liveops gaming platform serving 20M+ players, which proves the team already understands security, uptime, and scale.'
   },
@@ -396,7 +396,7 @@ export const topRisks = [
 ]
 
 export const decisionAsks = [
-  'Approve PSG to build HLDA as a reliable operational platform, starting with the 12-week MVP.',
-  'Approve the platform approach: mobile and web clients, one Spring Boot backend, relational storage, a forward cache, and governed integrations.',
-  'Approve the milestone plan and PSG as the delivery team for the MVP.'
+  'The strongest opening move is a focused 12-week HLDA MVP delivered by PSG.',
+  'That build should stay on one shared operating model with secure web and field surfaces and governed data paths.',
+  'The published milestone plan is the baseline for the first release.'
 ]

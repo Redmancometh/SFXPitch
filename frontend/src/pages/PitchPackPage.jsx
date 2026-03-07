@@ -106,8 +106,8 @@ function PitchPackPage() {
 
       <section className="pack-card">
         <header>
-          <p className="eyebrow">Decision Notes</p>
-          <h2>Approvals Attached To The PSG Proposal</h2>
+          <p className="eyebrow">Decision Position</p>
+          <h2>PSG As Build Partner</h2>
         </header>
         <ol className="decision-list">
           {decisionAsks.map((ask) => (
