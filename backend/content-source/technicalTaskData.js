@@ -195,7 +195,7 @@ const milestoneCardDefinitions = [
     objective:
       'Lock the relational substrate early so ingest, workflow, and reporting code all target one canonical storage model.',
     checklist: [
-      'Create the initial PostgreSQL schema for assets, events, policies, and audit rows.',
+      'Create the initial relational schema for assets, events, policies, and audit rows.',
       'Install the Flyway migration flywheel and seed-data path.',
       'Publish repository contracts for canonical identifiers and read-model access.'
     ],
@@ -325,9 +325,9 @@ const milestoneCardDefinitions = [
     pattern: 'forward cache + read-model projector + cache invalidator',
     moduleIds: ['M08'],
     objective:
-      'Protect operator read paths with a Redis-backed forward cache that is warmed and invalidated from mediated events.',
+      'Protect operator read paths with a forward-cache-backed read layer that is warmed and invalidated from mediated events.',
     checklist: [
-      'Create Redis namespaces for active incidents, assets, and route snapshots.',
+      'Create forward-cache namespaces for active incidents, assets, and route snapshots.',
       'Build the projection warmer that feeds hot read models from mediated events.',
       'Define TTL and invalidation rules for stale-state protection.'
     ],

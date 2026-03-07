@@ -3,7 +3,7 @@
     "id": "T01",
     "title": "Primary Backend Composition Root",
     "milestoneId": "PH1",
-    "phase": "Runtime Foundation",
+    "phase": "Foundation",
     "buildWindow": "Weeks 1-2",
     "owner": "Dev A",
     "durationDays": 5,
@@ -26,7 +26,7 @@
       "Register the internal service ports that later modules will plug into."
     ],
     "definitionOfDone": [
-      "The backend boots in local, demo, and pilot profiles.",
+      "The backend boots in local, demo, and MVP profiles.",
       "Every downstream module can register through one composition root.",
       "Health and readiness endpoints expose runtime state without leaking secrets."
     ]
@@ -35,7 +35,7 @@
     "id": "T02",
     "title": "Persistence Substrate + Migration Flywheel",
     "milestoneId": "PH1",
-    "phase": "Runtime Foundation",
+    "phase": "Foundation",
     "buildWindow": "Weeks 1-2",
     "owner": "Dev B",
     "durationDays": 5,
@@ -53,7 +53,7 @@
     ],
     "objective": "Lock the relational substrate early so ingest, workflow, and reporting code all target one canonical storage model.",
     "checklist": [
-      "Create the initial PostgreSQL schema for assets, events, policies, and audit rows.",
+      "Create the initial relational schema for assets, events, policies, and audit rows.",
       "Install the Flyway migration flywheel and seed-data path.",
       "Publish repository contracts for canonical identifiers and read-model access."
     ],
@@ -67,7 +67,7 @@
     "id": "T03",
     "title": "Identity / Tenant Security Gateway",
     "milestoneId": "PH1",
-    "phase": "Runtime Foundation",
+    "phase": "Foundation",
     "buildWindow": "Weeks 1-2",
     "owner": "Dev A",
     "durationDays": 5,
@@ -99,7 +99,7 @@
     "id": "T04",
     "title": "Edge Shell Bootstrap + Realtime Gateway",
     "milestoneId": "PH1",
-    "phase": "Runtime Foundation",
+    "phase": "Foundation",
     "buildWindow": "Weeks 1-2",
     "owner": "Dev B",
     "durationDays": 4,
@@ -131,7 +131,7 @@
     "id": "T05",
     "title": "Bluetooth Receiver Adapter + Store-and-Forward Inbox",
     "milestoneId": "PH2",
-    "phase": "Intake + State Propagation",
+    "phase": "Live Data",
     "buildWindow": "Weeks 3-5",
     "owner": "Dev B",
     "durationDays": 5,
@@ -163,7 +163,7 @@
     "id": "T06",
     "title": "Telemetry Ingress Gateway + Anti-Corruption Layer",
     "milestoneId": "PH2",
-    "phase": "Intake + State Propagation",
+    "phase": "Live Data",
     "buildWindow": "Weeks 3-5",
     "owner": "Dev A",
     "durationDays": 6,
@@ -195,7 +195,7 @@
     "id": "T07",
     "title": "Event Mediator + Transactional Outbox Relay",
     "milestoneId": "PH2",
-    "phase": "Intake + State Propagation",
+    "phase": "Live Data",
     "buildWindow": "Weeks 3-5",
     "owner": "Dev A",
     "durationDays": 6,
@@ -227,7 +227,7 @@
     "id": "T08",
     "title": "Forward Cache + Read-Model Projector",
     "milestoneId": "PH2",
-    "phase": "Intake + State Propagation",
+    "phase": "Live Data",
     "buildWindow": "Weeks 3-5",
     "owner": "Dev B",
     "durationDays": 5,
@@ -243,9 +243,9 @@
         "title": "Forward Cache"
       }
     ],
-    "objective": "Protect operator read paths with a Redis-backed forward cache that is warmed and invalidated from mediated events.",
+    "objective": "Protect operator read paths with a forward-cache-backed read layer that is warmed and invalidated from mediated events.",
     "checklist": [
-      "Create Redis namespaces for active incidents, assets, and route snapshots.",
+      "Create forward-cache namespaces for active incidents, assets, and route snapshots.",
       "Build the projection warmer that feeds hot read models from mediated events.",
       "Define TTL and invalidation rules for stale-state protection."
     ],
@@ -259,7 +259,7 @@
     "id": "T09",
     "title": "Context Resolver ACL + Provider Fallback",
     "milestoneId": "PH2",
-    "phase": "Intake + State Propagation",
+    "phase": "Live Data",
     "buildWindow": "Weeks 3-5",
     "owner": "Dev A + Dev B",
     "durationDays": 3,
@@ -291,7 +291,7 @@
     "id": "T10",
     "title": "Alert Policy Flywheel",
     "milestoneId": "PH3",
-    "phase": "Decision Core",
+    "phase": "Decision Support",
     "buildWindow": "Weeks 6-7",
     "owner": "Dev A + Dev B",
     "durationDays": 3,
@@ -323,7 +323,7 @@
     "id": "T11",
     "title": "Incident Mediator + Timeline Projector",
     "milestoneId": "PH3",
-    "phase": "Decision Core",
+    "phase": "Decision Support",
     "buildWindow": "Weeks 6-7",
     "owner": "Dev A",
     "durationDays": 7,
@@ -355,7 +355,7 @@
     "id": "T12",
     "title": "Scoring Engine + Explanation Builder",
     "milestoneId": "PH3",
-    "phase": "Decision Core",
+    "phase": "Decision Support",
     "buildWindow": "Weeks 6-7",
     "owner": "Dev B",
     "durationDays": 5,
@@ -387,7 +387,7 @@
     "id": "T13",
     "title": "Custody Ledger + Useful-Life Heuristic",
     "milestoneId": "PH4",
-    "phase": "Operational Vertical Slices",
+    "phase": "Workflows",
     "buildWindow": "Weeks 8-11",
     "owner": "Dev A",
     "durationDays": 7,
@@ -419,7 +419,7 @@
     "id": "T14",
     "title": "Cargo Transit Reconciler + Exception Queue",
     "milestoneId": "PH4",
-    "phase": "Operational Vertical Slices",
+    "phase": "Workflows",
     "buildWindow": "Weeks 8-11",
     "owner": "Dev B",
     "durationDays": 7,
@@ -451,7 +451,7 @@
     "id": "T15",
     "title": "Mission Facade + Read-Model Assembler",
     "milestoneId": "PH4",
-    "phase": "Operational Vertical Slices",
+    "phase": "Workflows",
     "buildWindow": "Weeks 8-11",
     "owner": "Dev A",
     "durationDays": 9,
@@ -483,7 +483,7 @@
     "id": "T16",
     "title": "AAR Compiler + KPI Rollup Pipeline",
     "milestoneId": "PH4",
-    "phase": "Operational Vertical Slices",
+    "phase": "Workflows",
     "buildWindow": "Weeks 8-11",
     "owner": "Dev B",
     "durationDays": 8,
@@ -515,7 +515,7 @@
     "id": "T17",
     "title": "Control Plane + Observability Hub",
     "milestoneId": "PH5",
-    "phase": "Control Plane",
+    "phase": "MVP Readiness",
     "buildWindow": "Weeks 12-12",
     "owner": "Dev A + Dev B",
     "durationDays": 2.5,
@@ -531,16 +531,16 @@
         "title": "Admin Control Plane + Observability"
       }
     ],
-    "objective": "Finish the pilot with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
+    "objective": "Finish the MVP with policy approvals, rollback, observability, feature controls, and sandbox operations in one explicit control plane.",
     "checklist": [
       "Install policy approval, versioning, and rollback controls.",
       "Wire OpenTelemetry traces, health checks, and queue diagnostics into one ops surface.",
-      "Expose sandbox-load and sandbox-reset actions that do not mutate pilot data."
+      "Expose sandbox-load and sandbox-reset actions that do not mutate MVP data."
     ],
     "definitionOfDone": [
       "No policy mutation bypasses approval and audit capture.",
-      "Operational health can be inspected before a demo or pilot run.",
-      "Sandbox resets do not touch pilot data or historical audit records."
+      "Operational health can be inspected before a demo or MVP run.",
+      "Sandbox resets do not touch MVP data or historical audit records."
     ]
   }
 ]

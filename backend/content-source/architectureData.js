@@ -90,296 +90,305 @@ function phaseBufferFor(milestoneId) {
 
 export const architectureStats = [
   { label: 'Target Delivery Window', value: '12 Weeks' },
-  { label: 'Product Surfaces', value: '2 linked experiences' },
-  { label: 'Platform Building Blocks', value: '17 modules across 8 runtime/control blocks' },
-  { label: 'Control Areas', value: '3 operating disciplines' }
+  { label: 'Client Surfaces', value: '2' },
+  { label: 'Runtime Services', value: '9' },
+  { label: 'Primary Backend', value: '1 Spring Boot application' }
 ]
 
 export const architectureLayers = [
   {
     id: 'L1',
-    layer: 'Edge Intake',
-    purpose: 'Capture device and partner traffic through explicit adapters before it enters the backend runtime.',
-    components: [
-      'Bluetooth receiver adapter',
-      'Signed ingress endpoints',
-      'Source verification and request signing'
-    ]
+    layer: 'User Surfaces',
+    purpose: 'The field app and web console are the two user-facing entry points into HLDA.',
+    components: ['Web console', 'Field mobile app', 'Realtime event client']
   },
   {
     id: 'L2',
-    layer: 'Mediation + Admission',
-    purpose: 'Normalize ingress commands, relay them through the outbox spine, and keep replay safety explicit.',
-    components: [
-      'Ingress anti-corruption layer',
-      'Transactional outbox relay',
-      'Replay control and dead-letter handling'
-    ]
+    layer: 'Ingress Services',
+    purpose: 'Bluetooth capture and telemetry ingress accept external input and normalize it before the backend touches it.',
+    components: ['Bluetooth processing service', 'Telemetry ingress service', 'Payload validation']
   },
   {
     id: 'L3',
-    layer: 'Decision Core',
-    purpose: 'Enrich state, evaluate policy, and score recommendations with deterministic logic.',
-    components: [
-      'Context resolver ACL',
-      'Alert policy flywheel',
-      'Recommendation and scoring engine'
-    ]
+    layer: 'Core Backend Services',
+    purpose: 'The Spring Boot backend owns authentication, workflows, orchestration, and the APIs consumed by the clients.',
+    components: ['Primary backend service', 'Decision service', 'Cargo updater']
   },
   {
     id: 'L4',
-    layer: 'Workflow Modules',
-    purpose: 'Materialize incident, custody, cargo, mission, and reporting workflows on top of the shared runtime.',
-    components: [
-      'Incident mediator and timeline projector',
-      'Custody ledger and cargo reconciler',
-      'Mission API composition and reporting compiler'
-    ]
+    layer: 'Data Services',
+    purpose: 'Relational storage and the forward cache support durable records and fast operational reads.',
+    components: ['Relational storage service', 'Forward cache service', 'Artifact storage']
   },
   {
     id: 'L5',
-    layer: 'Data Plane',
-    purpose: 'Persist durable truth in PostgreSQL while serving hot state from Redis and artifacts from object storage.',
-    components: [
-      'PostgreSQL transactional and read models',
-      'Redis forward cache and cache warmers',
-      'Object storage for exports and raw evidence'
-    ]
-  },
-  {
-    id: 'L6',
-    layer: 'Experience + Control Plane',
-    purpose: 'Expose composed mission workflows to operators while giving admins approval, rollback, and observability controls.',
-    components: [
-      'Spring MVC API composition endpoints',
-      'Android edge shell and web console',
-      'Policy approval console and OTel views'
-    ]
+    layer: 'Admin + Delivery Services',
+    purpose: 'Reporting, approvals, health checks, and rollback tooling keep the MVP governable.',
+    components: ['Reporting compiler service', 'Operations / admin service', 'Observability views']
   }
 ]
 
 export const architectureFlow = [
-  'Bluetooth packets and partner updates enter through edge adapters and signed ingress endpoints.',
-  'The ingress ACL validates and normalizes them into canonical commands.',
-  'The mediator spine persists and relays domain events through the outbox and replay path.',
-  'The forward cache and context resolver enrich hot state for the decision core.',
-  'The alert flywheel, incident mediator, and scoring engine emit workflow-ready outputs.',
-  'Mission APIs, custody and cargo modules, and the reporting compiler expose operator and executive views.'
+  'Bluetooth packets and partner updates are captured by dedicated intake services before they reach the backend.',
+  'The telemetry ingress service validates and normalizes those inputs into backend-safe commands.',
+  'The primary Spring Boot backend authenticates users, executes workflows, and coordinates downstream services.',
+  'Context and decision services enrich operational state and emit alerts or recommendations back to the backend.',
+  'The backend persists durable records to the relational storage service and publishes hot reads into the forward cache.',
+  'Reporting, web, and mobile surfaces consume the same backend-owned workflow state instead of inventing side paths.'
 ]
 
 export const architectureDiagramNodes = [
   {
-    id: 'edge',
-    title: 'Edge Intake',
-    subtitle: 'BLE + Ingress ACL',
-    x: 10,
-    y: 22,
+    id: 'experience',
+    title: 'Operator Surfaces',
+    subtitle: 'Web Console + Field App',
+    x: 12,
+    y: 20,
     accent: '#0088cb',
     description:
-      'Captures Bluetooth telemetry and partner feed traffic before it crosses into the backend runtime.',
+      'The two user-facing entry points: the field mobile app for collection and action, and the web console for command, oversight, and reporting.',
     responsibilities: [
-      'Bluetooth packet reception and decode staging',
-      'Partner feed adaptation and source verification',
-      'Signed ingress command creation'
+      'Render authenticated operator and leadership views',
+      'Stream live updates and accept workflow commands',
+      'Keep the pitch site and the interactive pages tied to the same backend contracts'
     ],
-    interfaces: ['BLE session manager', 'POST /ingest/*', 'partner feed adapters'],
-    kpi: 'Ingress p95 < 300ms'
-  },
-  {
-    id: 'ingestion',
-    title: 'Mediation Spine',
-    subtitle: 'Outbox + Replay',
-    x: 30,
-    y: 22,
-    accent: '#ed1c24',
-    description:
-      'Normalizes ingress commands, relays domain events through the outbox, and keeps replay controls explicit.',
-    responsibilities: [
-      'Ingress anti-corruption and validation',
-      'Transactional outbox relay and retry handling',
-      'Replay control and dead-letter recovery'
-    ],
-    interfaces: ['Ingress ACL', 'Outbox relay worker', 'Replay controller'],
-    kpi: 'Validation pass rate > 99%'
-  },
-  {
-    id: 'intelligence',
-    title: 'Decision Core',
-    subtitle: 'Context + Flywheel + Scoring',
-    x: 50,
-    y: 22,
-    accent: '#ffcb05',
-    description:
-      'Enriches hot state, evaluates policy, and scores recommendations with deterministic logic.',
-    responsibilities: [
-      'Geo, route, and weather context enrichment',
-      'Alert flywheel evaluation',
-      'Recommendation scoring and explanation building'
-    ],
-    interfaces: ['Context resolver', 'Alert publication stream', 'Recommendation API'],
-    kpi: 'Alert visibility p95 < 2s'
-  },
-  {
-    id: 'domain',
-    title: 'Workflow Modules',
-    subtitle: 'Incident + Custody + Cargo',
-    x: 70,
-    y: 22,
-    accent: '#c7181f',
-    description:
-      'Materializes the incident, custody, cargo, and reporting workflows that sit on top of the shared decision core.',
-    responsibilities: [
-      'Incident mediation and timeline projection',
-      'Custody ledger and cargo reconciliation',
-      'Workflow command handling and audit capture'
-    ],
-    interfaces: ['Workflow service APIs', 'Ledger command handlers', 'Compiler inputs'],
-    kpi: 'Domain API p95 < 500ms'
-  },
-  {
-    id: 'experience',
-    title: 'Experience Surfaces',
-    subtitle: 'Mission APIs + Shells',
-    x: 90,
-    y: 22,
-    accent: '#6ec3ee',
-    description:
-      'Exposes composed mission, support, and reporting workflows to Android and web clients.',
-    responsibilities: [
-      'Mission API composition and read models',
-      'Android edge shell and web console delivery',
-      'Reporting and export surfaces'
-    ],
-    interfaces: ['Spring MVC controllers', 'Android shell', 'React web console'],
+    interfaces: ['React web console', 'Kotlin field app', 'SSE /stream/events'],
     kpi: 'UI interaction p95 < 120ms'
   },
   {
-    id: 'data',
-    title: 'Data Plane',
-    subtitle: 'PostgreSQL + Redis + Object',
-    x: 62,
-    y: 62,
-    accent: '#879da9',
+    id: 'edge',
+    title: 'Bluetooth Processing Service',
+    subtitle: 'Pairing + Packet Decode',
+    x: 12,
+    y: 55,
+    accent: '#6ec3ee',
     description:
-      'Stores durable truth, hot read state, and export artifacts with explicit rebuild and replay paths.',
+      'Receives Bluetooth device traffic, manages pairing/session state, and stages decoded payloads for uplink.',
     responsibilities: [
-      'PostgreSQL transactional state',
-      'Redis forward cache and projection warming',
-      'Artifact and raw evidence storage'
+      'BLE pairing and reconnect handling',
+      'Packet decode and local validation',
+      'Offline queueing when network paths are unavailable'
     ],
-    interfaces: ['Repository adapters', 'Cache namespaces', 'Export storage paths'],
-    kpi: 'Incident query p95 < 1s'
+    interfaces: ['BLE session manager', 'decoded device packets', 'offline uplink queue'],
+    kpi: 'Edge intake p95 < 300ms'
   },
   {
-    id: 'security',
-    title: 'Security Plane',
-    subtitle: 'OIDC + RBAC',
-    x: 24,
-    y: 62,
+    id: 'ingestion',
+    title: 'Telemetry Ingress Service',
+    subtitle: 'Normalize + Validate External Input',
+    x: 34,
+    y: 55,
+    accent: '#ed1c24',
+    description:
+      'Accepts device and partner traffic, validates contracts, and turns external payloads into backend-safe ingress commands.',
+    responsibilities: [
+      'Payload validation and signature checks',
+      'Source verification for device and partner feeds',
+      'Canonical ingress command creation'
+    ],
+    interfaces: ['POST /ingest/telemetry', 'POST /ingest/shipment-event', 'ingress command stream'],
+    kpi: 'Validation pass rate > 99%'
+  },
+  {
+    id: 'domain',
+    title: 'Primary Backend Service',
+    subtitle: 'Spring Boot API + Auth + Workflows',
+    x: 56,
+    y: 34,
+    accent: '#c7181f',
+    description:
+      'The main Spring Boot application. It owns authentication, authorization, workflow orchestration, APIs, and the internal module composition for the MVP.',
+    responsibilities: [
+      'Authenticate users and enforce role-scoped access',
+      'Run incident, custody, mission, and cargo workflows',
+      'Expose the APIs and realtime contracts used by the web and field clients'
+    ],
+    interfaces: ['REST API', 'Spring Security filter chain', 'workflow service ports', 'SSE events'],
+    kpi: 'Backend API p95 < 500ms'
+  },
+  {
+    id: 'decision',
+    title: 'Decision Service',
+    subtitle: 'Alerting + Scoring',
+    x: 78,
+    y: 18,
     accent: '#ffcb05',
     description:
-      'Applies tenant-aware authentication, RBAC, and actor auditing across ingress, workflow, and control-plane operations.',
+      'Evaluates alert policy, recommendation scoring, and deterministic decision logic against backend-owned workflow state.',
     responsibilities: [
-      'OIDC identity and role claims',
-      'Tenant and role enforcement',
-      'Immutable audit trail and approval signing'
+      'Evaluate alert rules and thresholds',
+      'Score recommendations and build explanations',
+      'Return deterministic decision outputs to the backend'
     ],
-    interfaces: ['Identity provider', 'Audit ledger'],
-    kpi: 'Unauthorized access tolerance: 0'
+    interfaces: ['alert publication stream', 'recommendation API', 'policy evaluation worker'],
+    kpi: 'Alert visibility p95 < 2s'
+  },
+  {
+    id: 'integration',
+    title: 'Context Resolver Service',
+    subtitle: 'Route + Weather + Support Context',
+    x: 78,
+    y: 52,
+    accent: '#879da9',
+    description:
+      'Wraps third-party route, weather, and support-context providers behind one normalized service boundary.',
+    responsibilities: [
+      'Resolve route previews and location context',
+      'Fetch environmental context with provider fallback',
+      'Return normalized context envelopes to the decision path'
+    ],
+    interfaces: ['GET /context/geo', 'GET /context/route-preview', 'context enrichment worker'],
+    kpi: 'Context lookup p95 < 800ms'
+  },
+  {
+    id: 'cache',
+    title: 'Forward Cache Service',
+    subtitle: 'Hot Operational Reads',
+    x: 52,
+    y: 78,
+    accent: '#a5a9a6',
+    description:
+      'Maintains short-lived hot state for active incidents, assets, and mission reads so operators are not blocked on durable lookups.',
+    responsibilities: [
+      'Serve hot reads for active operational views',
+      'Warm and invalidate cached projections',
+      'Rebuild from durable records and event history when needed'
+    ],
+    interfaces: ['cache namespace', 'projection warmer', 'cache invalidation channel'],
+    kpi: 'Hot-read p95 < 150ms'
+  },
+  {
+    id: 'data',
+    title: 'Relational Storage Service',
+    subtitle: 'Canonical Durable Records',
+    x: 74,
+    y: 78,
+    accent: '#d1d4d1',
+    description:
+      'Stores the durable operational record for assets, incidents, custody events, shipment state, policy history, and audit evidence.',
+    responsibilities: [
+      'Persist canonical workflow records',
+      'Support rebuilds, replay, and historical reconstruction',
+      'Provide stable repository boundaries for backend modules'
+    ],
+    interfaces: ['repository adapters', 'schema migrations', 'transaction boundaries'],
+    kpi: 'Durable query p95 < 1s'
+  },
+  {
+    id: 'reporting',
+    title: 'Reporting Compiler Service',
+    subtitle: 'AAR + KPI Exports',
+    x: 92,
+    y: 34,
+    accent: '#6ec3ee',
+    description:
+      'Compiles backend workflow history into after-action reports, KPI summaries, and export-ready artifacts.',
+    responsibilities: [
+      'Generate AAR payloads from workflow history',
+      'Compile leadership reporting views and exports',
+      'Publish report artifacts without bypassing backend policy checks'
+    ],
+    interfaces: ['GET /reports', 'GET /reports/:id/export', 'report artifact writer'],
+    kpi: 'Compiled report p95 < 5s'
   },
   {
     id: 'observability',
-    title: 'Control Plane',
-    subtitle: 'OTel + Approvals',
-    x: 84,
-    y: 62,
-    accent: '#d1d4d1',
+    title: 'Operations / Admin Service',
+    subtitle: 'Approvals + Health + Rollback',
+    x: 30,
+    y: 78,
+    accent: '#ffcb05',
     description:
-      'Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe MVP execution.',
+      'Owns approval flows, release-safe controls, health checks, and observability for the rest of the runtime.',
     responsibilities: [
-      'Distributed traces and health checks',
-      'Policy approval and rollback controls',
-      'Sandbox load and reset operations'
+      'Expose health, trace, and queue visibility',
+      'Gate sensitive actions behind approval and audit capture',
+      'Support rollback, sandbox reset, and release checks'
     ],
-    interfaces: ['Metrics + logs + traces', 'Approval console', 'Sandbox controls'],
+    interfaces: ['health dashboards', 'approval console', 'sandbox controls'],
     kpi: '99.5% MVP availability'
   }
 ]
 
 export const architectureDiagramEdges = [
-  { from: 'edge', to: 'ingestion', label: 'Signed ingress commands' },
-  { from: 'ingestion', to: 'intelligence', label: 'Mediated domain events' },
-  { from: 'intelligence', to: 'domain', label: 'Alert + score signals' },
-  { from: 'domain', to: 'experience', label: 'Composed workflow state' },
-  { from: 'intelligence', to: 'data', label: 'Projection writes' },
-  { from: 'domain', to: 'data', label: 'Canonical state' },
-  { from: 'security', to: 'ingestion', label: 'Tenant claims' },
-  { from: 'security', to: 'experience', label: 'RBAC + audit' },
-  { from: 'observability', to: 'intelligence', label: 'Trace + health telemetry' },
-  { from: 'observability', to: 'domain', label: 'Approval telemetry' },
-  { from: 'observability', to: 'experience', label: 'UX + KPI traces' }
+  { from: 'edge', to: 'ingestion', label: 'Decoded device uplinks' },
+  { from: 'ingestion', to: 'domain', label: 'Validated ingress commands' },
+  { from: 'experience', to: 'domain', label: 'Operator commands + reads' },
+  { from: 'domain', to: 'experience', label: 'Workflow state + events' },
+  { from: 'domain', to: 'decision', label: 'State for alerting and scoring' },
+  { from: 'integration', to: 'decision', label: 'Context envelopes' },
+  { from: 'decision', to: 'domain', label: 'Alerts + recommendations' },
+  { from: 'domain', to: 'cache', label: 'Hot projection updates' },
+  { from: 'cache', to: 'domain', label: 'Low-latency reads' },
+  { from: 'domain', to: 'data', label: 'Canonical writes' },
+  { from: 'data', to: 'domain', label: 'Durable reads + replay' },
+  { from: 'domain', to: 'reporting', label: 'Case history + KPI input' },
+  { from: 'reporting', to: 'experience', label: 'Reports + exports' },
+  { from: 'observability', to: 'domain', label: 'Health + approval controls' },
+  { from: 'observability', to: 'ingestion', label: 'Ingress telemetry' },
+  { from: 'observability', to: 'reporting', label: 'Delivery monitoring' }
 ]
 
 export const runtimeFlowStages = [
   {
     id: 'rf1',
     step: '01',
-    title: 'BLE / Partner Intake',
-    summary: 'Bluetooth packets and partner updates enter through explicit edge adapters.',
+    title: 'Bluetooth / Partner Capture',
+    summary: 'The field app and partner feeds capture external events before the backend sees them.',
     input: 'Device packets + partner feeds',
-    output: 'Edge frames + partner payloads',
+    output: 'Decoded uplinks + feed messages',
     sla: 'p95 < 300ms',
-    controls: ['BLE session policy', 'Source verification', 'Burst throttling']
+    controls: ['Pairing rules', 'Source verification', 'Offline queueing']
   },
   {
     id: 'rf2',
     step: '02',
-    title: 'Ingress ACL',
-    summary: 'Ingress adapters normalize and validate external data before domain admission.',
-    input: 'Edge frames + partner payloads',
-    output: 'Canonical ingress commands',
+    title: 'Telemetry Ingress Service',
+    summary: 'Ingress validates those payloads and converts them into canonical backend commands.',
+    input: 'Decoded uplinks + feed messages',
+    output: 'Validated ingress commands',
     sla: 'Pass rate > 99%',
     controls: ['Contract validator', 'Signature filter', 'Malformed payload quarantine']
   },
   {
     id: 'rf3',
     step: '03',
-    title: 'Mediator + Cache',
-    summary: 'Ingress commands become mediated events while hot read models stay current in the forward cache.',
-    input: 'Canonical ingress commands',
-    output: 'Mediated events + hot state',
-    sla: 'p95 < 450ms',
-    controls: ['Transactional outbox', 'Replay controller', 'Cache invalidation']
+    title: 'Primary Backend Service',
+    summary: 'The Spring Boot backend authenticates the actor, accepts the command, and advances workflow state.',
+    input: 'Validated ingress commands + user requests',
+    output: 'Workflow mutations + domain events',
+    sla: 'API p95 < 500ms',
+    controls: ['Spring Security', 'Role enforcement', 'Audit capture']
   },
   {
     id: 'rf4',
     step: '04',
-    title: 'Context + Flywheel',
-    summary: 'Context resolvers enrich hot state and the alert flywheel emits deterministic alert signals.',
-    input: 'Mediated events + hot state',
-    output: 'Enriched state + alerts',
+    title: 'Context + Decision Services',
+    summary: 'Context lookups and deterministic alert/scoring logic enrich the operational picture.',
+    input: 'Workflow state + external context lookups',
+    output: 'Alerts + recommendations + enriched context',
     sla: 'Alert p95 < 2s',
-    controls: ['Provider fallback', 'Policy version pinning']
+    controls: ['Provider fallback', 'Policy version pinning', 'Explanation traces']
   },
   {
     id: 'rf5',
     step: '05',
-    title: 'Incident / Workflow Modules',
-    summary: 'Incident mediation, custody, cargo, and scoring modules materialize canonical workflow state.',
-    input: 'Enriched state + alerts',
-    output: 'Incident timelines + workflow state',
-    sla: 'API p95 < 500ms',
-    controls: ['Override audit logging', 'Workflow state validation', 'Ledger integrity']
+    title: 'Storage + Cache Refresh',
+    summary: 'Durable records are written once and hot operational reads are refreshed for the active experience.',
+    input: 'Workflow mutations + decision output',
+    output: 'Canonical records + hot read models',
+    sla: 'Read refresh p95 < 150ms',
+    controls: ['Transactional writes', 'Projection rebuild', 'Cache invalidation']
   },
   {
     id: 'rf6',
     step: '06',
-    title: 'Mission / Reporting Delivery',
-    summary: 'Mission API composition and reporting compilers expose operator actions, AARs, and KPI exports.',
-    input: 'Incident timelines + workflow state',
-    output: 'Mission read models + report artifacts',
-    sla: 'UI p95 < 120ms',
-    controls: ['RBAC rendering', 'Compiler reconciliation checks']
+    title: 'Reporting + Client Delivery',
+    summary: 'Clients consume live workflow state while reports and exports are compiled from the same backend-owned history.',
+    input: 'Canonical records + hot read models',
+    output: 'Operator views + AARs + KPI exports',
+    sla: 'Report compile p95 < 5s',
+    controls: ['RBAC rendering', 'Compiler reconciliation', 'Export approval checks']
   }
 ]
 
@@ -391,18 +400,18 @@ export const workstreamMatrix = [
     ownerSplit: ownerSplitFor('PH1'),
     plannedHours: plannedHoursFor('PH1'),
     phaseBuffer: phaseBufferFor('PH1'),
-    objective: 'Establish secure access, durable data, and working product shells before any live intake begins.',
-    systems: ['Spring Composition Root', 'Security Chain', 'Migration Flywheel'],
+    objective: 'Stand up the primary backend, client shells, and durable storage so the rest of the runtime has somewhere correct to plug in.',
+    systems: ['Primary Backend Service', 'Operator Surfaces', 'Relational Storage Service'],
     deliverables: [
-      'Bootable Spring runtime with tenant boundary wiring.',
-      'Repeatable schema migration path and canonical repository contracts.',
-      'Android and web shell bootstrap ready for later workflow modules.'
+      'Bootable Spring Boot backend with auth and role enforcement.',
+      'Field and web shells wired to one backend session model.',
+      'Durable relational schema and repository contracts.'
     ],
     definitionOfDone: [
-      'The runtime, schema, and shell can be exercised end to end in non-production profiles.',
-      'The shared platform is ready for live data and workflow work.'
+      'The backend, client shells, and durable storage all operate together in non-production profiles.',
+      'No later workflow module needs to invent its own auth or persistence path.'
     ],
-    exit: 'Secure MVP foundation in place with working runtime, data, and entry surfaces.'
+    exit: 'Core runtime in place with one backend, two clients, and durable storage.'
   },
   {
     phase: 'Live Data',
@@ -411,18 +420,18 @@ export const workstreamMatrix = [
     ownerSplit: ownerSplitFor('PH2'),
     plannedHours: plannedHoursFor('PH2'),
     phaseBuffer: phaseBufferFor('PH2'),
-    objective: 'Accept field and partner traffic, keep it governed, and turn it into one timely operating picture.',
-    systems: ['Bluetooth Adapter', 'Ingress ACL', 'Mediator + Cache'],
+    objective: 'Bring device and partner traffic in through explicit intake services and make hot operational state available to the backend.',
+    systems: ['Bluetooth Processing Service', 'Telemetry Ingress Service', 'Forward Cache Service'],
     deliverables: [
-      'Bluetooth intake and ingress ACL contracts.',
-      'Transactional outbox relay and replay controls.',
-      'Forward cache plus normalized context envelopes.'
+      'Bluetooth capture and reconnect handling.',
+      'Ingress validation for device and shipment traffic.',
+      'Hot-read cache and rebuild-safe projections.'
     ],
     definitionOfDone: [
-      'External feeds enter the platform only through adapter boundaries.',
-      'Hot read state can be rebuilt from durable and mediated state.'
+      'External traffic only enters through named intake services.',
+      'The cache can be rebuilt from durable backend-owned records.'
     ],
-    exit: 'Live data path in place with trusted operational context.'
+    exit: 'Trusted live input path and hot operational reads are in place.'
   },
   {
     phase: 'Decision Support',
@@ -431,18 +440,18 @@ export const workstreamMatrix = [
     ownerSplit: ownerSplitFor('PH3'),
     plannedHours: plannedHoursFor('PH3'),
     phaseBuffer: phaseBufferFor('PH3'),
-    objective: 'Lock alerting, incident correlation, and explainable recommendations before frontline workflows begin consuming them.',
-    systems: ['Alert Flywheel', 'Incident Mediator', 'Scoring Engine'],
+    objective: 'Lock alerting, correlation, and scoring behind deterministic service boundaries before expanding the workflow surface area.',
+    systems: ['Decision Service', 'Context Resolver Service', 'Primary Backend Service'],
     deliverables: [
-      'Alert flywheel outputs with policy-version traces.',
-      'Incident timelines and case transitions built from mediated events.',
-      'Explainable recommendation payloads plus override audit capture.'
+      'Deterministic alert evaluation.',
+      'Normalized route, weather, and support context.',
+      'Backend-owned incident correlation and recommendation delivery.'
     ],
     definitionOfDone: [
-      'The same inputs always yield the same alert and score results under a fixed policy version.',
-      'An operator can trace a recommendation back to its underlying signals and rules.'
+      'The same input under the same policy version yields the same decision output.',
+      'Decision outputs can be traced back to the source state and context.'
     ],
-    exit: 'Decision support ready with auditable alerts, timelines, and recommendations.'
+    exit: 'Decision support is explainable, auditable, and service-contained.'
   },
   {
     phase: 'Workflows',
@@ -451,18 +460,18 @@ export const workstreamMatrix = [
     ownerSplit: ownerSplitFor('PH4'),
     plannedHours: plannedHoursFor('PH4'),
     phaseBuffer: phaseBufferFor('PH4'),
-    objective: 'Ship the custody, cargo, mission, and reporting workflows as concrete experiences on top of the shared core.',
-    systems: ['Custody Ledger', 'Cargo Updater', 'Mission + Reporting'],
+    objective: 'Deliver custody, cargo, mission, and reporting behavior on top of the already-running backend and service map.',
+    systems: ['Primary Backend Service', 'Reporting Compiler Service', 'Operator Surfaces'],
     deliverables: [
-      'Custody ledger and useful-life heuristic outputs.',
-      'Cargo reconciliation plus exception-queue handling.',
-      'Mission API composition and AAR/KPI compiler outputs.'
+      'Custody and cargo workflows running through the Spring backend.',
+      'Mission and command views exposed to the clients.',
+      'Compiled reporting outputs from shared workflow history.'
     ],
     definitionOfDone: [
-      'Each vertical slice depends on shared module contracts rather than its own storage shortcuts.',
-      'Reporting and mission read models reconcile with custody, cargo, and incident state.'
+      'Workflow slices share backend contracts instead of inventing side storage paths.',
+      'Reporting output reconciles against the same workflow state seen by operators.'
     ],
-    exit: 'Operational workflows running end to end on the shared platform.'
+    exit: 'End-to-end user workflows are available across the pitch and the interactive site.'
   },
   {
     phase: 'MVP Readiness',
@@ -471,50 +480,50 @@ export const workstreamMatrix = [
     ownerSplit: ownerSplitFor('PH5'),
     plannedHours: plannedHoursFor('PH5'),
     phaseBuffer: phaseBufferFor('PH5'),
-    objective: 'Finish with approvals, sandbox safety, and observability that make the MVP safe to release.',
-    systems: ['Policy Approval', 'Sandbox Ops', 'OTel + Health'],
+    objective: 'Finish with admin controls, health visibility, and rollback discipline so the runtime is understandable and safe to operate.',
+    systems: ['Operations / Admin Service', 'Primary Backend Service', 'Reporting Compiler Service'],
     deliverables: [
-      'Policy approval and rollback controls.',
-      'Sandbox load and reset operations.',
-      'OpenTelemetry traces, health checks, and queue diagnostics.'
+      'Approval and rollback controls.',
+      'Health, traces, and queue diagnostics.',
+      'Release checks for reporting and intake paths.'
     ],
     definitionOfDone: [
-      'No privileged mutation path bypasses approval and audit capture.',
-      'Operations can inspect health, traces, and sandbox state before launch.'
+      'Privileged changes cannot bypass approval and audit capture.',
+      'Operations can inspect backend, intake, cache, and reporting health before release.'
     ],
-    exit: 'Controls and monitoring are ready for a safe MVP run.'
+    exit: 'The MVP is understandable, governable, and ready to run.'
   }
 ]
 
 export const architectureControls = [
   {
-    title: 'Security',
+    title: 'Application Security',
     items: [
-      'OIDC identity with tenant-scoped claims and Spring Security enforcement.',
-      'Least-privilege service boundaries around adapters, workflows, and control-plane actions.',
-      'Immutable audit trail for approvals, overrides, and workflow mutations.'
+      'Authentication and RBAC live inside the primary Spring Boot backend instead of being modeled as a separate runtime service.',
+      'Sensitive actions carry actor identity, role context, and audit records from the same backend service.',
+      'Client surfaces consume one consistent session and authorization model.'
     ]
   },
   {
     title: 'Reliability',
     items: [
-      'Transactional outbox relay and idempotent replay controls.',
-      'Forward cache rebuild path from durable truth.',
-      'Dead-letter and replay tooling for mediator recovery.'
+      'Ingress stays idempotent and rebuild-safe.',
+      'The forward cache is disposable and can be rebuilt from durable records.',
+      'Reporting compiles from canonical workflow history rather than screen-level state.'
     ]
   },
   {
     title: 'Operations',
     items: [
-      'Distributed traces from BLE intake through report compilation.',
-      'Health dashboards for cache, replay, queue, and sandbox state.',
-      'Alerting mapped to control-plane approval and MVP support workflows.'
+      'Health, traces, approvals, and rollback controls are explicit services, not implied process.',
+      'Each named service can be monitored independently.',
+      'Release checks cover intake, backend, cache, and reporting paths.'
     ]
   }
 ]
 
 export const architectureDecisions = [
-  'Approve a Spring Boot modular monolith as the primary backend baseline.',
-  'Keep Redis as a forward cache only and PostgreSQL as the durable source of truth.',
-  'Confirm named owners for adapter, mediator, compiler, and control-plane modules.'
+  'The primary backend is one Spring Boot application and it owns authentication, authorization, and workflow orchestration.',
+  'Durable records live in a relational storage service; no document database is part of the MVP plan.',
+  'The forward cache stays read-optimized only and can always be rebuilt from durable records and event history.'
 ]

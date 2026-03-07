@@ -24,8 +24,8 @@ export const platformBaseline = [
     id: 'PB3',
     title: 'Persistence + Cache',
     summary:
-      'Canonical records live in PostgreSQL while Redis keeps active missions, incidents, and asset views responsive.',
-    stack: ['PostgreSQL 16', 'Flyway', 'Redis', 'S3-compatible object storage']
+      'Canonical records live in a relational store while the forward cache keeps active missions, incidents, and asset views responsive.',
+    stack: ['relational storage engine', 'Flyway', 'forward cache service', 'object storage']
   },
   {
     id: 'PB4',
@@ -123,7 +123,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 1-2',
     hours: 40,
     implementationLane: 'Security Chain',
-    architectureNodeId: 'security',
+    architectureNodeId: 'domain',
     function:
       'Enforce authentication, organization scoping, RBAC, and actor auditing at every API and workflow boundary crossing.',
     techStack: ['Spring Security 6', 'OIDC provider', 'JWT claims', 'RBAC policy tables'],
@@ -157,7 +157,7 @@ export const moduleBlueprint = [
     architectureNodeId: 'data',
     function:
       'Persist canonical assets, incidents, custody events, shipment states, policies, and audit data in one durable relational store.',
-    techStack: ['PostgreSQL 16', 'Flyway', 'Spring Data JPA', 'JSONB + indexed read models'],
+    techStack: ['relational storage engine', 'Flyway', 'Spring Data JPA', 'indexed read models'],
     interfaces: ['schema migrations', 'repository ports', 'transaction boundaries', 'read-model SQL views'],
     patterns: ['repository', 'schema migration flywheel', 'transaction boundary'],
     proofPoints: [
@@ -247,7 +247,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 3-5',
     hours: 48,
     implementationLane: 'Ingress Adapter',
-    architectureNodeId: 'edge',
+    architectureNodeId: 'ingestion',
     function:
       'Translate BLE uplinks and partner telemetry into signed ingress commands with source validation and anti-corruption rules.',
     techStack: ['Spring MVC', 'Jackson', 'Bean Validation', 'HMAC signature filter'],
@@ -278,10 +278,10 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 3-5',
     hours: 48,
     implementationLane: 'Mediator Spine',
-    architectureNodeId: 'ingestion',
+    architectureNodeId: 'domain',
     function:
       'Own durable event mediation, outbox relay, retry semantics, and replay control so downstream modules consume ordered domain events instead of raw ingress traffic.',
-    techStack: ['PostgreSQL outbox tables', 'Spring scheduled workers', 'transactional event publisher', 'S3 raw archive'],
+    techStack: ['relational outbox tables', 'Spring scheduled workers', 'transactional event publisher', 'raw archive'],
     interfaces: ['outbox relay worker', 'replay command endpoint', 'raw event archive writer'],
     patterns: ['mediator', 'transactional outbox', 'replay controller'],
     proofPoints: [
@@ -309,10 +309,10 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 3-5',
     hours: 40,
     implementationLane: 'Hot Read Cache',
-    architectureNodeId: 'data',
+    architectureNodeId: 'cache',
     function:
       'Maintain short-lived hot state for active assets, incidents, and route context so operator reads do not hit the relational store on every interaction.',
-    techStack: ['Redis', 'cache-aside policy', 'TTL invalidation', 'cache warming workers'],
+    techStack: ['forward cache engine', 'cache-aside policy', 'TTL invalidation', 'cache warming workers'],
     interfaces: ['hot key namespace', 'cache warming worker', 'cache invalidation channel'],
     patterns: ['forward cache', 'read-through cache', 'cache invalidator'],
     proofPoints: [
@@ -322,7 +322,7 @@ export const moduleBlueprint = [
     outputs: ['hot read models', 'cache freshness markers', 'invalidations', 'warm state snapshots'],
     dependsOn: ['M03'],
     deliverables: [
-      'Redis-backed hot read cache for active incidents and assets',
+      'forward-cache-backed hot read service for active incidents and assets',
       'cache warming worker fed by mediated events',
       'TTL and invalidation policy for stale state protection'
     ],
@@ -340,10 +340,10 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 3-5',
     hours: 48,
     implementationLane: 'Context ACL',
-    architectureNodeId: 'intelligence',
+    architectureNodeId: 'integration',
     function:
       'Resolve coordinates, weather, elevation, route previews, and nearest-support lookups into normalized context envelopes for later decision modules.',
-    techStack: ['Mapbox APIs', 'Weather API adapter', 'PostGIS', 'rate-limited integration clients'],
+    techStack: ['Mapbox APIs', 'Weather API adapter', 'geospatial indexing layer', 'rate-limited integration clients'],
     interfaces: ['GET /context/geo', 'GET /context/route-preview', 'context enrichment worker'],
     patterns: ['anti-corruption layer', 'context enricher', 'provider fallback'],
     proofPoints: [
@@ -371,7 +371,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 6-7',
     hours: 48,
     implementationLane: 'Policy Flywheel',
-    architectureNodeId: 'intelligence',
+    architectureNodeId: 'decision',
     function:
       'Continuously evaluate threshold, geofence, cadence, wear, and anomaly rules against hot state and mediated events to emit deterministic alerts.',
     techStack: ['Spring rules service', 'policy tables', 'feature flags', 'scheduled evaluators'],
@@ -433,7 +433,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 6-7',
     hours: 40,
     implementationLane: 'Scoring Core',
-    architectureNodeId: 'intelligence',
+    architectureNodeId: 'decision',
     function:
       'Generate explainable, deterministic next-action recommendations from incident context, policy weights, and operator overrides.',
     techStack: ['weighted scoring library', 'policy weight tables', 'explanation builder', 'override journal'],
@@ -467,7 +467,7 @@ export const moduleBlueprint = [
     architectureNodeId: 'domain',
     function:
       'Track checkout, return, ammunition state, movement orientation, maintenance history, and remaining-useful-life inputs in one durable custody ledger.',
-    techStack: ['Spring Boot workflow module', 'PostgreSQL ledger tables', 'SSE updates', 'heuristic calculators'],
+    techStack: ['Spring Boot workflow module', 'relational ledger tables', 'SSE updates', 'heuristic calculators'],
     interfaces: ['POST /armory/checkouts', 'POST /armory/returns', 'GET /custody/:assetId', 'POST /evidence/:assetId/maintenance'],
     patterns: ['ledger', 'command handler', 'heuristic calculator'],
     proofPoints: [
@@ -498,7 +498,7 @@ export const moduleBlueprint = [
     architectureNodeId: 'domain',
     function:
       'Poll or receive manufacturer and shipment partner updates, reconcile them into shipment state changes, and raise exception cases for loss, theft, or delay.',
-    techStack: ['scheduled pollers', 'CSV/API feed parsers', 'PostgreSQL shipment tables', 'exception queue'],
+    techStack: ['scheduled pollers', 'CSV/API feed parsers', 'relational shipment tables', 'exception queue'],
     interfaces: ['POST /shipments/import', 'GET /shipments/:id/events', 'GET /inventory/exceptions', 'POST /inventory/reconcile'],
     patterns: ['reconciler', 'poller', 'exception queue'],
     proofPoints: [
@@ -526,7 +526,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 8-11',
     hours: 72,
     implementationLane: 'Read Model Composition',
-    architectureNodeId: 'experience',
+    architectureNodeId: 'domain',
     function:
       'Assemble commander-facing and operator-facing read models that combine incident, context, readiness, and support-option data into mobile-ready contracts.',
     techStack: ['Spring MVC DTO assemblers', 'query services', 'Android client DTOs', 'SSE subscriptions'],
@@ -557,7 +557,7 @@ export const moduleBlueprint = [
     buildWindow: 'Weeks 8-11',
     hours: 64,
     implementationLane: 'Reporting Compiler',
-    architectureNodeId: 'experience',
+    architectureNodeId: 'reporting',
     function:
       'Compile incident history, cargo exceptions, custody metrics, and saved decisions into AAR drafts, KPI rollups, and exportable executive artifacts.',
     techStack: ['SQL rollups', 'PDF/CSV templating', 'scheduled jobs', 'batch compilers'],

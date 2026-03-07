@@ -59,7 +59,7 @@ lines.push('- Team: 2 engineers, 8 hours per day each.')
 lines.push(`- Planned workload: ${plannedWorkload} hours.`)
 lines.push(`- Explicit reserve: ${reserveHours} hours of buffer for integration defects, security fixes, and pilot hardening.`)
 lines.push(
-  '- Primary implementation shape: one Spring Boot modular monolith, one Android edge shell, one web console, PostgreSQL for durable state, Redis for hot state, and explicit adapter modules at every external boundary.'
+  '- Primary implementation shape: one Spring Boot modular monolith, one Android edge shell, one web console, relational storage for durable state, a forward cache for hot state, and explicit adapter modules at every external boundary.'
 )
 lines.push('')
 lines.push('## 3. Technical Architecture Posture')
@@ -67,9 +67,9 @@ lines.push(
   '- Primary runtime: Spring Boot composition root, not a collection of premature microservices.'
 )
 lines.push(
-  '- Durable state: PostgreSQL with Flyway-backed schema evolution and repository boundaries.'
+  '- Durable state: relational storage with Flyway-backed schema evolution and repository boundaries.'
 )
-lines.push('- Hot state: Redis forward cache rebuilt from durable and mediated events.')
+lines.push('- Hot state: forward cache rebuilt from durable and mediated events.')
 lines.push(
   '- Edge intake: Bluetooth packet receiver on Android plus signed telemetry ingress on the backend.'
 )
@@ -114,7 +114,7 @@ for (const module of moduleBlueprint) {
   lines.push(`- Architectural patterns: ${module.patterns.join('; ')}`)
   lines.push(`- Outputs: ${module.outputs.join('; ')}`)
   lines.push(`- Depends on: ${module.dependsOn.length ? module.dependsOn.join(', ') : 'None'}`)
-  lines.push(`- Transcript coverage: ${module.transcriptSignals.join('; ')}`)
+  lines.push(`- Transcript coverage: ${(module.transcriptSignals ?? []).join('; ')}`)
   lines.push(`- Build checklist: ${module.deliverables.join('; ')}`)
   lines.push(`- Definition of done: ${module.definitionOfDone.join('; ')}`)
   lines.push('')
@@ -142,7 +142,7 @@ lines.push(
   '- Keep one Spring Boot modular monolith through pilot. Do not split the primary backend without measured operational need.'
 )
 lines.push(
-  '- Keep PostgreSQL as the only source of durable truth. Redis remains a forward cache, not a hidden write store.'
+  '- Keep relational storage as the only source of durable truth. The forward cache remains a read-optimized layer, not a hidden write store.'
 )
 lines.push(
   '- Keep Bluetooth intake behind an edge adapter and store-and-forward boundary. Device traffic must not leak straight into domain handlers.'

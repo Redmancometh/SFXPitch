@@ -236,7 +236,7 @@ export const executivePitchSlides = [
       },
       {
         title: 'Reusable Data Plane',
-        text: 'PostgreSQL, Redis, and governed ingress are reused across every workflow instead of rebuilt per feature.'
+        text: 'Relational storage, the forward cache, and governed ingress are reused across every workflow instead of rebuilt per feature.'
       },
       {
         title: 'Milestones Match Dependencies',
@@ -381,6 +381,6 @@ export const topRisks = [
 
 export const decisionAsks = [
   'Approve the 12-week HLDA MVP and its initial scope.',
-  'Approve the platform approach: mobile and web clients, one Spring Boot backend, PostgreSQL + PostGIS, Redis, and governed integrations.',
+  'Approve the platform approach: mobile and web clients, one Spring Boot backend, relational storage, a forward cache, and governed integrations.',
   'Approve the milestone plan and the conditions for expanding beyond the MVP.'
 ]

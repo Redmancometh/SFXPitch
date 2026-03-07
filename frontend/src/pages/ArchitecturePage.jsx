@@ -65,12 +65,12 @@ function ArchitecturePage() {
       <section className="hero-panel">
         <p className="eyebrow">Architecture</p>
         <h1>
-          HLDA System Architecture
-          <span>How the system is put together and how data moves through it</span>
+          HLDA Runtime Service Map
+          <span>Actual running services, client surfaces, and how traffic moves between them</span>
         </h1>
         <p className="hero-copy">
-          This diagram shows how field devices, decision support, workflow modules, and reporting
-          fit together. Use it to confirm the pitch rests on a coherent system, not disconnected screens.
+          This page is the runtime view of HLDA. Each block is a running service or client surface,
+          with the Spring Boot backend shown as the primary application instead of hiding it behind abstract planes.
         </p>
       </section>
 
@@ -85,9 +85,9 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Module Map</h2>
+          <h2>Modules By Service</h2>
           <p>
-            Each architecture block below shows the modules that implement it.
+            Each running service below shows the modules that live inside it.
           </p>
         </div>
         <div className="module-baseline-grid">
@@ -110,9 +110,9 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>System Diagram</h2>
+          <h2>Running Services</h2>
           <p>
-            Select any node to inspect the role it plays in the product and MVP.
+            Select any service to inspect what it runs, what it talks to, and why it exists.
           </p>
         </div>
         <div className="arch-diagram-shell">
@@ -214,7 +214,7 @@ function ArchitecturePage() {
           </div>
 
           <article className="arch-node-detail">
-            <p className="eyebrow">Selected Component</p>
+            <p className="eyebrow">Selected Service</p>
             <h3>{selectedNode.title}</h3>
             <p>{selectedNode.description}</p>
 
@@ -254,8 +254,8 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Runtime Flow</h2>
-          <p>Click any stage to inspect how data becomes alerts, actions, and reporting inside HLDA.</p>
+          <h2>Request Path</h2>
+          <p>Click any stage to inspect how intake becomes workflow state, alerts, cache refresh, and reporting.</p>
         </div>
 
         <div className="runtime-diagram-shell">
@@ -327,8 +327,8 @@ function ArchitecturePage() {
 
       <section className="overview-block">
         <div className="board-header">
-          <h2>Architecture By Milestone</h2>
-          <p>Architecture work aligned to the 12-week MVP plan.</p>
+          <h2>Service Build Sequence</h2>
+          <p>The order the runtime services come online across the 12-week MVP.</p>
         </div>
         <div className="arch-workstream-grid">
           {workstreamMatrix.map((phase) => (
@@ -381,7 +381,7 @@ function ArchitecturePage() {
       <section className="pack-card">
         <header>
           <p className="eyebrow">Architecture Decisions</p>
-          <h2>Key Decisions Behind The System</h2>
+          <h2>Key Runtime Decisions</h2>
         </header>
         <ol className="decision-list">
           {architectureDecisions.map((decision) => (
