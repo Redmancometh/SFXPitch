@@ -123,21 +123,21 @@
         "id": "problem",
         "kind": "problem",
         "step": "03",
-        "kicker": "The Problem",
-        "title": "The current state is harder to trust than it should be.",
-        "summary": "Without one well-built system, reliability becomes a people problem. Teams end up reconciling status by hand across calls, spreadsheets, and disconnected tools instead of trusting one current view.",
+        "kicker": "Challenges",
+        "title": "Challenges HLDA has to solve cleanly from day one.",
+        "summary": "The hard part is not any one feature by itself. It is getting connected devices, live tracking, alerts, access control, and reporting to behave like one reliable system across web, mobile, and field use.",
         "cards": [
           {
-            "title": "Operational Reliability",
-            "text": "When status is spread across disconnected systems, the room cannot tell quickly enough what is current, what is stale, and what is actually trustworthy."
+            "title": "Connected Device Intake",
+            "text": "Field devices have to pair cleanly, send status reliably, and keep data moving even when the primary path drops and Bluetooth or mobile fallback takes over."
           },
           {
-            "title": "Data Reliability",
-            "text": "Manual handoffs and fragmented updates make it easier to lose context, duplicate effort, and weaken confidence in the record."
+            "title": "Live Tracking + History",
+            "text": "Location updates, movement events, custody changes, and cargo state all need to land in one trustworthy record with enough history to explain what actually happened."
           },
           {
-            "title": "Availability Under Pressure",
-            "text": "If the system picture is not stable and easy to interpret, users fall back to side channels right when uptime and clarity matter most."
+            "title": "Alerts + Action",
+            "text": "The system has to turn raw events into alerts, lock or unlock decisions, user actions, and follow-up reporting without forcing operators to bounce between disconnected tools."
           }
         ]
       },
