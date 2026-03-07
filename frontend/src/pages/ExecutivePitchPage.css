@@ -470,9 +470,12 @@
   text-transform: uppercase;
 }
 
-.pitch-copy-block-wide h2,
+.pitch-copy-block-wide h2 {
+  max-width: 18ch;
+}
+
 .pitch-copy-block-wide .pitch-summary {
-  max-width: 28ch;
+  max-width: 46ch;
 }
 
 .pitch-copy-block h1 {
