@@ -23,6 +23,7 @@ const DEFAULT_HERO_LANES = [
 ]
 
 const SLIDE_TONES = {
+  roadmap: 'steel',
   hero: 'red',
   problem: 'amber',
   platform: 'blue',
@@ -282,6 +283,29 @@ function renderControlSlide(slide) {
   )
 }
 
+function renderAgendaSlide(slide) {
+  return (
+    <div className="pitch-agenda-layout">
+      <div className="pitch-copy-block pitch-copy-block-wide">
+        <h2>{slide.title}</h2>
+        <p className="pitch-summary">{slide.summary}</p>
+      </div>
+
+      <div className="pitch-agenda-list">
+        {(slide.waypoints || []).map((wp, index) => (
+          <article key={wp.label} className="pitch-agenda-item">
+            <span className="pitch-agenda-index">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <strong>{wp.label}</strong>
+              <p>{wp.detail}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function renderReleasePathSlide(slide) {
   return (
     <div className="pitch-roadmap-layout">
@@ -445,6 +469,8 @@ function ExecutivePitchPage() {
                       <div className={`pitch-panel-pill pitch-panel-pill-${tone}`}>{slide.kicker}</div>
                     </div>
 
+                    {slide.kind === 'roadmap' ? renderAgendaSlide(slide) : null}
+
                     {slide.kind === 'hero' ? (
                       <div className="pitch-hero-layout">
                         <div className="pitch-copy-block">
@@ -490,7 +516,8 @@ function ExecutivePitchPage() {
 
                     {slide.id === 'operational-picture' ? renderOperationalPictureSlide(slide) : null}
 
-                    {slide.id === 'asset-journey' ? renderAssetJourneySlide(slide) : null}
+                    {(slide.id === 'asset-journey' || slide.id === 'armorer-journey' || slide.id === 'squad-status-journey')
+                      ? renderAssetJourneySlide(slide) : null}
 
                     {slide.id === 'executive-reporting' ? renderExecutiveReportingSlide(slide) : null}
 
@@ -500,7 +527,9 @@ function ExecutivePitchPage() {
 
                     {(slide.kind === 'problem' || slide.kind === 'platform' || slide.kind === 'workflow') &&
                     slide.id !== 'operational-picture' &&
-                    slide.id !== 'asset-journey' ? (
+                    slide.id !== 'asset-journey' &&
+                    slide.id !== 'armorer-journey' &&
+                    slide.id !== 'squad-status-journey' ? (
                       <div className={contentLayoutClass}>
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>
@@ -556,6 +585,18 @@ function ExecutivePitchPage() {
                         <div className="pitch-copy-block pitch-copy-block-wide">
                           <h2>{slide.title}</h2>
                           <p className="pitch-summary">{slide.summary}</p>
+
+                          {slide.decisionStats ? (
+                            <div className="pitch-decision-stats">
+                              {slide.decisionStats.map((stat) => (
+                                <article key={stat.label} className="pitch-decision-stat">
+                                  <span>{stat.label}</span>
+                                  <strong>{stat.value}</strong>
+                                </article>
+                              ))}
+                            </div>
+                          ) : null}
+
                           <ol className="pitch-decision-list">
                             {decisionAsks.map((ask) => (
                               <li key={ask}>{ask}</li>

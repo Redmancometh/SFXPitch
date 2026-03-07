@@ -1744,4 +1744,95 @@
   .pitch-report-header {
     flex-direction: column;
   }
+
+  .pitch-agenda-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Agenda / Roadmap slide */
+.pitch-agenda-layout {
+  display: grid;
+  gap: 2rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.pitch-agenda-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.pitch-agenda-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.pitch-agenda-item:hover {
+  border-color: rgba(0, 136, 203, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pitch-agenda-index {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(0, 136, 203, 0.7);
+  padding-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.pitch-agenda-item strong {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.pitch-agenda-item p {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* Decision stats row */
+.pitch-decision-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.pitch-decision-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  background: rgba(237, 28, 36, 0.06);
+  border: 1px solid rgba(237, 28, 36, 0.18);
+}
+
+.pitch-decision-stat span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.pitch-decision-stat strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
