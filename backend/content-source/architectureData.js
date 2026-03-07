@@ -174,7 +174,7 @@ export const architectureDiagramNodes = [
     subtitle: 'BLE + Ingress ACL',
     x: 10,
     y: 22,
-    accent: '#72c4bc',
+    accent: '#0088cb',
     description:
       'Captures Bluetooth telemetry and partner feed traffic before it crosses into the backend runtime.',
     responsibilities: [
@@ -191,7 +191,7 @@ export const architectureDiagramNodes = [
     subtitle: 'Outbox + Replay',
     x: 30,
     y: 22,
-    accent: '#5ba0b7',
+    accent: '#ed1c24',
     description:
       'Normalizes ingress commands, relays domain events through the outbox, and keeps replay controls explicit.',
     responsibilities: [
@@ -208,7 +208,7 @@ export const architectureDiagramNodes = [
     subtitle: 'Context + Flywheel + Scoring',
     x: 50,
     y: 22,
-    accent: '#ddb064',
+    accent: '#ffcb05',
     description:
       'Enriches hot state, evaluates policy, and scores recommendations with deterministic logic.',
     responsibilities: [
@@ -225,7 +225,7 @@ export const architectureDiagramNodes = [
     subtitle: 'Incident + Custody + Cargo',
     x: 70,
     y: 22,
-    accent: '#cc5f6c',
+    accent: '#c7181f',
     description:
       'Materializes the incident, custody, cargo, and reporting workflows that sit on top of the shared decision core.',
     responsibilities: [
@@ -242,7 +242,7 @@ export const architectureDiagramNodes = [
     subtitle: 'Mission APIs + Shells',
     x: 90,
     y: 22,
-    accent: '#8bd6cd',
+    accent: '#6ec3ee',
     description:
       'Exposes composed mission, support, and reporting workflows to Android and web clients.',
     responsibilities: [
@@ -259,7 +259,7 @@ export const architectureDiagramNodes = [
     subtitle: 'PostgreSQL + Redis + Object',
     x: 62,
     y: 62,
-    accent: '#7aa06a',
+    accent: '#879da9',
     description:
       'Stores durable truth, hot read state, and export artifacts with explicit rebuild and replay paths.',
     responsibilities: [
@@ -276,7 +276,7 @@ export const architectureDiagramNodes = [
     subtitle: 'OIDC + RBAC',
     x: 24,
     y: 62,
-    accent: '#c89a4d',
+    accent: '#ffcb05',
     description:
       'Applies tenant-aware authentication, RBAC, and actor auditing across ingress, workflow, and control-plane operations.',
     responsibilities: [
@@ -293,7 +293,7 @@ export const architectureDiagramNodes = [
     subtitle: 'OTel + Approvals',
     x: 84,
     y: 62,
-    accent: '#b7d89d',
+    accent: '#d1d4d1',
     description:
       'Owns feature controls, policy approvals, traces, health checks, and sandbox operations for safe pilot execution.',
     responsibilities: [
