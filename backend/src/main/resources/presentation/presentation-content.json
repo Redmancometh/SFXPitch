@@ -1077,7 +1077,7 @@
         "moduleIds": [
           "M13"
         ],
-        "objective": "Implement the durable law-enforcement custody ledger and the deterministic useful-life input path it depends on.",
+        "objective": "Implement the durable custody ledger and the deterministic useful-life input path it depends on.",
         "checklist": [
           "Create checkout and return command handlers for custody actions.",
           "Persist movement orientation, ammo state, and maintenance entries in one ledger.",
@@ -2062,7 +2062,7 @@
         "hours": 40,
         "implementationLane": "BLE Intake",
         "architectureNodeId": "edge",
-        "function": "Receive device packets over BLE, manage pairing and session state, decode packet frames (shot count, shock events, piston wear, location, orientation), and stage uplinks when the network is unavailable.",
+        "function": "Receive device packets over BLE, manage pairing and session state, decode packet frames (discharge count, shock magnitude, accelerometer orientation, GPS coordinates), and stage uplinks when the network is unavailable.",
         "techStack": [
           "Android BLE APIs",
           "Kotlin coroutines",
@@ -2080,8 +2080,8 @@
           "store-and-forward"
         ],
         "proofPoints": [
-          "Field devices feed HLDA live activity points — shot count, shock events, piston wear percentage, and orientation — instead of waiting on manual transcription.",
-          "The edge experience remains useful even when connectivity is degraded in austere field conditions."
+          "Field devices feed HLDA live telemetry — discharge count, shock magnitude, accelerometer orientation, and GPS — instead of waiting on manual transcription.",
+          "The edge experience remains useful even when connectivity is degraded, using store-and-forward to preserve data until uplink resumes."
         ],
         "outputs": [
           "decoded device packets",
@@ -2312,7 +2312,7 @@
         "hours": 48,
         "implementationLane": "Policy Flywheel",
         "architectureNodeId": "decision",
-        "function": "Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic alerts — including shock detection, 60% piston wear warnings, and abnormal round-count spikes.",
+        "function": "Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic, policy-versioned alerts.",
         "techStack": [
           "Spring rules service",
           "policy tables",
@@ -2364,7 +2364,7 @@
         "hours": 56,
         "implementationLane": "Incident Mediator",
         "architectureNodeId": "domain",
-        "function": "Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions — covering scenarios from medevac requests to stolen-weapon reports.",
+        "function": "Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions.",
         "techStack": [
           "Spring Boot service module",
           "timeline projection tables",
@@ -2485,8 +2485,8 @@
           "heuristic calculator"
         ],
         "proofPoints": [
-          "Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility an armorer like Jerry Smith needs for inventory accountability.",
-          "Readiness and preventative maintenance decisions are grounded in live operational history, not manual logbook entries."
+          "Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility any armorer needs for inventory accountability.",
+          "Preventative maintenance decisions are grounded in live telemetry and operational history, not manual logbook entries."
         ],
         "outputs": [
           "custody ledger entries",
@@ -2538,7 +2538,7 @@
           "exception queue"
         ],
         "proofPoints": [
-          "Chain-of-custody visibility extends from creation through packaging, shipping, and receiving dock — across air, ground, and sea — so loss, delay, and diversion surface early.",
+          "Shipment visibility extends across transport modes and checkpoints so loss, delay, and diversion surface early instead of being discovered at the receiving end.",
           "Cargo exceptions become managed cases instead of email-chain surprises."
         ],
         "outputs": [
@@ -2590,7 +2590,7 @@
           "facade"
         ],
         "proofPoints": [
-          "A team leader like Arnold Beamer gets one screen showing team welfare, location, elevation, weather, and nearest aid/supply — instead of juggling five disconnected tools.",
+          "A team leader gets one screen showing squad welfare, weapon status, location, weather, and nearest support — instead of juggling disconnected tools.",
           "Support options and readiness data are composed before the moment of decision, not assembled under pressure."
         ],
         "outputs": [
@@ -2909,11 +2909,11 @@
         "x": 28,
         "y": 46,
         "accent": "#6ec3ee",
-        "description": "Receives Bluetooth device traffic (shot count, shock events, piston wear, orientation, location), manages pairing/session state, and stages decoded payloads for uplink.",
+        "description": "Receives Bluetooth device traffic (discharge count, shock magnitude, accelerometer orientation, GPS), manages pairing/session state, and stages decoded payloads for uplink.",
         "responsibilities": [
           "BLE pairing and reconnect handling for weapon sensors and personnel trackers",
-          "Packet decode for activity points: discharge count, shock, wear percentage, GPS, elevation",
-          "Offline queueing when network paths are unavailable in austere field conditions"
+          "Packet decode for telemetry: discharge count, shock magnitude, accelerometer, GPS, temperature",
+          "Store-and-forward queueing when network paths are unavailable"
         ],
         "interfaces": [
           "BLE session manager",
@@ -2970,11 +2970,11 @@
         "x": 79,
         "y": 20,
         "accent": "#ffcb05",
-        "description": "Evaluates alert policy, recommendation scoring, and deterministic decision logic — covering discharge alerts, shock detection, piston wear thresholds, welfare check deadlines, and stolen-weapon flags.",
+        "description": "Evaluates alert policies, recommendation scoring, and deterministic decision logic against backend-owned workflow state. Thresholds and rules are policy-driven and version-controlled.",
         "responsibilities": [
-          "Evaluate alert rules: discharge spikes, 60% piston wear, shock events, missed welfare checks",
-          "Score recommendations and build explanations for medevac, maintenance, and escalation",
-          "Return deterministic decision outputs to the backend with full audit trace"
+          "Evaluate configurable alert rules against telemetry, custody, and welfare state",
+          "Score recommendations and build explanations that cite contributing factors",
+          "Return deterministic, auditable decision outputs to the backend"
         ],
         "interfaces": [
           "alert publication stream",
@@ -2990,11 +2990,11 @@
         "x": 79,
         "y": 48,
         "accent": "#879da9",
-        "description": "Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary — resolving the same lookups HILDA uses to display nearest aid station and supply point distances.",
+        "description": "Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary so decision and display modules never couple directly to external APIs.",
         "responsibilities": [
-          "Resolve route previews, location, elevation, and nearest-support distances",
-          "Fetch weather conditions and environmental context with provider fallback",
-          "Return normalized context envelopes to the decision path for field and command views"
+          "Resolve route previews, elevation, and nearest-support distances",
+          "Fetch weather and environmental context with provider fallback",
+          "Return normalized context envelopes consumed by the decision and display paths"
         ],
         "interfaces": [
           "GET /context/geo",
@@ -3171,7 +3171,7 @@
         "id": "rf1",
         "step": "01",
         "title": "Bluetooth / Partner Capture",
-        "summary": "Weapon sensors, personnel trackers, and cargo tags stream activity points (shot count, shock, orientation, location) through the field app before the backend sees them.",
+        "summary": "Weapon sensors, personnel trackers, and cargo tags stream raw telemetry through the field app before the backend sees them.",
         "input": "Device packets + partner feeds",
         "output": "Decoded activity points + feed messages",
         "sla": "p95 < 300ms",
@@ -3213,7 +3213,7 @@
         "id": "rf4",
         "step": "04",
         "title": "Context + Decision Services",
-        "summary": "Context lookups (weather, elevation, nearest aid/supply) and deterministic alert/scoring logic enrich the operational picture with actionable intelligence.",
+        "summary": "Context lookups and deterministic alert/scoring logic enrich the operational picture before it reaches operators.",
         "input": "Workflow state + external context lookups",
         "output": "Alerts + recommendations + enriched context",
         "sla": "Alert p95 < 2s",

@@ -435,7 +435,7 @@ const milestoneCardDefinitions = [
     pattern: 'ledger + heuristic calculator',
     moduleIds: ['M13'],
     objective:
-      'Implement the durable law-enforcement custody ledger and the deterministic useful-life input path it depends on.',
+      'Implement the durable custody ledger and the deterministic useful-life input path it depends on.',
     checklist: [
       'Create checkout and return command handlers for custody actions.',
       'Persist movement orientation, ammo state, and maintenance entries in one ledger.',

@@ -220,11 +220,11 @@ export const architectureDiagramNodes = [
     y: 46,
     accent: '#6ec3ee',
     description:
-      'Receives Bluetooth device traffic (shot count, shock events, piston wear, orientation, location), manages pairing/session state, and stages decoded payloads for uplink.',
+      'Receives Bluetooth device traffic (discharge count, shock magnitude, accelerometer orientation, GPS), manages pairing/session state, and stages decoded payloads for uplink.',
     responsibilities: [
       'BLE pairing and reconnect handling for weapon sensors and personnel trackers',
-      'Packet decode for activity points: discharge count, shock, wear percentage, GPS, elevation',
-      'Offline queueing when network paths are unavailable in austere field conditions'
+      'Packet decode for telemetry: discharge count, shock magnitude, accelerometer, GPS, temperature',
+      'Store-and-forward queueing when network paths are unavailable'
     ],
     interfaces: ['BLE session manager', 'decoded device packets', 'offline uplink queue'],
     kpi: 'Edge intake p95 < 300ms'
@@ -271,11 +271,11 @@ export const architectureDiagramNodes = [
     y: 20,
     accent: '#ffcb05',
     description:
-      'Evaluates alert policy, recommendation scoring, and deterministic decision logic — covering discharge alerts, shock detection, piston wear thresholds, welfare check deadlines, and stolen-weapon flags.',
+      'Evaluates alert policies, recommendation scoring, and deterministic decision logic against backend-owned workflow state. Thresholds and rules are policy-driven and version-controlled.',
     responsibilities: [
-      'Evaluate alert rules: discharge spikes, 60% piston wear, shock events, missed welfare checks',
-      'Score recommendations and build explanations for medevac, maintenance, and escalation',
-      'Return deterministic decision outputs to the backend with full audit trace'
+      'Evaluate configurable alert rules against telemetry, custody, and welfare state',
+      'Score recommendations and build explanations that cite contributing factors',
+      'Return deterministic, auditable decision outputs to the backend'
     ],
     interfaces: ['alert publication stream', 'recommendation API', 'policy evaluation worker'],
     kpi: 'Alert visibility p95 < 2s'
@@ -288,11 +288,11 @@ export const architectureDiagramNodes = [
     y: 48,
     accent: '#879da9',
     description:
-      'Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary — resolving the same lookups HILDA uses to display nearest aid station and supply point distances.',
+      'Wraps third-party route, weather, elevation, and nearest-support providers behind one normalized service boundary so decision and display modules never couple directly to external APIs.',
     responsibilities: [
-      'Resolve route previews, location, elevation, and nearest-support distances',
-      'Fetch weather conditions and environmental context with provider fallback',
-      'Return normalized context envelopes to the decision path for field and command views'
+      'Resolve route previews, elevation, and nearest-support distances',
+      'Fetch weather and environmental context with provider fallback',
+      'Return normalized context envelopes consumed by the decision and display paths'
     ],
     interfaces: ['GET /context/geo', 'GET /context/route-preview', 'context enrichment worker'],
     kpi: 'Context lookup p95 < 800ms'
@@ -391,7 +391,7 @@ export const runtimeFlowStages = [
     id: 'rf1',
     step: '01',
     title: 'Bluetooth / Partner Capture',
-    summary: 'Weapon sensors, personnel trackers, and cargo tags stream activity points (shot count, shock, orientation, location) through the field app before the backend sees them.',
+    summary: 'Weapon sensors, personnel trackers, and cargo tags stream raw telemetry through the field app before the backend sees them.',
     input: 'Device packets + partner feeds',
     output: 'Decoded activity points + feed messages',
     sla: 'p95 < 300ms',
@@ -421,7 +421,7 @@ export const runtimeFlowStages = [
     id: 'rf4',
     step: '04',
     title: 'Context + Decision Services',
-    summary: 'Context lookups (weather, elevation, nearest aid/supply) and deterministic alert/scoring logic enrich the operational picture with actionable intelligence.',
+    summary: 'Context lookups and deterministic alert/scoring logic enrich the operational picture before it reaches operators.',
     input: 'Workflow state + external context lookups',
     output: 'Alerts + recommendations + enriched context',
     sla: 'Alert p95 < 2s',

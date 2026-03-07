@@ -218,13 +218,13 @@ export const moduleBlueprint = [
     implementationLane: 'BLE Intake',
     architectureNodeId: 'edge',
     function:
-      'Receive device packets over BLE, manage pairing and session state, decode packet frames (shot count, shock events, piston wear, location, orientation), and stage uplinks when the network is unavailable.',
+      'Receive device packets over BLE, manage pairing and session state, decode packet frames (discharge count, shock magnitude, accelerometer orientation, GPS coordinates), and stage uplinks when the network is unavailable.',
     techStack: ['Android BLE APIs', 'Kotlin coroutines', 'WorkManager', 'protobuf/JSON codec'],
     interfaces: ['BLE session manager', 'device packet decoder', 'local uplink queue'],
     patterns: ['adapter', 'session manager', 'store-and-forward'],
     proofPoints: [
-      'Field devices feed HLDA live activity points — shot count, shock events, piston wear percentage, and orientation — instead of waiting on manual transcription.',
-      'The edge experience remains useful even when connectivity is degraded in austere field conditions.'
+      'Field devices feed HLDA live telemetry — discharge count, shock magnitude, accelerometer orientation, and GPS — instead of waiting on manual transcription.',
+      'The edge experience remains useful even when connectivity is degraded, using store-and-forward to preserve data until uplink resumes.'
     ],
     outputs: ['decoded device packets', 'pairing state', 'offline uplink queue', 'device health flags'],
     dependsOn: ['M04'],
@@ -373,7 +373,7 @@ export const moduleBlueprint = [
     implementationLane: 'Policy Flywheel',
     architectureNodeId: 'decision',
     function:
-      'Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic alerts — including shock detection, 60% piston wear warnings, and abnormal round-count spikes.',
+      'Continuously evaluate threshold, geofence, cadence, wear, anomaly, and discharge rules against hot state and mediated events to emit deterministic, policy-versioned alerts.',
     techStack: ['Spring rules service', 'policy tables', 'feature flags', 'scheduled evaluators'],
     interfaces: ['alert evaluation worker', 'GET /policies', 'alert publication stream'],
     patterns: ['flywheel', 'policy engine', 'threshold evaluator'],
@@ -404,7 +404,7 @@ export const moduleBlueprint = [
     implementationLane: 'Incident Mediator',
     architectureNodeId: 'domain',
     function:
-      'Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions — covering scenarios from medevac requests to stolen-weapon reports.',
+      'Fuse alerts, operator notes, custody updates, welfare check-ins, and health sentiment data into a single correlated case timeline with lifecycle transitions.',
     techStack: ['Spring Boot service module', 'timeline projection tables', 'SSE broadcaster', 'audit trail'],
     interfaces: ['GET /incidents', 'POST /incidents/:id/status', 'POST /incidents/:id/notes'],
     patterns: ['mediator', 'timeline projector', 'case state machine'],
@@ -471,8 +471,8 @@ export const moduleBlueprint = [
     interfaces: ['POST /armory/checkouts', 'POST /armory/returns', 'GET /custody/:assetId', 'POST /evidence/:assetId/maintenance'],
     patterns: ['ledger', 'command handler', 'heuristic calculator'],
     proofPoints: [
-      'Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility an armorer like Jerry Smith needs for inventory accountability.',
-      'Readiness and preventative maintenance decisions are grounded in live operational history, not manual logbook entries.'
+      'Leadership can see who has what, where it moved, rounds remaining, and what condition it is in — the same visibility any armorer needs for inventory accountability.',
+      'Preventative maintenance decisions are grounded in live telemetry and operational history, not manual logbook entries.'
     ],
     outputs: ['custody ledger entries', 'ammo state', 'maintenance events', 'useful-life inputs'],
     dependsOn: ['M03', 'M11', 'M12'],
@@ -502,7 +502,7 @@ export const moduleBlueprint = [
     interfaces: ['POST /shipments/import', 'GET /shipments/:id/events', 'GET /inventory/exceptions', 'POST /inventory/reconcile'],
     patterns: ['reconciler', 'poller', 'exception queue'],
     proofPoints: [
-      'Chain-of-custody visibility extends from creation through packaging, shipping, and receiving dock — across air, ground, and sea — so loss, delay, and diversion surface early.',
+      'Shipment visibility extends across transport modes and checkpoints so loss, delay, and diversion surface early instead of being discovered at the receiving end.',
       'Cargo exceptions become managed cases instead of email-chain surprises.'
     ],
     outputs: ['shipment state changes', 'transport-mode updates', 'inventory exception cases', 'delay or theft flags'],
@@ -533,7 +533,7 @@ export const moduleBlueprint = [
     interfaces: ['GET /dod/dashboard', 'GET /teams/:id/live-status', 'GET /support/options'],
     patterns: ['API composition', 'read model assembler', 'facade'],
     proofPoints: [
-      'A team leader like Arnold Beamer gets one screen showing team welfare, location, elevation, weather, and nearest aid/supply — instead of juggling five disconnected tools.',
+      'A team leader gets one screen showing squad welfare, weapon status, location, weather, and nearest support — instead of juggling disconnected tools.',
       'Support options and readiness data are composed before the moment of decision, not assembled under pressure.'
     ],
     outputs: ['dashboard DTOs', 'support-option read models', 'readiness summaries', 'operator drill-down contracts'],
